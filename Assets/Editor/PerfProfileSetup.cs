@@ -170,6 +170,32 @@ public static class PerfProfileSetup
                     }
                     continue;
                 }
+                if (path.StartsWith("basegfx:"))
+                {
+                    // 12-09: basegfx:N every measurement on graphics mode N (1 Balanced, 2 Performance): a GfxProbe that sets it
+                    // at start and after the saved settings load; it is not a system (never switched)
+                    var gfx = Object.FindObjectOfType<CampGraphics>(true);
+                    var pg = new GameObject("GfxProbe_base");
+                    var probe = UdonSharpEditor.UdonSharpUndo.AddComponent<GfxProbe>(pg);
+                    probe.gfx = gfx; probe.baseMode = int.Parse(path.Substring(8));
+                    UdonSharpEditor.UdonSharpEditorUtility.CopyProxyToUdon(probe);
+                    continue;
+                }
+                if (path.StartsWith("rainmat:"))
+                {
+                    // 12-09: rainmat:_Prop=value the rain material's float while the system is "off" (e.g. _UseLightVolumes=0, _LiteMode)
+                    var spec = path.Substring(8).Split('=');
+                    var rm = Object.FindObjectsOfType<UdonSharp.UdonSharpBehaviour>(true).FirstOrDefault(b => b.GetType().Name == "RainParticleManager");
+                    var m = rm != null ? new SerializedObject(rm).FindProperty("RainMaterial")?.objectReferenceValue as Material : null;
+                    var pg = new GameObject("GfxProbe_" + spec[0]);
+                    var probe = UdonSharpEditor.UdonSharpUndo.AddComponent<GfxProbe>(pg);
+                    probe.mode = 7; probe.varName = spec[0]; probe.mat = m;
+                    probe.value = float.Parse(spec[1], System.Globalization.CultureInfo.InvariantCulture);
+                    UdonSharpEditor.UdonSharpEditorUtility.CopyProxyToUdon(probe);
+                    Debug.Log("[PerfProfileSetup] " + path + ": material " + (m != null ? m.name : "none"));
+                    S(path, 0, new[] { pg });
+                    continue;
+                }
                 if (path == "rainoff")
                 {
                     // 12-08: CampGraphics' rain objects (managers, their cameras and sound), as Performance hides them
