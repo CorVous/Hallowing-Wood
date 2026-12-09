@@ -1,0 +1,24 @@
+{
+ "name": "22_abandoned_hut",
+ "tris": 1016,
+ "size": [
+  4.400000095367432,
+  4.396021842956543,
+  3.3000006675720215
+ ],
+ "materials": {
+  "House": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "House_albedo.jpg",
+   "alpha_tex": false
+  }
+ }
+}

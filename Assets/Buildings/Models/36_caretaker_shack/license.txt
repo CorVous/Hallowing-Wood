@@ -1,0 +1,11 @@
+Model Information:
+* title:	Caretaker shack
+* source:	https://sketchfab.com/3d-models/caretaker-shack-ca47bd3814be4da4b9689d0fd14ae184
+* author:	Yury Misiyuk (https://sketchfab.com/Tim0)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Caretaker shack" (https://sketchfab.com/3d-models/caretaker-shack-ca47bd3814be4da4b9689d0fd14ae184) by Yury Misiyuk (https://sketchfab.com/Tim0) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

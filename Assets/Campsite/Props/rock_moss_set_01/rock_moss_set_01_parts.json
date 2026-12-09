@@ -1,0 +1,79 @@
+{
+ "materials": [
+  "rock_moss_set_01"
+ ],
+ "parts": {
+  "rock_moss_set_01_rock01": {
+   "src_tris": 11000,
+   "lod_tris": [
+    1500,
+    400
+   ],
+   "size": [
+    2.238,
+    3.369,
+    1.473
+   ]
+  },
+  "rock_moss_set_01_rock02": {
+   "src_tris": 10996,
+   "lod_tris": [
+    1500,
+    400
+   ],
+   "size": [
+    2.655,
+    3.264,
+    1.262
+   ]
+  },
+  "rock_moss_set_01_rock03": {
+   "src_tris": 5000,
+   "lod_tris": [
+    1500,
+    400
+   ],
+   "size": [
+    2.109,
+    2.08,
+    1.1
+   ]
+  },
+  "rock_moss_set_01_rock04": {
+   "src_tris": 10589,
+   "lod_tris": [
+    1499,
+    399
+   ],
+   "size": [
+    2.128,
+    1.965,
+    1.768
+   ]
+  },
+  "rock_moss_set_01_rock05": {
+   "src_tris": 16548,
+   "lod_tris": [
+    1499,
+    400
+   ],
+   "size": [
+    1.817,
+    2.999,
+    1.205
+   ]
+  },
+  "rock_moss_set_01_rock06": {
+   "src_tris": 8994,
+   "lod_tris": [
+    1500,
+    399
+   ],
+   "size": [
+    2.126,
+    2.757,
+    1.262
+   ]
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "name": "02_superstar_outhouse",
+ "tris": 1223,
+ "size": [
+  2.3819234371185303,
+  1.6404249668121338,
+  2.622178792953491
+ ],
+ "materials": {
+  "handle": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "handle_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "handle_normal.png",
+   "ms": "handle_ms.png"
+  },
+  "wood": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "wood_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "wood_normal.png",
+   "ms": "wood_ms.png"
+  },
+  "hole": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "hole_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "hole_normal.png",
+   "ms": "hole_ms.png"
+  },
+  "roof": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "roof_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "roof_normal.png",
+   "ms": "roof_ms.png"
+  }
+ }
+}

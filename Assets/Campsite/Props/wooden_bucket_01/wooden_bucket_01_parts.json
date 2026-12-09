@@ -1,0 +1,22 @@
+{
+ "materials": [
+  "wooden_bucket_01"
+ ],
+ "parts": {
+  "wooden_bucket_01": {
+   "src_tris": 5116,
+   "lod_tris": [
+    2500,
+    600
+   ],
+   "size": [
+    0.367,
+    0.342,
+    0.55
+   ],
+   "materials": [
+    "wooden_bucket_01"
+   ]
+  }
+ }
+}

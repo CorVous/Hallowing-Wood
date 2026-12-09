@@ -1,0 +1,22 @@
+{
+ "name": "boulder_moss_white",
+ "uid": "9fa361cea69d4c3681e3a518661c5712",
+ "scan_tris": 32604,
+ "lod_tris": [
+  5999,
+  1499,
+  399
+ ],
+ "size": [
+  6.5,
+  5.52,
+  1.97
+ ],
+ "buried": 0.08,
+ "materials": {
+  "defaultMat": {
+   "albedo": "boulder_moss_white_0_albedo.png",
+   "normal": "boulder_moss_white_0_normal.png"
+  }
+ }
+}

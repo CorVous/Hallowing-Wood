@@ -1,0 +1,187 @@
+{
+ "materials": [
+  "moss_01"
+ ],
+ "parts": {
+  "moss_01_a_LOD0": {
+   "src_tris": 24,
+   "lod_tris": [
+    24,
+    24
+   ],
+   "size": [
+    0.014,
+    0.016,
+    0.026
+   ],
+   "materials": [
+    "moss_01"
+   ]
+  },
+  "moss_01_b_LOD0": {
+   "src_tris": 16,
+   "lod_tris": [
+    16,
+    16
+   ],
+   "size": [
+    0.009,
+    0.01,
+    0.015
+   ],
+   "materials": [
+    "moss_01"
+   ]
+  },
+  "moss_01_c_LOD0": {
+   "src_tris": 24,
+   "lod_tris": [
+    24,
+    24
+   ],
+   "size": [
+    0.018,
+    0.014,
+    0.028
+   ],
+   "materials": [
+    "moss_01"
+   ]
+  },
+  "moss_01_d_LOD0": {
+   "src_tris": 16,
+   "lod_tris": [
+    16,
+    16
+   ],
+   "size": [
+    0.014,
+    0.016,
+    0.027
+   ],
+   "materials": [
+    "moss_01"
+   ]
+  },
+  "moss_01_e_LOD0": {
+   "src_tris": 20,
+   "lod_tris": [
+    20,
+    20
+   ],
+   "size": [
+    0.011,
+    0.013,
+    0.022
+   ],
+   "materials": [
+    "moss_01"
+   ]
+  },
+  "moss_01_f_LOD0": {
+   "src_tris": 20,
+   "lod_tris": [
+    20,
+    20
+   ],
+   "size": [
+    0.013,
+    0.013,
+    0.03
+   ],
+   "materials": [
+    "moss_01"
+   ]
+  },
+  "moss_01_g_LOD0": {
+   "src_tris": 16,
+   "lod_tris": [
+    16,
+    16
+   ],
+   "size": [
+    0.013,
+    0.009,
+    0.022
+   ],
+   "materials": [
+    "moss_01"
+   ]
+  },
+  "moss_01_h_LOD0": {
+   "src_tris": 6,
+   "lod_tris": [
+    6,
+    6
+   ],
+   "size": [
+    0.011,
+    0.006,
+    0.018
+   ],
+   "materials": [
+    "moss_01"
+   ]
+  },
+  "moss_01_i_LOD0": {
+   "src_tris": 6,
+   "lod_tris": [
+    6,
+    6
+   ],
+   "size": [
+    0.016,
+    0.013,
+    0.015
+   ],
+   "materials": [
+    "moss_01"
+   ]
+  },
+  "moss_01_j_LOD0": {
+   "src_tris": 8,
+   "lod_tris": [
+    8,
+    8
+   ],
+   "size": [
+    0.017,
+    0.019,
+    0.009
+   ],
+   "materials": [
+    "moss_01"
+   ]
+  },
+  "moss_01_tall_a_LOD0": {
+   "src_tris": 24,
+   "lod_tris": [
+    24,
+    24
+   ],
+   "size": [
+    0.021,
+    0.011,
+    0.034
+   ],
+   "materials": [
+    "moss_01"
+   ]
+  },
+  "moss_01_tall_b_LOD0": {
+   "src_tris": 24,
+   "lod_tris": [
+    24,
+    24
+   ],
+   "size": [
+    0.018,
+    0.012,
+    0.037
+   ],
+   "materials": [
+    "moss_01"
+   ]
+  }
+ }
+}

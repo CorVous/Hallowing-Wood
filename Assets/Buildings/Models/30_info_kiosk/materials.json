@@ -1,0 +1,26 @@
+{
+ "name": "30_info_kiosk",
+ "tris": 960,
+ "size": [
+  1.4942539930343628,
+  1.2741303443908691,
+  2.000000476837158
+ ],
+ "materials": {
+  "ParkSign01": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "ParkSign01_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "ParkSign01_normal.png",
+   "ms": "ParkSign01_ms.png"
+  }
+ }
+}

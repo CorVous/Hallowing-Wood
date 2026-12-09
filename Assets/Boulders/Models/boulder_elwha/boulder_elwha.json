@@ -1,0 +1,21 @@
+{
+ "name": "boulder_elwha",
+ "uid": "90e967798c664b22a2855c9c969a5d70",
+ "scan_tris": 549820,
+ "lod_tris": [
+  5999,
+  1500,
+  584
+ ],
+ "size": [
+  3.06,
+  4.16,
+  1.46
+ ],
+ "buried": 0.07,
+ "materials": {
+  "tex_u1_v1": {
+   "albedo": "boulder_elwha_0_albedo.png"
+  }
+ }
+}

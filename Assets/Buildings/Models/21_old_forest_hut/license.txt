@@ -1,0 +1,11 @@
+Model Information:
+* title:	Old forest hut
+* source:	https://sketchfab.com/3d-models/old-forest-hut-58402e2cb58a4b909bb2423456b5360c
+* author:	PT34 (https://sketchfab.com/PT34)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Old forest hut" (https://sketchfab.com/3d-models/old-forest-hut-58402e2cb58a4b909bb2423456b5360c) by PT34 (https://sketchfab.com/PT34) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

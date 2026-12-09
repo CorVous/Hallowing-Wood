@@ -1,0 +1,101 @@
+{
+ "name": "36_caretaker_shack",
+ "tris": 1779,
+ "size": [
+  4.376870155334473,
+  7.720860481262207,
+  5.496239185333252
+ ],
+ "materials": {
+  "Down": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "Down_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "Down_normal.png",
+   "ms": "Down_ms.png"
+  },
+  "material": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "material_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "material_normal.png",
+   "ms": "material_ms.png"
+  },
+  "Material_2143883280": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "Material_2143883280_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "Material_2143883280_normal.png",
+   "ms": "Material_2143883280_ms.png"
+  },
+  "Kozirek": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "Kozirek_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "Kozirek_normal.png",
+   "ms": "Kozirek_ms.png"
+  },
+  "Shifer": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "Shifer_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "Shifer_normal.png",
+   "ms": "Shifer_ms.png"
+  },
+  "Door": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "Door_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "Door_normal.png",
+   "ms": "Door_ms.png"
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "materials": [
+  "fir_sapling_branches",
+  "fir_sapling_twigs"
+ ],
+ "parts": {
+  "fir_sapling_a": {
+   "src_tris": 157402,
+   "lod_tris": [
+    2999,
+    800
+   ],
+   "size": [
+    0.861,
+    0.822,
+    1.301
+   ],
+   "materials": [
+    "fir_sapling_branches",
+    "fir_sapling_twigs"
+   ]
+  },
+  "fir_sapling_b": {
+   "src_tris": 150876,
+   "lod_tris": [
+    3000,
+    800
+   ],
+   "size": [
+    0.64,
+    0.818,
+    0.952
+   ],
+   "materials": [
+    "fir_sapling_branches",
+    "fir_sapling_twigs"
+   ]
+  },
+  "fir_sapling_c": {
+   "src_tris": 124743,
+   "lod_tris": [
+    3000,
+    800
+   ],
+   "size": [
+    0.622,
+    0.634,
+    0.736
+   ],
+   "materials": [
+    "fir_sapling_branches",
+    "fir_sapling_twigs"
+   ]
+  }
+ }
+}

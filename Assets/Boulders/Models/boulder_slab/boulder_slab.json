@@ -1,0 +1,21 @@
+{
+ "name": "boulder_slab",
+ "uid": "a5189f4188d34528be754bd2a2d65c2e",
+ "scan_tris": 339481,
+ "lod_tris": [
+  6000,
+  1499,
+  399
+ ],
+ "size": [
+  3.4,
+  2.42,
+  1.26
+ ],
+ "buried": 0.05,
+ "materials": {
+  "material_0": {
+   "albedo": "boulder_slab_0_albedo.png"
+  }
+ }
+}

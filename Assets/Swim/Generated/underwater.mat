@@ -1,0 +1,282 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: underwater
+  m_Shader: {fileID: 4800000, guid: 256672b5a74611a4f9a5f4bf99bba845, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - CAUSTICS_ENABLED
+  - DEPTH_ENABLED
+  - FOG_ENABLED
+  - _ABSORPTION_ON
+  - _CAUSTICS_FLIPBOOK_ON
+  - _NORMALMAP_1_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses:
+  - ALWAYS
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BlendNoise:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CausticsDistortionTex:
+        m_Texture: {fileID: 2800000, guid: 4229641ad60880a4a8e7c5614adf58a3, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CausticsTex:
+        m_Texture: {fileID: 2800000, guid: 260d71fa929534a49aa9a5efb274f6d3, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CausticsTexArray:
+        m_Texture: {fileID: 18700000, guid: c0fa48a763b58a64aa5dbafeb6a4c84a, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FlowMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NoiseTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap:
+        m_Texture: {fileID: 2800000, guid: 8c0fe4ffb1eaa3748a17395d8c9bd71a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap0:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap1:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMapCaustics0:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMapCaustics1:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMapFlipbook:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMapFlipbookCaustics:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SkyViewMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SunShadowMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TANoiseTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _VertOffsetFlipbook:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _VertexOffsetMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WaterLightmap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WaterShadowMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AbsorptionDepth: 0.5
+    - _AbsorptionDistance: 5
+    - _AbsorptionToggle: 1
+    - _AutoShift: 0
+    - _AutoShiftSpeed: 0.25
+    - _BentRefraction: 1
+    - _BlendNoiseSource: 0
+    - _BlurDepthAware: 0
+    - _BlurSamples: 16
+    - _BlurStr: 1
+    - _CausticsDisp: 0.25
+    - _CausticsDistortion: 0.1
+    - _CausticsDistortionScale: 1
+    - _CausticsDstBlend: 1
+    - _CausticsFade: 8
+    - _CausticsFlipbookDisp: 0.5
+    - _CausticsFlipbookSpeed: 16
+    - _CausticsMode: 2
+    - _CausticsOpacity: 0.35
+    - _CausticsPower: 1
+    - _CausticsRange: 10
+    - _CausticsRotateWithLight: 1
+    - _CausticsScale: 8
+    - _CausticsSpeed: 3
+    - _CausticsSrcBlend: 1
+    - _CausticsSurfaceFade: 100
+    - _CausticsThreshold: 0
+    - _CausticsToggle: 1
+    - _DepthToggle: 1
+    - _DoFToggle: 0
+    - _Fade: 1.25
+    - _Falloff: 0
+    - _FalloffDepth: 10
+    - _FlowMapUV: 0
+    - _FlowSpeed: 0.25
+    - _FlowStrength: 0.3
+    - _FlowToggle: 0
+    - _FogDistance: 0.05
+    - _FogFade: 6
+    - _FogGradient: 1
+    - _FogOpacity: 0.9
+    - _FogRadius: 2.5
+    - _FogShade: 0.75
+    - _FogSunGlow: 0.5
+    - _FogSunGlowOcclusion: 1
+    - _FogToggle: 1
+    - _GlobalTexCoordScaleUV: 1
+    - _GlobalTexCoordScaleWorld: 0.1
+    - _GodRaysLightmapThresholdMax: 0.3
+    - _GodRaysLightmapThresholdMin: 0
+    - _HQBlur: 0
+    - _HasWaterSurface: 0
+    - _Hue: 0
+    - _HueMode: 0
+    - _MaterialResetCheck: 1
+    - _MochieMaterialVersion: 20000
+    - _MonoTint: 0
+    - _NaNLmao: 0
+    - _NoiseTexBlur: 0.8
+    - _Normal1Toggle: 1
+    - _NormalMapFlipbookSpeed: 8
+    - _NormalMapFlipbookStrength: 0.2
+    - _NormalMapMode: 0
+    - _NormalStr0: 0.3
+    - _NormalStr1: 0.3
+    - _QueueOffset: 0
+    - _Radius: 1.5
+    - _RenderMode: 0
+    - _StencilRef: 65
+    - _TessDistMax: 100
+    - _TessDistMin: 50
+    - _TessellationOffsetMask: 0
+    - _TexCoordSpace: 1
+    - _TexCoordSpaceSwizzle: 1
+    - _TimeSource: 0
+    - _VertOffsetFlipbookSpeed: 8
+    - _VertOffsetFlipbookStrength: 0.2
+    - _VertOffsetMode: 0
+    - _VertRemapMax: 1
+    - _VertRemapMin: -1
+    - _VertexOffsetMaskChannel: 0
+    - _VertexOffsetMaskStrength: 1
+    - _VoronoiSpeed: 1.5
+    - _VoronoiWaveHeight: 1
+    - _WaterSurfaceHeight: 0
+    - _WaveDirection0: 0
+    - _WaveDirection1: 335
+    - _WaveDirection2: 13
+    - _WaveDirection3: 350
+    - _WaveDirectionGlobal: 0
+    - _WaveHeight: 1
+    - _WaveScale0: 4
+    - _WaveScale1: 2
+    - _WaveScale2: 1.5
+    - _WaveScale3: 2
+    - _WaveScaleGlobal: 1.5
+    - _WaveSpeed0: 1
+    - _WaveSpeed1: 1.1
+    - _WaveSpeed2: 1.2
+    - _WaveSpeed3: 0.5
+    - _WaveSpeedGlobal: 3
+    - _WaveStrength0: 0.1
+    - _WaveStrength1: 0.1
+    - _WaveStrength2: 0.1
+    - _WaveStrength3: 0.1
+    - _WaveStrengthGlobal: 1
+    - _WaveToggle0: 1
+    - _WaveToggle1: 1
+    - _WaveToggle2: 1
+    - _WaveToggle3: 1
+    - _WaveWarpScale: 0.1
+    - _WaveWarpSpeed: 0.1
+    - _WaveWarpStrength: 1.5
+    m_Colors:
+    - _AbsorptionColor: {r: 0.34999996, g: 0.8, b: 0.85, a: 1}
+    - _BlendNoiseScale: {r: 2, g: 2, b: 0, a: 0}
+    - _BoxOffset: {r: 0, g: 0, b: 0, a: 0}
+    - _BoxSize: {r: 10, g: 10, b: 10, a: 0}
+    - _CausticsColor: {r: 0.85, g: 0.95, b: 0.8, a: 1}
+    - _CausticsDistortionSpeed: {r: -0.1, g: -0.1, b: 0, a: 0}
+    - _CausticsRotation: {r: -20, g: 0, b: 20, a: 0}
+    - _Color: {r: 0.78, g: 0.92, b: 0.86, a: 1}
+    - _DepthTint: {r: 0.05, g: 0.1, b: 0.085, a: 1}
+    - _FlowMapScale: {r: 2, g: 2, b: 0, a: 0}
+    - _FogTint: {r: 0.05, g: 0.1, b: 0.085, a: 1}
+    - _LightDir: {r: 0, g: 0.75, b: 1, a: 0}
+    - _NoiseTexScale: {r: 3, g: 3, b: 0, a: 0}
+    - _NoiseTexScroll: {r: 0, g: 0.1, b: 0, a: 0}
+    - _NormalMapCausticsData0: {r: 0.29416287, g: 8, b: 0, a: 0}
+    - _NormalMapCausticsData1: {r: 0.399718, g: 8, b: 0, a: 0}
+    - _NormalMapFlipbookCausticsCorrelation: {r: 0.053567894, g: 0.43026152, b: 0.8384232, a: 0.9269843}
+    - _NormalMapFlipbookCausticsData: {r: 157.04506, g: 0.37839082, b: 39.261265, a: 0.4150609}
+    - _NormalMapFlipbookScale: {r: 3, g: 3, b: 0, a: 0}
+    - _NormalMapScale0: {r: 3, g: 3, b: 0, a: 0}
+    - _NormalMapScale1: {r: 4, g: 4, b: 0, a: 0}
+    - _NormalMapScroll0: {r: 0.1, g: 0.1, b: 0, a: 0}
+    - _NormalMapScroll1: {r: -0.1, g: 0.1, b: 0, a: 0}
+    - _Offset: {r: 0, g: 1, b: 0, a: 0}
+    - _SkyViewMapUV: {r: 0, g: 0, b: 0, a: 0}
+    - _SunShadowMapDir: {r: 0, g: 0, b: 0, a: 0}
+    - _SunShadowMapU: {r: 0, g: 0, b: 0, a: 0}
+    - _SunShadowMapV: {r: 0, g: 0, b: 0, a: 0}
+    - _SunShadowMapZ: {r: 0, g: 0, b: 0, a: 0}
+    - _VoronoiOffset: {r: 0, g: 1, b: 0, a: 0}
+    - _VoronoiScale: {r: 2, g: 2, b: 0, a: 0}
+    - _VoronoiScroll: {r: 0, g: -0.25, b: 0, a: 0}
+    - _WaterArea: {r: -1000000, g: -1000000, b: 1000000, a: 1000000}
+    - _WaterFlowUVMapU: {r: 1, g: 0, b: 0, a: 0}
+    - _WaterFlowUVMapV: {r: 0, g: 1, b: 0, a: 0}
+    - _WaterLightmapMapU: {r: 0, g: 0, b: 0, a: 0}
+    - _WaterLightmapMapV: {r: 0, g: 0, b: 0, a: 0}
+    - _WaterLightmapRect: {r: 0, g: 0, b: 1, a: 1}
+    - _WaterLightmapST: {r: 1, g: 1, b: 0, a: 0}
+    - _WaterMeshNormal: {r: 0, g: 1, b: 0, a: 0}
+    - _WaterMeshTangent: {r: 1, g: 0, b: 0, a: -1}
+    - _WaterMeshUVMapU: {r: 1, g: 0, b: 0, a: 0}
+    - _WaterMeshUVMapV: {r: 0, g: 1, b: 0, a: 0}
+    - _WaterObjectToWorld0: {r: 1, g: 0, b: 0, a: 0}
+    - _WaterObjectToWorld1: {r: 0, g: 1, b: 0, a: 0}
+    - _WaterObjectToWorld2: {r: 0, g: 0, b: 1, a: 0}
+    - _WaterShadowMaskSelector: {r: 0, g: 0, b: 0, a: 0}
+    - _WaterUVMapU: {r: -0.1, g: 0, b: 0, a: 0}
+    - _WaterUVMapV: {r: 0, g: -0.1, b: 0, a: 0}
+    - _WaterWaveBand: {r: 0, g: 0, b: 0, a: 0}
+    - _WaterWorldToObject0: {r: 1, g: 0, b: 0, a: 0}
+    - _WaterWorldToObject1: {r: 0, g: 1, b: 0, a: 0}
+    - _WaterWorldToObject2: {r: 0, g: 0, b: 1, a: 0}
+  m_BuildTextureStacks: []

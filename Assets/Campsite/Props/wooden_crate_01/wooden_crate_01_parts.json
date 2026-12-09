@@ -1,0 +1,22 @@
+{
+ "materials": [
+  "wooden_crate_01"
+ ],
+ "parts": {
+  "wooden_crate_01": {
+   "src_tris": 6576,
+   "lod_tris": [
+    3000,
+    699
+   ],
+   "size": [
+    0.825,
+    0.409,
+    0.35
+   ],
+   "materials": [
+    "wooden_crate_01"
+   ]
+  }
+ }
+}

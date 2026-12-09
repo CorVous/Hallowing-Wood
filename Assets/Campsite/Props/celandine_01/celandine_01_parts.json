@@ -1,0 +1,82 @@
+{
+ "materials": [
+  "celandine_01"
+ ],
+ "parts": {
+  "celandine_01_a_LOD0": {
+   "src_tris": 622,
+   "lod_tris": [
+    622,
+    199
+   ],
+   "size": [
+    0.276,
+    0.228,
+    0.186
+   ],
+   "materials": [
+    "celandine_01"
+   ]
+  },
+  "celandine_01_b_LOD0": {
+   "src_tris": 599,
+   "lod_tris": [
+    599,
+    200
+   ],
+   "size": [
+    0.252,
+    0.307,
+    0.145
+   ],
+   "materials": [
+    "celandine_01"
+   ]
+  },
+  "celandine_01_c_LOD0": {
+   "src_tris": 4301,
+   "lod_tris": [
+    700,
+    200
+   ],
+   "size": [
+    0.257,
+    0.186,
+    0.176
+   ],
+   "materials": [
+    "celandine_01"
+   ]
+  },
+  "celandine_01_d_LOD0": {
+   "src_tris": 3002,
+   "lod_tris": [
+    700,
+    200
+   ],
+   "size": [
+    0.187,
+    0.223,
+    0.149
+   ],
+   "materials": [
+    "celandine_01"
+   ]
+  },
+  "celandine_01_e_LOD0": {
+   "src_tris": 442,
+   "lod_tris": [
+    442,
+    200
+   ],
+   "size": [
+    0.188,
+    0.216,
+    0.124
+   ],
+   "materials": [
+    "celandine_01"
+   ]
+  }
+ }
+}

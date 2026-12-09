@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: lore_bucket_water
+  m_Shader: {fileID: 4800000, guid: fdf47d5e1c0a52e40b060dd48fe91812, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Alpha: 0.55
+    - _BucketLen: 0
+    - _Ripple: 0.35
+    - _RippleScale: 38
+    - _RippleSpeed: 1.2
+    - _Smoothness: 0.95
+    m_Colors:
+    - _BucketAxis: {r: 0, g: 1, b: 0, a: 0}
+    - _BucketBase: {r: 0, g: 0, b: 0, a: 0}
+    - _Color: {r: 0.35999998, g: 0.45999992, b: 0.43999997, a: 1}
+    - _DeepColor: {r: 0.06999998, g: 0.11999995, b: 0.12999997, a: 1}
+  m_BuildTextureStacks: []

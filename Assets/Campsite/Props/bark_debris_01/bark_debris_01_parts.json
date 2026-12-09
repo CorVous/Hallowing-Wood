@@ -1,0 +1,67 @@
+{
+ "materials": [
+  "bark_debris_01"
+ ],
+ "parts": {
+  "bark_debris_01_a": {
+   "src_tris": 38488,
+   "lod_tris": [
+    399,
+    119
+   ],
+   "size": [
+    0.187,
+    0.399,
+    0.066
+   ],
+   "materials": [
+    "bark_debris_01"
+   ]
+  },
+  "bark_debris_01_b": {
+   "src_tris": 48622,
+   "lod_tris": [
+    399,
+    120
+   ],
+   "size": [
+    0.204,
+    0.465,
+    0.088
+   ],
+   "materials": [
+    "bark_debris_01"
+   ]
+  },
+  "bark_debris_01_c": {
+   "src_tris": 65062,
+   "lod_tris": [
+    399,
+    139
+   ],
+   "size": [
+    0.147,
+    0.572,
+    0.098
+   ],
+   "materials": [
+    "bark_debris_01"
+   ]
+  },
+  "bark_debris_01_d": {
+   "src_tris": 41234,
+   "lod_tris": [
+    399,
+    120
+   ],
+   "size": [
+    0.138,
+    0.606,
+    0.109
+   ],
+   "materials": [
+    "bark_debris_01"
+   ]
+  }
+ }
+}

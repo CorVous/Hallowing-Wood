@@ -1,0 +1,22 @@
+{
+ "materials": [
+  "folding_wooden_stool"
+ ],
+ "parts": {
+  "folding_wooden_stool": {
+   "src_tris": 6324,
+   "lod_tris": [
+    2500,
+    600
+   ],
+   "size": [
+    0.528,
+    0.547,
+    0.442
+   ],
+   "materials": [
+    "folding_wooden_stool"
+   ]
+  }
+ }
+}

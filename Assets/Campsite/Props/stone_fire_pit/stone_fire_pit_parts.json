@@ -1,0 +1,19 @@
+{
+ "materials": [
+  "stone_fire_pit"
+ ],
+ "parts": {
+  "stone_fire_pit": {
+   "src_tris": 3887,
+   "lod_tris": [
+    3887,
+    999
+   ],
+   "size": [
+    1.448,
+    1.433,
+    0.388
+   ]
+  }
+ }
+}

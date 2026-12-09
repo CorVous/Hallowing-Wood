@@ -1,0 +1,21 @@
+{
+ "name": "boulder_lichen",
+ "uid": "2332c112bf394575a35879f09ed234f8",
+ "scan_tris": 150944,
+ "lod_tris": [
+  5999,
+  1499,
+  399
+ ],
+ "size": [
+  3.6,
+  2.46,
+  1.22
+ ],
+ "buried": 0.05,
+ "materials": {
+  "material0000": {
+   "albedo": "boulder_lichen_0_albedo.png"
+  }
+ }
+}

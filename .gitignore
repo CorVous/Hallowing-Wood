@@ -1,0 +1,33 @@
+Library/
+Temp/
+Logs/
+obj/
+UserSettings/
+*.csproj
+*.sln
+
+# paid RED_SIM assets: licence forbids redistributing the files
+Assets/RED_SIM/
+Assets/RED_SIM.meta
+
+# -avatarLoad test (Assets/LoadTest): CC0 models fetched by Campsite/tools/avatar_load_fetch.sh, generated dummies and scene
+Assets/LoadTest/Models/
+Assets/LoadTest/Models.meta
+Assets/LoadTest/Generated/
+Assets/LoadTest/Generated.meta
+Assets/LoadTest/TestForestLoad.unity
+Assets/LoadTest/TestForestLoad.unity.meta
+
+# Benjamin Kirk Forest Floor Foley Vol. 1: free to use, not redistributable (fetched by Campsite/tools/foley_fetch.py)
+Assets/Foley/Audio/
+Assets/Foley/Audio.meta
+Assets/LoadTest/PerfProbe.unity
+Assets/LoadTest/PerfProbe.unity.meta
+Assets/LoadTest/PerfEditor.unity
+Assets/LoadTest/PerfEditor.unity.meta
+Assets/LoadTest/ObjCost/ObjCost.unity
+Assets/LoadTest/ObjCost/ObjCost.unity.meta
+
+# 8-bit copy of RED_SIM fog noise (derived from the paid pack): made locally by Assets/Editor/CampsiteNoiseR8.cs
+Assets/Campsite/Generated/Noise_R8.asset
+Assets/Campsite/Generated/Noise_R8.asset.meta

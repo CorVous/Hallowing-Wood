@@ -1,0 +1,21 @@
+{
+ "name": "boulder_moss_mound",
+ "uid": "26d9808f1ff64dc2a7e2d27bc9ab6ffe",
+ "scan_tris": 48439,
+ "lod_tris": [
+  5999,
+  1499,
+  399
+ ],
+ "size": [
+  4.75,
+  5.49,
+  1.75
+ ],
+ "buried": 0.08,
+ "materials": {
+  "Moss": {
+   "albedo": "boulder_moss_mound_0_albedo.png"
+  }
+ }
+}

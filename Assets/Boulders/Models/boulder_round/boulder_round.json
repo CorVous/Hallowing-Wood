@@ -1,0 +1,22 @@
+{
+ "name": "boulder_round",
+ "uid": "aa08e2291bc149198beb9ec8b4e39598",
+ "scan_tris": 25078,
+ "lod_tris": [
+  6000,
+  1500,
+  400
+ ],
+ "size": [
+  2.14,
+  2.3,
+  1.43
+ ],
+ "buried": 0.26,
+ "materials": {
+  "material": {
+   "albedo": "boulder_round_0_albedo.png",
+   "normal": "boulder_round_0_normal.png"
+  }
+ }
+}

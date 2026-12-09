@@ -1,0 +1,67 @@
+{
+ "materials": [
+  "shrub_03"
+ ],
+ "parts": {
+  "shrub_03_a": {
+   "src_tris": 2385,
+   "lod_tris": [
+    1200,
+    350
+   ],
+   "size": [
+    0.201,
+    0.151,
+    0.403
+   ],
+   "materials": [
+    "shrub_03"
+   ]
+  },
+  "shrub_03_b": {
+   "src_tris": 2134,
+   "lod_tris": [
+    1200,
+    350
+   ],
+   "size": [
+    0.184,
+    0.123,
+    0.353
+   ],
+   "materials": [
+    "shrub_03"
+   ]
+  },
+  "shrub_03_c": {
+   "src_tris": 1790,
+   "lod_tris": [
+    1199,
+    349
+   ],
+   "size": [
+    0.096,
+    0.113,
+    0.304
+   ],
+   "materials": [
+    "shrub_03"
+   ]
+  },
+  "shrub_03_d": {
+   "src_tris": 1978,
+   "lod_tris": [
+    1200,
+    350
+   ],
+   "size": [
+    0.113,
+    0.089,
+    0.256
+   ],
+   "materials": [
+    "shrub_03"
+   ]
+  }
+ }
+}

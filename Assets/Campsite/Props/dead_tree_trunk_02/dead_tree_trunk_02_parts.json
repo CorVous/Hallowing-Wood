@@ -1,0 +1,19 @@
+{
+ "materials": [
+  "dead_tree_trunk_02"
+ ],
+ "parts": {
+  "dead_tree_trunk_02": {
+   "src_tris": 83128,
+   "lod_tris": [
+    3000,
+    800
+   ],
+   "size": [
+    4.051,
+    1.056,
+    1.055
+   ]
+  }
+ }
+}

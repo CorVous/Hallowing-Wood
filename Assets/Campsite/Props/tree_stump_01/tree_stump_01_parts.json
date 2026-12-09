@@ -1,0 +1,19 @@
+{
+ "materials": [
+  "tree_stump_01"
+ ],
+ "parts": {
+  "tree_stump_01": {
+   "src_tris": 41046,
+   "lod_tris": [
+    2000,
+    500
+   ],
+   "size": [
+    1.426,
+    1.59,
+    0.573
+   ]
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "name": "boulder_cedar",
+ "uid": "f8786c1135a541708676075d20aedf51",
+ "scan_tris": 67213,
+ "lod_tris": [
+  6000,
+  1499,
+  399
+ ],
+ "size": [
+  4.2,
+  2.06,
+  2.21
+ ],
+ "buried": 0.27,
+ "materials": {
+  "model": {
+   "albedo": "boulder_cedar_0_albedo.png"
+  },
+  "model1": {
+   "albedo": "boulder_cedar_1_albedo.png"
+  },
+  "model2": {
+   "albedo": "boulder_cedar_2_albedo.png"
+  },
+  "model3": {
+   "albedo": "boulder_cedar_3_albedo.png"
+  },
+  "model4": {
+   "albedo": "boulder_cedar_4_albedo.png"
+  }
+ }
+}

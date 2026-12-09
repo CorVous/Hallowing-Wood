@@ -1,0 +1,22 @@
+{
+ "materials": [
+  "wooden_axe"
+ ],
+ "parts": {
+  "wooden_axe": {
+   "src_tris": 3348,
+   "lod_tris": [
+    1500,
+    400
+   ],
+   "size": [
+    0.047,
+    0.214,
+    0.63
+   ],
+   "materials": [
+    "wooden_axe"
+   ]
+  }
+ }
+}

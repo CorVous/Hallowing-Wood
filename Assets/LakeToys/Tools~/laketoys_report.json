@@ -1,0 +1,109 @@
+{
+ "lake_duck": {
+  "tris": 1500,
+  "size_xyz_blender": [
+   0.0854,
+   0.12,
+   0.1142
+  ],
+  "height_over_longest": 0.9517
+ },
+ "lake_ball": {
+  "tris": 540,
+  "size_xyz_blender": [
+   0.4,
+   0.3939,
+   0.4
+  ],
+  "height_over_longest": 1.0,
+  "palette_srgb_linear": [
+   [
+    0.799,
+    0.799,
+    0.799,
+    1.0
+   ],
+   [
+    0.127,
+    0.459,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.025,
+    0.118,
+    1.0
+   ],
+   [
+    1.0,
+    0.505,
+    0.018,
+    1.0
+   ]
+  ]
+ },
+ "lake_sailboat": {
+  "tris": 386,
+  "size_xyz_blender": [
+   0.113,
+   0.2387,
+   0.3
+  ],
+  "height_over_longest": 1.0
+ },
+ "lake_woodboat": {
+  "tris": 1200,
+  "size_xyz_blender": [
+   0.0858,
+   0.35,
+   0.0621
+  ],
+  "height_over_longest": 0.1774
+ },
+ "lake_volleyball": {
+  "tris": 1200,
+  "size_xyz_blender": [
+   0.21,
+   0.2018,
+   0.2066
+  ],
+  "height_over_longest": 0.9838
+ },
+ "lake_bucket": {
+  "tris": 900,
+  "size_xyz_blender": [
+   0.1339,
+   0.1294,
+   0.18
+  ],
+  "height_over_longest": 1.0
+ },
+ "lake_spade": {
+  "tris": 900,
+  "size_xyz_blender": [
+   0.0936,
+   0.0332,
+   0.32
+  ],
+  "height_over_longest": 1.0
+ },
+ "lake_rocket": {
+  "tris": 700,
+  "size_xyz_blender": [
+   0.0652,
+   0.0652,
+   0.15
+  ],
+  "height_over_longest": 1.0
+ },
+ "lake_can": {
+  "tris": 1199,
+  "size_xyz_blender": [
+   0.0957,
+   0.24,
+   0.1674
+  ],
+  "height_over_longest": 0.6975
+ }
+}

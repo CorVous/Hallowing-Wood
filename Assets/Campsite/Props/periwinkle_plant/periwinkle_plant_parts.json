@@ -1,0 +1,97 @@
+{
+ "materials": [
+  "periwinkle_plant"
+ ],
+ "parts": {
+  "periwinkle_plant_01_LOD0": {
+   "src_tris": 11252,
+   "lod_tris": [
+    900,
+    250
+   ],
+   "size": [
+    0.261,
+    0.321,
+    0.397
+   ],
+   "materials": [
+    "periwinkle_plant"
+   ]
+  },
+  "periwinkle_plant_02_LOD0": {
+   "src_tris": 9096,
+   "lod_tris": [
+    900,
+    250
+   ],
+   "size": [
+    0.231,
+    0.225,
+    0.411
+   ],
+   "materials": [
+    "periwinkle_plant"
+   ]
+  },
+  "periwinkle_plant_03_LOD0": {
+   "src_tris": 5338,
+   "lod_tris": [
+    899,
+    250
+   ],
+   "size": [
+    0.167,
+    0.147,
+    0.3
+   ],
+   "materials": [
+    "periwinkle_plant"
+   ]
+  },
+  "periwinkle_plant_04_LOD0": {
+   "src_tris": 4108,
+   "lod_tris": [
+    900,
+    250
+   ],
+   "size": [
+    0.156,
+    0.184,
+    0.265
+   ],
+   "materials": [
+    "periwinkle_plant"
+   ]
+  },
+  "periwinkle_plant_05_LOD0": {
+   "src_tris": 3078,
+   "lod_tris": [
+    899,
+    250
+   ],
+   "size": [
+    0.111,
+    0.141,
+    0.206
+   ],
+   "materials": [
+    "periwinkle_plant"
+   ]
+  },
+  "periwinkle_plant_06_LOD0": {
+   "src_tris": 1478,
+   "lod_tris": [
+    900,
+    250
+   ],
+   "size": [
+    0.103,
+    0.089,
+    0.16
+   ],
+   "materials": [
+    "periwinkle_plant"
+   ]
+  }
+ }
+}

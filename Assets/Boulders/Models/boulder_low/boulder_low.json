@@ -1,0 +1,24 @@
+{
+ "name": "boulder_low",
+ "uid": "fa72caff949c42ad88ed066565645966",
+ "scan_tris": 9163,
+ "lod_tris": [
+  6000,
+  1500,
+  400
+ ],
+ "size": [
+  2.84,
+  3.2,
+  1.12
+ ],
+ "buried": 0.04,
+ "materials": {
+  "mossy_rock2": {
+   "albedo": "boulder_low_0_albedo.png"
+  },
+  "mossy_rock1": {
+   "albedo": "boulder_low_1_albedo.png"
+  }
+ }
+}

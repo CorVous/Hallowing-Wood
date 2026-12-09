@@ -1,0 +1,100 @@
+{
+ "name": "06_worn_shed",
+ "tris": 2086,
+ "size": [
+  6.438409805297852,
+  4.336477279663086,
+  3.5520315170288086
+ ],
+ "materials": {
+  "Exterior4": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "Exterior4_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "Exterior4_normal.png",
+   "ms": "Exterior4_ms.png"
+  },
+  "Exterior1": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "Exterior1_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "Exterior1_normal.png",
+   "ms": "Exterior1_ms.png"
+  },
+  "Exterior2": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "Exterior2_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "Exterior2_normal.png",
+   "ms": "Exterior2_ms.png"
+  },
+  "Exterior3": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "Exterior3_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "Exterior3_normal.png",
+   "ms": "Exterior3_ms.png"
+  },
+  "Glass": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": true,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "Glass_albedo.png",
+   "alpha_tex": true,
+   "normal": "Glass_normal.png",
+   "ms": "Glass_ms.png"
+  },
+  "Interior": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.073,
+   "albedo": "Interior_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "Interior_normal.png"
+  }
+ }
+}

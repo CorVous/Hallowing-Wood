@@ -1,0 +1,294 @@
+{
+ "materials": [
+  "wooden_barrels_01_barrel01",
+  "wooden_barrels_01_barrel02",
+  "wooden_barrels_01_pieces"
+ ],
+ "parts": {
+  "wooden_barrels_01_barrel01": {
+   "src_tris": 11184,
+   "lod_tris": [
+    3000,
+    800
+   ],
+   "size": [
+    0.743,
+    0.743,
+    0.917
+   ],
+   "materials": [
+    "wooden_barrels_01_barrel01"
+   ]
+  },
+  "wooden_barrels_01_barrel02": {
+   "src_tris": 11278,
+   "lod_tris": [
+    3000,
+    800
+   ],
+   "size": [
+    0.743,
+    0.743,
+    0.92
+   ],
+   "materials": [
+    "wooden_barrels_01_barrel02"
+   ]
+  },
+  "wooden_barrels_01_piece01": {
+   "src_tris": 4160,
+   "lod_tris": [
+    3000,
+    800
+   ],
+   "size": [
+    0.748,
+    0.876,
+    0.354
+   ],
+   "materials": [
+    "wooden_barrels_01_pieces"
+   ]
+  },
+  "wooden_barrels_01_piece02": {
+   "src_tris": 2184,
+   "lod_tris": [
+    2184,
+    800
+   ],
+   "size": [
+    0.561,
+    0.877,
+    0.188
+   ],
+   "materials": [
+    "wooden_barrels_01_pieces"
+   ]
+  },
+  "wooden_barrels_01_piece03": {
+   "src_tris": 2240,
+   "lod_tris": [
+    2240,
+    800
+   ],
+   "size": [
+    0.581,
+    0.874,
+    0.196
+   ],
+   "materials": [
+    "wooden_barrels_01_pieces"
+   ]
+  },
+  "wooden_barrels_01_piece04": {
+   "src_tris": 198,
+   "lod_tris": [
+    198,
+    198
+   ],
+   "size": [
+    0.076,
+    0.871,
+    0.101
+   ],
+   "materials": [
+    "wooden_barrels_01_pieces"
+   ]
+  },
+  "wooden_barrels_01_piece05": {
+   "src_tris": 202,
+   "lod_tris": [
+    202,
+    202
+   ],
+   "size": [
+    0.062,
+    0.871,
+    0.104
+   ],
+   "materials": [
+    "wooden_barrels_01_pieces"
+   ]
+  },
+  "wooden_barrels_01_piece06": {
+   "src_tris": 206,
+   "lod_tris": [
+    206,
+    206
+   ],
+   "size": [
+    0.083,
+    0.691,
+    0.1
+   ],
+   "materials": [
+    "wooden_barrels_01_pieces"
+   ]
+  },
+  "wooden_barrels_01_piece07": {
+   "src_tris": 150,
+   "lod_tris": [
+    150,
+    150
+   ],
+   "size": [
+    0.076,
+    0.312,
+    0.086
+   ],
+   "materials": [
+    "wooden_barrels_01_pieces"
+   ]
+  },
+  "wooden_barrels_01_piece08": {
+   "src_tris": 724,
+   "lod_tris": [
+    724,
+    724
+   ],
+   "size": [
+    0.57,
+    0.4,
+    0.058
+   ],
+   "materials": [
+    "wooden_barrels_01_pieces"
+   ]
+  },
+  "wooden_barrels_01_piece09": {
+   "src_tris": 92,
+   "lod_tris": [
+    92,
+    92
+   ],
+   "size": [
+    0.385,
+    0.085,
+    0.015
+   ],
+   "materials": [
+    "wooden_barrels_01_pieces"
+   ]
+  },
+  "wooden_barrels_01_piece10": {
+   "src_tris": 64,
+   "lod_tris": [
+    64,
+    64
+   ],
+   "size": [
+    0.409,
+    0.086,
+    0.026
+   ],
+   "materials": [
+    "wooden_barrels_01_pieces"
+   ]
+  },
+  "wooden_barrels_01_piece11": {
+   "src_tris": 40,
+   "lod_tris": [
+    40,
+    40
+   ],
+   "size": [
+    0.572,
+    0.099,
+    0.015
+   ],
+   "materials": [
+    "wooden_barrels_01_pieces"
+   ]
+  },
+  "wooden_barrels_01_piece12": {
+   "src_tris": 58,
+   "lod_tris": [
+    58,
+    58
+   ],
+   "size": [
+    0.383,
+    0.085,
+    0.015
+   ],
+   "materials": [
+    "wooden_barrels_01_pieces"
+   ]
+  },
+  "wooden_barrels_01_piece13": {
+   "src_tris": 62,
+   "lod_tris": [
+    62,
+    62
+   ],
+   "size": [
+    0.534,
+    0.099,
+    0.015
+   ],
+   "materials": [
+    "wooden_barrels_01_pieces"
+   ]
+  },
+  "wooden_barrels_01_piece14": {
+   "src_tris": 32,
+   "lod_tris": [
+    32,
+    32
+   ],
+   "size": [
+    0.572,
+    0.1,
+    0.02
+   ],
+   "materials": [
+    "wooden_barrels_01_pieces"
+   ]
+  },
+  "wooden_barrels_01_piece15": {
+   "src_tris": 68,
+   "lod_tris": [
+    68,
+    68
+   ],
+   "size": [
+    0.051,
+    0.27,
+    0.028
+   ],
+   "materials": [
+    "wooden_barrels_01_pieces"
+   ]
+  },
+  "wooden_barrels_01_piece16": {
+   "src_tris": 84,
+   "lod_tris": [
+    84,
+    84
+   ],
+   "size": [
+    0.093,
+    0.39,
+    0.03
+   ],
+   "materials": [
+    "wooden_barrels_01_pieces"
+   ]
+  },
+  "wooden_barrels_01_piece17": {
+   "src_tris": 116,
+   "lod_tris": [
+    116,
+    116
+   ],
+   "size": [
+    0.139,
+    0.494,
+    0.03
+   ],
+   "materials": [
+    "wooden_barrels_01_pieces"
+   ]
+  }
+ }
+}

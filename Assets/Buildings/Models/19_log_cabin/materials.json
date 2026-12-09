@@ -1,0 +1,105 @@
+{
+ "name": "19_log_cabin",
+ "tris": 28924,
+ "size": [
+  4.951690196990967,
+  4.968005180358887,
+  3.868236541748047
+ ],
+ "materials": {
+  "Old_planks_2_5": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.042294859886169434,
+   "albedo": "Old_planks_2_5_albedo.jpg",
+   "alpha_tex": false
+  },
+  "Dellis_American_Oak_Tar_2_118": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.042294859886169434,
+   "albedo": "Dellis_American_Oak_Tar_2_118_albedo.jpg",
+   "alpha_tex": false
+  },
+  "Dark_Stained_Oak_3D_Procedural_Cabana_32": {
+   "color": [
+    0.02074251137673855,
+    0.011569279246032238,
+    0.0035781338810920715,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.042294859886169434
+  },
+  "Old_planks_2_5_0": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.042294859886169434,
+   "albedo": "Old_planks_2_5_0_albedo.jpg",
+   "alpha_tex": false
+  },
+  "Stainless_Steel_Rough_19": {
+   "color": [
+    0.25238099694252014,
+    0.25238099694252014,
+    0.25238099694252014,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 1.0,
+   "smooth": 0.6158075332641602
+  },
+  "Stainless_Steel_Polished_5": {
+   "color": [
+    0.3002697825431824,
+    0.3002697825431824,
+    0.3002697825431824,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 1.0,
+   "smooth": 0.7130903005599976
+  },
+  "Area_Light_1200_Lumen_Warm_2": {
+   "color": [
+    0.7354159951210022,
+    0.503940999507904,
+    0.3068920075893402,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 1.0
+  },
+  "Glass_Basic_White_2": {
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "transparent": true,
+   "metal": 0.0,
+   "smooth": 0.042294859886169434
+  }
+ }
+}

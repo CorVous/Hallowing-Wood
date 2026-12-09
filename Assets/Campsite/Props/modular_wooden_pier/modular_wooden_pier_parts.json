@@ -1,0 +1,119 @@
+{
+ "materials": [
+  "modular_wooden_pier_planks",
+  "modular_wooden_pier_poles",
+  "modular_wooden_pier_poles.001"
+ ],
+ "parts": {
+  "modular_wooden_pier_planks": {
+   "src_tris": 5512,
+   "lod_tris": [
+    2999,
+    800
+   ],
+   "size": [
+    2.524,
+    2.203,
+    0.08
+   ],
+   "materials": [
+    "modular_wooden_pier_planks"
+   ]
+  },
+  "modular_wooden_pier_poles": {
+   "src_tris": 2460,
+   "lod_tris": [
+    2460,
+    800
+   ],
+   "size": [
+    2.212,
+    3.081,
+    3.849
+   ],
+   "materials": [
+    "modular_wooden_pier_poles"
+   ]
+  },
+  "modular_wooden_pier_section_01": {
+   "src_tris": 23280,
+   "lod_tris": [
+    2999,
+    800
+   ],
+   "size": [
+    2.49,
+    3.518,
+    4.266
+   ],
+   "materials": [
+    "modular_wooden_pier_planks",
+    "modular_wooden_pier_poles.001"
+   ]
+  },
+  "modular_wooden_pier_section_02": {
+   "src_tris": 11758,
+   "lod_tris": [
+    2999,
+    800
+   ],
+   "size": [
+    2.507,
+    3.392,
+    3.838
+   ],
+   "materials": [
+    "modular_wooden_pier_planks",
+    "modular_wooden_pier_poles.001"
+   ]
+  },
+  "modular_wooden_pier_section_03": {
+   "src_tris": 14162,
+   "lod_tris": [
+    2999,
+    800
+   ],
+   "size": [
+    2.507,
+    3.392,
+    3.838
+   ],
+   "materials": [
+    "modular_wooden_pier_planks",
+    "modular_wooden_pier_poles.001"
+   ]
+  },
+  "modular_wooden_pier_section_04": {
+   "src_tris": 14598,
+   "lod_tris": [
+    3000,
+    800
+   ],
+   "size": [
+    2.458,
+    3.158,
+    4.158
+   ],
+   "materials": [
+    "modular_wooden_pier_planks",
+    "modular_wooden_pier_poles.001"
+   ]
+  },
+  "modular_wooden_pier_section_05": {
+   "src_tris": 13010,
+   "lod_tris": [
+    3000,
+    800
+   ],
+   "size": [
+    3.102,
+    0.465,
+    7.001
+   ],
+   "materials": [
+    "modular_wooden_pier_planks",
+    "modular_wooden_pier_poles.001"
+   ]
+  }
+ }
+}

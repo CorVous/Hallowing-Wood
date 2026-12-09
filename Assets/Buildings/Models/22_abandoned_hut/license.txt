@@ -1,0 +1,11 @@
+Model Information:
+* title:	Abandoned Hut
+* source:	https://sketchfab.com/3d-models/abandoned-hut-9b66bddd3498456fb0cf5451904168ba
+* author:	Rafael Rodrigues (https://sketchfab.com/RafaelBR873D)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Abandoned Hut" (https://sketchfab.com/3d-models/abandoned-hut-9b66bddd3498456fb0cf5451904168ba) by Rafael Rodrigues (https://sketchfab.com/RafaelBR873D) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

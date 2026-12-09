@@ -1,0 +1,22 @@
+{
+ "materials": [
+  "shrub_04"
+ ],
+ "parts": {
+  "shrub_04": {
+   "src_tris": 27327,
+   "lod_tris": [
+    1800,
+    1029
+   ],
+   "size": [
+    0.584,
+    0.146,
+    0.219
+   ],
+   "materials": [
+    "shrub_04"
+   ]
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "name": "07_old_wooden_shed",
+ "tris": 18278,
+ "size": [
+  3.388705253601074,
+  3.0591015815734863,
+  3.279717206954956
+ ],
+ "materials": {
+  "Tex1": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.054,
+   "albedo": "Tex1_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "Tex1_normal.png"
+  },
+  "Tex2": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "Tex2_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "Tex2_normal.png",
+   "ms": "Tex2_ms.png"
+  }
+ }
+}

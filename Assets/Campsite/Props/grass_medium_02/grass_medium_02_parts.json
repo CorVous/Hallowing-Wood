@@ -1,0 +1,82 @@
+{
+ "materials": [
+  "grass_medium_02"
+ ],
+ "parts": {
+  "grass_medium_02_a": {
+   "src_tris": 714,
+   "lod_tris": [
+    500,
+    150
+   ],
+   "size": [
+    0.119,
+    0.12,
+    0.157
+   ],
+   "materials": [
+    "grass_medium_02"
+   ]
+  },
+  "grass_medium_02_b": {
+   "src_tris": 1760,
+   "lod_tris": [
+    500,
+    150
+   ],
+   "size": [
+    0.179,
+    0.199,
+    0.18
+   ],
+   "materials": [
+    "grass_medium_02"
+   ]
+  },
+  "grass_medium_02_c": {
+   "src_tris": 1215,
+   "lod_tris": [
+    500,
+    149
+   ],
+   "size": [
+    0.262,
+    0.25,
+    0.232
+   ],
+   "materials": [
+    "grass_medium_02"
+   ]
+  },
+  "grass_medium_02_d": {
+   "src_tris": 2489,
+   "lod_tris": [
+    500,
+    149
+   ],
+   "size": [
+    0.317,
+    0.362,
+    0.26
+   ],
+   "materials": [
+    "grass_medium_02"
+   ]
+  },
+  "grass_medium_02_e": {
+   "src_tris": 1664,
+   "lod_tris": [
+    499,
+    150
+   ],
+   "size": [
+    0.356,
+    0.433,
+    0.403
+   ],
+   "materials": [
+    "grass_medium_02"
+   ]
+  }
+ }
+}

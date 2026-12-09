@@ -1,0 +1,10 @@
+var cg = new GameObject("tmpcam"); var cam = cg.AddComponent<Camera>();
+cam.orthographic = true; cam.orthographicSize = 300; cam.nearClipPlane = 1; cam.farClipPlane = 600;
+cam.transform.position = new Vector3(0, 400, 0); cam.transform.rotation = Quaternion.Euler(90, 0, 0);
+cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Color.black;
+var rt = new RenderTexture(1024, 1024, 24); cam.targetTexture = rt;
+cam.Render(); RenderTexture.active = rt;
+var tex = new Texture2D(1024, 1024, TextureFormat.RGB24, false); tex.ReadPixels(new Rect(0,0,1024,1024),0,0); tex.Apply();
+System.IO.File.WriteAllBytes("D:/VRChat Worlds/Campsite/mech/r10/map_raw.png", tex.EncodeToPNG());
+RenderTexture.active = null; cam.targetTexture = null; UnityEngine.Object.DestroyImmediate(rt); UnityEngine.Object.DestroyImmediate(cg); UnityEngine.Object.DestroyImmediate(tex);
+return "ok";

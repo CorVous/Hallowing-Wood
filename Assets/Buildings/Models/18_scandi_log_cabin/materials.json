@@ -1,0 +1,127 @@
+{
+ "name": "18_scandi_log_cabin",
+ "tris": 29253,
+ "size": [
+  7.697913646697998,
+  9.103541374206543,
+  5.890892028808594
+ ],
+ "materials": {
+  "Roof": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "Roof_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "Roof_normal.png",
+   "ms": "Roof_ms.png"
+  },
+  "DoorAndWindows": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "DoorAndWindows_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "DoorAndWindows_normal.png",
+   "ms": "DoorAndWindows_ms.png"
+  },
+  "WindowGlass": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": true,
+   "metal": 0.0,
+   "smooth": 0.5
+  },
+  "Floor": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "Floor_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "Floor_normal.png",
+   "ms": "Floor_ms.png"
+  },
+  "Wooden_Support_Struct": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "Wooden_Support_Struct_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "Wooden_Support_Struct_normal.png",
+   "ms": "Wooden_Support_Struct_ms.png"
+  },
+  "Building_Base": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "Building_Base_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "Building_Base_normal.png",
+   "ms": "Building_Base_ms.png"
+  },
+  "Walls_Front_and_Back": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "Walls_Front_and_Back_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "Walls_Front_and_Back_normal.png",
+   "ms": "Walls_Front_and_Back_ms.png"
+  },
+  "Walls_Sides": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "Walls_Sides_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "Walls_Sides_normal.png",
+   "ms": "Walls_Sides_ms.png"
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "name": "21_old_forest_hut",
+ "tris": 5548,
+ "size": [
+  3.1999998092651367,
+  3.142134428024292,
+  2.8106746673583984
+ ],
+ "materials": {
+  "material": {
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "transparent": false,
+   "metal": 0.0,
+   "smooth": 0.5,
+   "albedo": "material_albedo.jpg",
+   "alpha_tex": false,
+   "normal": "material_normal.png",
+   "ms": "material_ms.png"
+  }
+ }
+}

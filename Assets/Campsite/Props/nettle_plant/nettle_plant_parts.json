@@ -1,0 +1,97 @@
+{
+ "materials": [
+  "nettle_plant"
+ ],
+ "parts": {
+  "nettle_plant_medium_a_LOD0": {
+   "src_tris": 5896,
+   "lod_tris": [
+    899,
+    262
+   ],
+   "size": [
+    0.077,
+    0.089,
+    0.131
+   ],
+   "materials": [
+    "nettle_plant"
+   ]
+  },
+  "nettle_plant_medium_b_LOD0": {
+   "src_tris": 5664,
+   "lod_tris": [
+    899,
+    286
+   ],
+   "size": [
+    0.065,
+    0.066,
+    0.105
+   ],
+   "materials": [
+    "nettle_plant"
+   ]
+  },
+  "nettle_plant_small_a_LOD0": {
+   "src_tris": 3592,
+   "lod_tris": [
+    900,
+    249
+   ],
+   "size": [
+    0.064,
+    0.043,
+    0.063
+   ],
+   "materials": [
+    "nettle_plant"
+   ]
+  },
+  "nettle_plant_small_b_LOD0": {
+   "src_tris": 1088,
+   "lod_tris": [
+    899,
+    250
+   ],
+   "size": [
+    0.06,
+    0.039,
+    0.022
+   ],
+   "materials": [
+    "nettle_plant"
+   ]
+  },
+  "nettle_plant_tall_a_LOD0": {
+   "src_tris": 6984,
+   "lod_tris": [
+    898,
+    338
+   ],
+   "size": [
+    0.104,
+    0.09,
+    0.217
+   ],
+   "materials": [
+    "nettle_plant"
+   ]
+  },
+  "nettle_plant_tall_b_LOD0": {
+   "src_tris": 8080,
+   "lod_tris": [
+    900,
+    382
+   ],
+   "size": [
+    0.082,
+    0.095,
+    0.193
+   ],
+   "materials": [
+    "nettle_plant"
+   ]
+  }
+ }
+}

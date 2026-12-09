@@ -1,0 +1,24 @@
+{
+ "materials": [
+  "wooden_lantern_01",
+  "wooden_lantern_01_glass"
+ ],
+ "parts": {
+  "wooden_lantern_01": {
+   "src_tris": 8321,
+   "lod_tris": [
+    2999,
+    700
+   ],
+   "size": [
+    0.221,
+    0.235,
+    0.53
+   ],
+   "materials": [
+    "wooden_lantern_01",
+    "wooden_lantern_01_glass"
+   ]
+  }
+ }
+}

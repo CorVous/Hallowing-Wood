@@ -1,0 +1,22 @@
+{
+ "name": "boulder_angular",
+ "uid": "bbaab2e90e7746dd969cecee61fcfbc1",
+ "scan_tris": 178376,
+ "lod_tris": [
+  6000,
+  1500,
+  400
+ ],
+ "size": [
+  3.8,
+  2.26,
+  2.12
+ ],
+ "buried": 0.26,
+ "materials": {
+  "MossyForestRock_B_Retop_u1_v1": {
+   "albedo": "boulder_angular_0_albedo.png",
+   "normal": "boulder_angular_0_normal.png"
+  }
+ }
+}
