@@ -8,6 +8,15 @@
 //    LIGHTMAP_SHADOW_MIXING / SHADOWS_SHADOWMASK are never set;
 //  - post-processing Uber: Campsite's profiles use Bloom (fast mode off), Color Grading, Vignette and AO only, so lens
 //    distortion, chromatic aberration, grain and low-quality bloom are never on.
+//  - (12-09) realtime shadow receiving outside the ShadowCaster pass: the sun casts no shadows (scene setting, and
+//    CampGraphics only restores the scene's own setting, None) and the campfire point lights are unshadowed, so
+//    SHADOWS_SCREEN / SHADOWS_DEPTH / SHADOWS_CUBE / SHADOWS_SOFT never turn on for the world's own lights. A shadowed
+//    light an avatar brings in still lights the props: Unity draws the closest kept variant, the same one without its
+//    shadow. ShadowCaster passes keep theirs (the camera depth texture renders through them).
+//  - (12-09) terrain shaders nothing draws: Terrain AO's Fallback "Nature/Terrain/Diffuse" (with its Diffuse-AddPass and
+//    Diffuse-Base) only runs on GPUs that can't run Terrain AO itself, and Standard-AddPass only draws a terrain with
+//    more than 4 layers (ForestTerrain has 4). If a 5th terrain layer is ever added, take Standard-AddPass out of NeverDrawn.
+// 12-09 audit: 30,951 kept variants (vertex + fragment) -> about 14,000 with the two additions.
 // Logs "[CampsiteShaderStrip] kept N of M" at the end of each build's shader compile (per shader in -verbose builds).
 // If a new effect or baked lighting is ever added, update the lists below.
 using System.Collections.Generic;
@@ -30,6 +39,16 @@ public class CampsiteShaderStrip : IPreprocessShaders, IPostprocessBuildWithRepo
     };
     static readonly string[] UnusedPost = { "DISTORT", "CHROMATIC_ABERRATION", "CHROMATIC_ABERRATION_LOW", "GRAIN", "BLOOM_LOW" };
 
+    static readonly ShaderKeyword[] ShadowRecv =
+    {
+        new ShaderKeyword("SHADOWS_SCREEN"), new ShaderKeyword("SHADOWS_DEPTH"), new ShaderKeyword("SHADOWS_CUBE"), new ShaderKeyword("SHADOWS_SOFT"),
+    };
+    static readonly HashSet<string> NeverDrawn = new HashSet<string>
+    {
+        "Nature/Terrain/Diffuse", "Hidden/TerrainEngine/Splatmap/Diffuse-AddPass", "Hidden/TerrainEngine/Splatmap/Diffuse-Base",
+        "Hidden/TerrainEngine/Splatmap/Standard-AddPass",
+    };
+
     static long seen, kept;
 
     public void OnProcessShader(Shader shader, ShaderSnippetData snippet, IList<ShaderCompilerData> data)
@@ -37,7 +56,7 @@ public class CampsiteShaderStrip : IPreprocessShaders, IPostprocessBuildWithRepo
         int before = data.Count;
         seen += before;
         var pass = snippet.passType;
-        if (pass == PassType.Deferred || pass == PassType.Meta)
+        if (pass == PassType.Deferred || pass == PassType.Meta || NeverDrawn.Contains(shader.name))
         {
             data.Clear();
             return;
@@ -50,6 +69,7 @@ public class CampsiteShaderStrip : IPreprocessShaders, IPostprocessBuildWithRepo
             var set = data[i].shaderKeywordSet;
             bool drop = false;
             foreach (var k in NoLightmaps) if (set.IsEnabled(k)) { drop = true; break; }
+            if (!drop && pass != PassType.ShadowCaster) foreach (var k in ShadowRecv) if (set.IsEnabled(k)) { drop = true; break; }
             if (!drop && uber) foreach (var k in post) if (set.IsEnabled(k)) { drop = true; break; }
             if (drop) data.RemoveAt(i);
         }
