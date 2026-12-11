@@ -19,7 +19,7 @@ public static class CoolerSetup
     {
         Importers();
         if (!AssetDatabase.IsValidFolder(Dir + "Generated")) AssetDatabase.CreateFolder("Assets/Cooler", "Generated");
-        var mesh = AssetDatabase.LoadAllAssetsAtPath(Dir + "Models/esky_cooler.fbx").OfType<Mesh>().FirstOrDefault();
+        var mesh = AssetDatabase.LoadAllAssetsAtPath(Dir + "Models/esky_cooler.fbx").OfType<Mesh>().FirstOrDefault(m => m.name == "esky_cooler");
         if (mesh == null) { Debug.LogError("[Cooler] no mesh in esky_cooler.fbx"); return; }
         var mat = Mat();
         var g = new GameObject("Cooler");
@@ -38,6 +38,52 @@ public static class CoolerSetup
         PrefabUtility.SaveAsPrefabAsset(g, PrefabPath);
         Object.DestroyImmediate(g);
         Debug.Log($"[Cooler] prefab {PrefabPath}: {mesh.triangles.Length / 3} tris, size {b.size:F2}");
+        OpenLid();
+    }
+
+    // 12-11 (Cor: "use the cooler to put perishables into for the kitchen"): the model is split into the body (mesh
+    // esky_cooler, hollow: inner walls and a floor) and the lid (esky_lid, pivot on the back hinge line;
+    // Tools~/prep_cooler_open.py). The lid stands open (LidOpen degrees about the hinge, swung up and back) on a child of
+    // the model, so the food inside shows and can be reached. The one box round the whole cooler becomes a floor, four
+    // walls and the lid's own box, so a hand or a ray reaches the food inside. Edits the prefab in place (the scene's
+    // instance keeps its links). Idempotent.
+    const float LidOpen = 105f;
+    static readonly Vector3 Hinge = new Vector3(0f, 0.2805f, 0.2261f);   // in the model's mesh space
+
+    [MenuItem("Campsite/Cooler/Open lid + hollow colliders (prefab)")]
+    public static string OpenLid()
+    {
+        var all = AssetDatabase.LoadAllAssetsAtPath(Dir + "Models/esky_cooler.fbx").OfType<Mesh>().ToArray();
+        var body = all.FirstOrDefault(m => m.name == "esky_cooler"); var lidMesh = all.FirstOrDefault(m => m.name == "esky_lid");
+        if (body == null || lidMesh == null) return "[Cooler] esky_cooler.fbx has no body + lid (run prep_cooler_open.py)";
+        var g = PrefabUtility.LoadPrefabContents(PrefabPath);
+        var model = g.transform.Find("model");
+        var mr = model.GetComponent<MeshRenderer>();
+        var lid = model.Find("lid");
+        if (lid == null) { lid = new GameObject("lid").transform; lid.SetParent(model, false); lid.gameObject.AddComponent<MeshFilter>(); var lr0 = lid.gameObject.AddComponent<MeshRenderer>(); }
+        lid.localPosition = Hinge; lid.localRotation = Quaternion.Euler(LidOpen, 0f, 0f);
+        lid.GetComponent<MeshFilter>().sharedMesh = lidMesh;
+        var lr = lid.GetComponent<MeshRenderer>(); lr.sharedMaterial = mr.sharedMaterial; lr.lightProbeUsage = mr.lightProbeUsage;
+        GameObjectUtility.SetStaticEditorFlags(lid.gameObject, GameObjectUtility.GetStaticEditorFlags(model.gameObject));
+        lid.gameObject.layer = model.gameObject.layer;
+        // colliders: floor + walls on the root (root space = mesh space + model offset), the lid's box on the lid
+        foreach (var c in g.GetComponents<BoxCollider>()) Object.DestroyImmediate(c);
+        var o = model.localPosition;
+        var bb = body.bounds;   // x +-0.386 (handles in), z +-0.226, y 0..0.306
+        float x0 = 0.349f, x1 = 0.386f, z0 = 0.17f, z1 = 0.226f, top = 0.282f, floor = 0.021f;
+        void Box(Vector3 min, Vector3 max) { var bc = g.AddComponent<BoxCollider>(); bc.center = o + (min + max) / 2f; bc.size = max - min; }
+        Box(new Vector3(-x1, 0f, -z1), new Vector3(x1, floor, z1));            // floor
+        Box(new Vector3(-x1, 0f, -z1), new Vector3(-x0, top, z1));             // left wall
+        Box(new Vector3(x0, 0f, -z1), new Vector3(x1, top, z1));               // right wall
+        Box(new Vector3(-x0, 0f, -z1), new Vector3(x0, top, -z0));             // front wall
+        Box(new Vector3(-x0, 0f, z0), new Vector3(x0, top, z1));               // back wall
+        foreach (var c in lid.GetComponents<BoxCollider>()) Object.DestroyImmediate(c);
+        var lb = lidMesh.bounds; var lc = lid.gameObject.AddComponent<BoxCollider>(); lc.center = lb.center; lc.size = lb.size;
+        var lod = g.GetComponent<LODGroup>();
+        lod.SetLODs(new[] { new LOD(0.012f, new Renderer[] { mr, lr }) });
+        PrefabUtility.SaveAsPrefabAsset(g, PrefabPath);
+        PrefabUtility.UnloadPrefabContents(g);
+        return $"[Cooler] lid open {LidOpen} deg, 5 hollow boxes + lid box (body {bb.size:F3})";
     }
 
     static void Importers()
