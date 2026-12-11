@@ -133,20 +133,40 @@ public static class DumpsterSetup
     [MenuItem("Campsite/Dumpster/Place near the stage camp (open scene)")]
     public static void PlaceMenu() { Debug.Log(Place(new Vector3(-80f, 0f, 10f))); EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene()); }
 
-    public static string Place(Vector3 near)
+    // Cor 12-11: by the park's restroom (the vault toilet on the campground road), on its dirt pad beside it, the open
+    // front toward the road
+    [MenuItem("Campsite/Dumpster/Place by the restroom (open scene)")]
+    public static void PlaceRestroomMenu() { Debug.Log(PlaceRestroom()); EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene()); }
+    public static string PlaceRestroom()
+    {
+        var wc = GameObject.Find("VaultToilet");
+        if (wc == null) return "no VaultToilet";
+        var t = wc.transform; var f = t.forward; f.y = 0; f.Normalize(); var side = Vector3.Cross(Vector3.up, f);
+        // the doors are on the toilet's -Z face: stand beside it, open front the same way as the doors
+        string r = "";
+        foreach (float sx in new[] { 1f, -1f })
+        {
+            var at = t.position + side * (3.3f * sx) - f * 0.4f;
+            r = Place(at, at - f * 10f, 1.5f);
+            if (r.StartsWith("dumpster at")) return r;
+        }
+        return r;
+    }
+
+    public static string Place(Vector3 near) { var camp = GameObject.Find("StageTable"); return Place(near, camp != null ? camp.transform.position : near, 14f); }
+
+    public static string Place(Vector3 near, Vector3 look, float reach)
     {
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
         if (prefab == null) { Debug.Log(Build()); prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath); }
         foreach (var old in Object.FindObjectsOfType<Dumpster>(true).Select(x => x.transform.root.gameObject).Distinct().ToList()) Object.DestroyImmediate(old);
         var lm = Object.FindObjectOfType<LitterManager>(true);
-        var camp = GameObject.Find("StageTable");
-        var look = camp != null ? camp.transform.position : near;
         var cols = prefab.GetComponents<BoxCollider>();
         var bmin = cols.Select(c => c.center - c.size / 2).Aggregate(Vector3.Min); var bmax = cols.Select(c => c.center + c.size / 2).Aggregate(Vector3.Max);
         var half = (bmax - bmin) / 2 + new Vector3(0.3f, 0f, 0.3f); var ctr = (bmin + bmax) / 2;
         Physics.SyncTransforms();
         int mask = ~(1 << Foliage | 1 << PickupLayer | 1 << IgnoreRaycast);
-        for (float r = 0f; r <= 14f; r += 0.5f)
+        for (float r = 0f; r <= reach; r += 0.25f)
             for (int a = 0; a < 24; a++)
             {
                 var p0 = near + Quaternion.Euler(0, a * 15f, 0) * Vector3.forward * r;
