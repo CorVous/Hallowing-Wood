@@ -42,5 +42,5 @@ through (~~like this~~) with the commit when it's done.
 - 2026-12-08: Keep the rain on in Performance (it is switched off there) and make it cheap; time each rain piece first. (Cor, project chat)
 - 2026-12-08: Trim shader variants: 15.7k compiled on a cold cache (Prop Fade ~10k, deferred passes unused) made the upload take ~1 h. (Cor, thread)
 - 2026-12-08: Foliage breeze not seen: Full only, Campsite/Foliage only, ~1 cm on low plants; run it in every mode and stronger. (Cor, project chat)
-| 2026-12-11 | Admin-free map: the items left parked in the shack pools (under the map, off) are still in the scene. Deleting them needs every registry that lists them trimmed (HeldGhost.all, CookKitchen foods/vessels, FireManager fuel* parallel arrays, TentManager hammer arrays, LightVolumeManager, ItemSync chunks, ...). Saves scene size and a little load time. | R11NoAdmin |
-| 2026-12-11 | Dumpster for emptying trash cans: waiting on Cor's model pick (Blend Swap 17893 CC-BY or 23026 CC0). | Cor 12-11 |
+- 2026-12-11: Admin-free map: the items left parked in the shack pools (under the map, off) are still in the scene. Deleting them needs every registry that lists them trimmed (HeldGhost.all, CookKitchen foods/vessels, FireManager fuel* parallel arrays, TentManager hammer arrays, LightVolumeManager, ItemSync chunks, ...). Saves scene size and a little load time. (R11NoAdmin)
+- 2026-12-11: Dumpster for emptying trash cans: waiting on Cor's model pick (Blend Swap 17893 CC-BY or 23026 CC0). (Cor 12-11 thread)
