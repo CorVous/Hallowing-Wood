@@ -37,7 +37,7 @@ through (~~like this~~) with the commit when it's done.
 - ~~2026-12-04: Chalkboard chalk text not seen in a batch still (setting Text.text in batch had no effect); check the writing shows on the slate in VR. (r33)~~ done 6a77e3d / 1b2ae04 / a8436f0
 - ~~2026-12-04: Camp options board in the shed still has the old teleport list (no new cabin spots); make it a map too? (r33 UI helper)~~ done 7fc6009 / 6a77e3d (teleport map boards)
 - DONE 2026-12-05 (640 -> 220, R10TrashThird): Cut down the litter: too much trash around the map at the event. Lower the scattered trash count (LitterManager pieces / R9 litter patch), Cor to say how much. (Cor 12-04 project chat, after the event)
-- 2026-12-04: Supply board half invisible in VRChat at the event (still clickable). Do NOT fix for now: Cor is prepping the map for non-RP use with fewer buttons, so the boards will be trimmed instead. (Cor 12-04 project chat, after the event)
+- ~~2026-12-04: Supply board half invisible in VRChat at the event (still clickable). Do NOT fix for now: Cor is prepping the map for non-RP use with fewer buttons, so the boards will be trimmed instead. (Cor 12-04 project chat, after the event)~~ Fixed 12-10 in a95bede (client UI material swap to queue 3000).
 - 2026-12-05: Standard pickup script for all future maps from the Campsite lessons (ItemTick, hand-bone ride or VRCObjectSync, resting items without physics, one-grab hold, same reach/drop). (Cor 12-05 thread)
 - 2026-12-08: Keep the rain on in Performance (it is switched off there) and make it cheap; time each rain piece first. (Cor, project chat)
 - 2026-12-08: Trim shader variants: 15.7k compiled on a cold cache (Prop Fade ~10k, deferred passes unused) made the upload take ~1 h. (Cor, thread)
