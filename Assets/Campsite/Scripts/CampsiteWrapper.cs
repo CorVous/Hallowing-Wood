@@ -9,7 +9,8 @@ using VRC.Udon;
 // drops the player by that much and nothing around them changes. Near the line the RED_SIM fog thickens for this
 // player only (visibility ~10 m at the line, back to the authored fog ~160 m in), so the terrain's end and anyone
 // popping in or out stay hidden.
-// Cost: one poll, 5 Hz within ~170 m of a line, 1 Hz further in, 0.5 Hz deep inside (camp); no per-frame work.
+// Cost: one poll, 5 Hz within ~170 m of a line, 1 Hz further in, 0.5 Hz deep inside (camp; 2 Hz in Performance);
+// per-frame work only while a fog density eases to a new value.
 //
 // The white-out band (Cor 12-03: "make it so thick that I can't see anything at all ... can't even see a foot ahead"):
 // the density above is one number for the whole fog, so standing back from the line you could still see into the edge.
@@ -45,7 +46,34 @@ public class CampsiteWrapper : UdonSharpBehaviour
     public Color edgeColor = new Color(0.35f, 0.37f, 0.35f, 1f); // linear; only when the fog has no medium (it uses the medium's own colour)
     public float edgeBright = 1f;      // the band's colour x this: raise it if the band reads darker than the lit fog in front of it
 
+    // 12-11 (Cor: "the flickering fog by the lake is really rough again"): the lake's east half lies inside the edge
+    // fade (|x| > 125). The poll used to write a new density every 0.2 s, so walking there the whole view's fog stepped
+    // 5 times a second, and CampLights' day / night fade (10 Hz, authored density) and this poll (raised density)
+    // overwrote each other in turn. Now the poll only sets a target, _Ease moves the density there frame by frame
+    // (time constant `ease`), and CampLights / CampGraphics call _Refog() right after they write a density, in the
+    // same frame, so the fog manager only ever sees the combined value.
+    public float ease = 0.35f;
+
+    // 12-11 (Cor: "the fog on performance needs to get thicker by the lake like normal as well as on the edges (super
+    // duper thick)"): Performance has no volumetric fog, only Unity's exponential fog: one density for the whole view.
+    // CampGraphics sets `performance` and this drives RenderSettings.fogDensity from the eye: perfBase up high,
+    // perfLake down in the lake's basin (the volumetric fog's own bottom / top layer split: BetweenHeight +
+    // BetweenFade, read from the fog manager), and near a wrap line at least the edge curve with perfNearVis metres
+    // seen at the line and perfBandVis fogBand metres in (the same 40 m as Full there, so the dock reads as in Full).
+    // Unity's fog never reaches the skybox, so the edge's share also goes to skyDome (Campsite/Sky Fog Dome, one
+    // draw, on only in Performance near a line) through the global _UdonCampSkyFog, and the sky fills with fog too.
+    // The fog colour follows the volumetric fog's bottom colour (day / night) on every poll.
+    // Cost: the poll (2 Hz, 5 Hz near a line) and a few writes per frame only while a density is easing.
+    [Header("Performance fog (Unity exponential)")]
+    public bool performance;
+    public float perfBase = 0.06f, perfLake = 0.12f;
+    public float perfNearVis = 1f, perfBandVis = 40f;
+    public GameObject skyDome;
+
     float baseTop, baseBottom, wroteTop = -1f, wroteBottom = -1f;
+    float tgtS, curS, tgtP, curP = -1f, tgtE, curE, layerY = -6.9f, layerFade = 6f;
+    int skyFogId = -1;
+    bool easing, layerRead;
     bool applied, pending;
     Vector3 lastFrom;
     float pauseUntil;
@@ -73,10 +101,81 @@ public class CampsiteWrapper : UdonSharpBehaviour
             Wrap(lp, p);
             p = lp.GetPosition();
             float a = line - Mathf.Max(Mathf.Abs(p.x), Mathf.Abs(p.z));   // metres inside the nearest line
-            ApplyFog(a);
-            next = a < fogFadeEnd + 10f ? 0.2f : (a < 230f ? 1f : 2f);
+            Targets(a, lp.GetTrackingData(VRCPlayerApi.TrackingDataType.Head).position.y);
+            next = a < fogFadeEnd + 10f ? 0.2f : (performance ? 0.5f : (a < 230f ? 1f : 2f));
         }
         SendCustomEventDelayedSeconds(nameof(_Poll), next);
+    }
+
+    void Targets(float a, float eyeY)
+    {
+        tgtS = EdgeSigma(a, fogNearVis, fogBandVis);
+        if (performance)
+        {
+            if (!layerRead && fog != null)
+            {
+                object bh = fog.GetProgramVariable("BetweenHeight"); object bf = fog.GetProgramVariable("BetweenFade");
+                if (bh != null) layerY = (float)bh; if (bf != null) layerFade = Mathf.Max((float)bf, 0.5f);
+                layerRead = true;
+            }
+            float w = Mathf.SmoothStep(0f, 1f, (eyeY - layerY) / layerFade);   // 0 in the lake's basin, 1 above it
+            tgtE = EdgeSigma(a, perfNearVis, perfBandVis);
+            tgtP = Mathf.Max(Mathf.Lerp(perfLake, perfBase, w), tgtE);
+            if (fog != null) { object bc = fog.GetProgramVariable("BottomColor"); if (bc != null) RenderSettings.fogColor = (Color)bc; }
+        }
+        else tgtE = 0f;
+        if (!easing && (tgtS != curS || tgtE != curE || (performance && tgtP != curP)))
+        {
+            easing = true;
+            SendCustomEventDelayedFrames(nameof(_Ease), 1);
+        }
+    }
+
+    public void _Ease()
+    {
+        float k = 1f - Mathf.Exp(-Time.deltaTime / Mathf.Max(ease, 0.01f));
+        curS = Near(curS, tgtS, k);
+        ApplyFog(curS);
+        if (performance)
+        {
+            curP = curP < 0f ? tgtP : Near(curP, tgtP, k);
+            RenderSettings.fogDensity = curP;
+        }
+        curE = Near(curE, tgtE, k);
+        SkyFog();
+        easing = curS != tgtS || curE != tgtE || (performance && curP != tgtP);
+        if (easing) SendCustomEventDelayedFrames(nameof(_Ease), 1);
+    }
+
+    // eased step that lands exactly on the target once within 0.5 %
+    float Near(float c, float t, float k)
+    {
+        float n = c + (t - c) * k;
+        return Mathf.Abs(t - n) <= 0.005f * Mathf.Max(t, c) + 1e-6f ? t : n;
+    }
+
+    // CampLights (day / night) and CampGraphics (mode) call this right after writing a fog density, so the edge's share
+    // goes back on in the same frame. _Snap (a graphics mode switch) lands both densities at once instead of easing.
+    public void _Refog() { ApplyFog(curS); }
+    public void _Snap()
+    {
+        VRCPlayerApi lp = Networking.LocalPlayer;
+        if (!Utilities.IsValid(lp)) return;
+        Vector3 p = lp.GetPosition();
+        Targets(line - Mathf.Max(Mathf.Abs(p.x), Mathf.Abs(p.z)), lp.GetTrackingData(VRCPlayerApi.TrackingDataType.Head).position.y);
+        curS = tgtS; curP = tgtP; curE = tgtE;
+        ApplyFog(curS);
+        if (performance) RenderSettings.fogDensity = curP;
+        SkyFog();
+    }
+
+    void SkyFog()
+    {
+        if (skyFogId < 0) skyFogId = VRCShader.PropertyToID("_UdonCampSkyFog");
+        float e = performance ? curE : 0f;
+        VRCShader.SetGlobalFloat(skyFogId, e);
+        bool on = e > 1e-4f;
+        if (skyDome != null && skyDome.activeSelf != on) skyDome.SetActive(on);
     }
 
     void Wrap(VRCPlayerApi lp, Vector3 p)
@@ -104,24 +203,23 @@ public class CampsiteWrapper : UdonSharpBehaviour
     }
 
     // extinction per metre the edge wants here (0: no say)
-    float EdgeSigma(float a)
+    float EdgeSigma(float a, float nearVis, float bandVis)
     {
         if (a >= fogFadeEnd) return 0f;
         if (a <= fogBand)
         {
-            float vis = fogNearVis + (fogBandVis - fogNearVis) * Mathf.Max(a, 0f) / fogBand;
+            float vis = nearVis + (bandVis - nearVis) * Mathf.Max(a, 0f) / fogBand;
             return 3f / vis;
         }
         float t = Mathf.SmoothStep(0f, 1f, (a - fogBand) / (fogFadeEnd - fogBand));
-        return Mathf.Exp(Mathf.Lerp(Mathf.Log(3f / fogBandVis), Mathf.Log(fogFloor), t));
+        return Mathf.Exp(Mathf.Lerp(Mathf.Log(3f / bandVis), Mathf.Log(fogFloor), t));
     }
 
     // Both layers' densities raised to at least the edge's, the authored (or day/night, CampLights) values kept as the
     // base: a value someone else wrote since our last write becomes the new base.
-    void ApplyFog(float a)
+    void ApplyFog(float s)
     {
-        if (fog == null) return;
-        float s = EdgeSigma(a);
+        if (fog == null || performance) return;   // Performance: the volumetric fog is off
         if (s <= 0f && !applied) return;
         object ot = fog.GetProgramVariable("TopDensity");
         object ob = fog.GetProgramVariable("BottomDensity");

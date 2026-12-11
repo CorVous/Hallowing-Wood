@@ -56,6 +56,7 @@ public class CampLights : UdonSharpBehaviour
     // so that the light volume brightness on the fog is reduced, rather than there being reduced fog"): night keeps the
     // day's fog (CampLightsSetup sets both ends to the day value) and the lights in the fog dim instead (below)
     public float fogTopDensityDay = 0.011f, fogTopDensityNight = 0.011f;
+    public CampsiteWrapper wrapper;   // 12-11: told right after a fog density write, so the edge fog goes back on in the same frame
     [System.NonSerialized] public float fogScale = 1f;   // 12-07: CampGraphics (Balanced: thicker fog hides the shorter draw distance)
     // the lights in the fog (RED_SIM PointLightsBrightness: every VRC Light Volumes point light, lamps, lanterns, the green
     // light; LightVolumesBrightness: the fog's base light, regular volumes or the ambient probe), by day and at night
@@ -232,6 +233,7 @@ public class CampLights : UdonSharpBehaviour
             fog.SetProgramVariable("PointLightsBrightness", Mathf.Lerp(fogPointLightsDay, fogPointLightsNight, k));
             fog.SetProgramVariable("LightVolumesBrightness", Mathf.Lerp(fogVolumesDay, fogVolumesNight, k));
             fog.SendCustomEvent("MarkFogSettingsDirty");
+            if (wrapper != null) wrapper._Refog();
         }
         ApplyRainLook();
     }

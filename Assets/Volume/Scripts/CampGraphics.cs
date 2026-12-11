@@ -12,8 +12,8 @@ using VRC.SDKBase;
 //  Full         the world as built
 //  Balanced     ground cover, rocks and logs (the Foliage layer) drawn to 70 m only (the fog hides most past that)
 //  Performance  the Foliage layer to 35 m, lighter rain (12-08: Cor wants rain kept), no volumetric fog
-//  Performance swaps the volumetric fog for Unity's own exponential fog (per pixel in each material, no script, no
-//  depth pass), in the volumetric fog's current colour (Cor 12-07)
+//  Performance swaps the volumetric fog for Unity's own exponential fog (per pixel in each material, no depth pass), in
+//  the volumetric fog's current colour (Cor 12-07); CampsiteWrapper sets its density from the eye (lake basin, edges)
 //  Balanced also thickens the fog 1.5x (hides the cut-off); the foliage breeze (_UdonCampWind) runs in every mode
 //  Post-processing on / off: the global post-processing volumes (ambient occlusion, bloom, colour grading)
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
@@ -34,6 +34,7 @@ public class CampGraphics : UdonSharpBehaviour
     // 12-07 (Cor: "make the fog heavier for balanced to hide the pop in more"): Balanced thickens the fog by this much
     public UdonSharpBehaviour fogManager;
     public CampLights lights;
+    public CampsiteWrapper wrapper;   // 12-11: drives Performance's fog density (lake basin, wrap edges) and the edge fog
     public float balancedFog = 1.5f;
     public float performanceFogDensity = 0.06f;
     // 12-07 (Cor picked all five): Balanced (and Performance) also
@@ -139,6 +140,7 @@ public class CampGraphics : UdonSharpBehaviour
         RenderSettings.fogMode = FogMode.Exponential;
         RenderSettings.fogDensity = performanceFogDensity;
         RenderSettings.fog = !weather;
+        if (wrapper != null) { wrapper.performance = !weather; wrapper.perfBase = performanceFogDensity; wrapper._Snap(); }
         if (!weather && cam != null) cam.DepthTextureMode = DepthTextureMode.None;
         Show(rain, true);   // 12-08: rain in every mode (its drops need no depth texture)
         Show(fog, weather);
@@ -161,6 +163,7 @@ public class CampGraphics : UdonSharpBehaviour
         fogManager.SetProgramVariable("BottomDensity", baseBottom * s);
         if (lights != null) { lights.fogScale = s; object ot = fogManager.GetProgramVariable("TopDensity"); if (ot != null) fogManager.SetProgramVariable("TopDensity", lights.fogTopDensityDay * s); }
         fogManager.SendCustomEvent("MarkFogSettingsDirty");
+        if (wrapper != null) wrapper._Refog();
     }
 
     void Show(GameObject[] gs, bool on)
