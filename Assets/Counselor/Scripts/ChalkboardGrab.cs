@@ -44,12 +44,6 @@ public class ChalkboardGrab : UdonSharpBehaviour
     {
         var me = Networking.LocalPlayer;
         if (me == null) return;
-        if (counselor != null && !counselor.IsCounselor(me.playerId))
-        {
-            var pk = (VRCPickup)GetComponent(typeof(VRCPickup));
-            if (pk != null) pk.Drop();
-            return;
-        }
         var sync = GetComponent<ItemSync>();
         if (sync != null) sync.TakeOwn();
     }

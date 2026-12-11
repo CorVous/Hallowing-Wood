@@ -710655,9 +710655,6 @@ MonoBehaviour:
   - {fileID: 1998415532}
   - {fileID: 589352462}
   - {fileID: 827727588}
-  - {fileID: 503036622}
-  - {fileID: 819015013}
-  - {fileID: 1482560892}
   boardCanvas: {fileID: 462692559371489945}
   boardCollider: {fileID: 5362863208136154369}
   claimCard: {fileID: 3701652134183684483}

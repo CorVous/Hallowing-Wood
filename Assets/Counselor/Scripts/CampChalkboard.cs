@@ -12,6 +12,7 @@ using VRC.SDKBase;
 // else got a field to change. Nothing runs per frame.
 // r35 (Cor 12-04: "make both sides independently editable"): each face has its own synced text (message for face 0,
 // message1 for face 1; Manual sync, at most `maxLength` letters each), so the two sides can say different things.
+// 12-11 (Cor: no admin panels): anyone can write; the faces' laser colliders are no longer staff colliders.
 [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
 public class CampChalkboard : UdonSharpBehaviour
 {
@@ -35,7 +36,7 @@ public class CampChalkboard : UdonSharpBehaviour
         if (face < 0) return;
         string s = fields[face].text;
         var me = Networking.LocalPlayer;
-        if (me == null || counselor == null || !counselor.IsCounselor(me.playerId)) { Show(); return; }
+        if (me == null) { Show(); return; }
         if (s.Length > maxLength) s = s.Substring(0, maxLength);
         if (!Networking.IsOwner(gameObject)) Networking.SetOwner(me, gameObject);
         if (face == 0) message = s; else message1 = s;
