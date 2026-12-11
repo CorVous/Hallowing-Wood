@@ -11,7 +11,7 @@ using Object = UnityEngine.Object;
 // resolve draws after it (Transparent+100) using the camera depth texture, which only has the scenery BEHIND the board:
 // so the fog of everything behind a board is painted over the board, and far boards vanish.
 // Fix: every world-space board canvas in the scene draws with one material, Assets/Lights/Generated/ui_board_nofog.mat
-// (the built-in UI/Default shader, so text, sprites, sliced shapes and RectMask2D clipping work as before), with render
+// (12-10: VRChat's Supersampled UI shader, see Ssui; text, sprites, sliced shapes and RectMask2D clipping work as before), with render
 // queue 3120: after the fog resolve (3100), before the lantern glow cards (3150). The boards are then drawn over the fog,
 // fully opaque and as readable in fog as in clear air. Nothing else changes (colours, sizes, sprites, raycasts).
 // Which canvases: every world-space Canvas in the open scene whose Graphics use no material of their own (null, or the
@@ -23,6 +23,15 @@ public static class R9BoardFog
 {
     public const string MatPath = "Assets/Lights/Generated/ui_board_nofog.mat";
     public const int Queue = 3120;
+    // 12-10 (Cor: "lots not visible on the boards, stuff disappears when toggles, and anything you scroll to isn't
+    // rendered"): the VRChat client swaps every Graphic's UI/Default material for its own "Supersampled UI" one at run
+    // time. In a local client (BoardProbe log) what was drawn at load kept queue 3120, but whatever first drew later
+    // (a scroll list's rows scrolled in, a card switched on, the counselor's controls) got the swap's own queue 3000. A
+    // world-space canvas draws its batches in render-queue order, so every 3000 piece went under the board's 3120 wood
+    // background (still clickable, not visible). The board material now uses VRChat's Supersampled UI shader itself
+    // (same properties, clip rect and stencil as UI/Default, the look the client gives every UI anyway), so the client
+    // has nothing to swap and the whole board keeps one queue.
+    public const string Ssui = "VRChat/Mobile/Worlds/Supersampled UI";
 
     [MenuItem("Campsite/Patches/R9BoardFog (boards drawn over the fog, opaque)")]
     static void Menu() { Debug.Log(Apply()); }
@@ -30,7 +39,7 @@ public static class R9BoardFog
     public static Material Mat()
     {
         var m = AssetDatabase.LoadAssetAtPath<Material>(MatPath);
-        var sh = Shader.Find("UI/Default");
+        var sh = Shader.Find(Ssui) ?? Shader.Find("UI/Default");
         if (m == null)
         {
             if (sh == null) return null;
@@ -75,7 +84,7 @@ public static class R9BoardFog
         }
         EditorSceneManager.MarkSceneDirty(scene);
         AssetDatabase.SaveAssets();
-        string s = $"[R9BoardFog] {boards} world-space boards draw with {MatPath} (UI/Default, queue {Queue}, after the fog's {3100}); {graphics} graphics changed this run"
+        string s = $"[R9BoardFog] {boards} world-space boards draw with {MatPath} ({mat.shader.name}, queue {Queue}, after the fog's {3100}); {graphics} graphics changed this run"
                    + (log.Count > 0 ? "\n  " + string.Join("\n  ", log) : "");
         Debug.Log(s);
         return s;

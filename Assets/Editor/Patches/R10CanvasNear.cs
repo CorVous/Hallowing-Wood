@@ -20,6 +20,10 @@ public static class R10CanvasNear
             // 12-06: only the children that hold a scroll mask (the headings and buttons stay up between 7 and 20 m)
             cn.parts = masked ? c.transform.Cast<Transform>().Where(t => t.GetComponentsInChildren<UnityEngine.UI.RectMask2D>(true).Length > 0).Select(t => t.gameObject).ToArray() : new GameObject[0];
             cn.partsNear = masked ? 7f : 20f;   // 12-06: a scroll list's clipping only while you stand at the board
+            // 12-10: the board material (R9BoardFog), put back on every Graphic after the client's load-time swap; only
+            // on boards drawn with it (all of their Graphics are, R9BoardFog does whole boards)
+            var bm = AssetDatabase.LoadAssetAtPath<Material>(R9BoardFog.MatPath);
+            cn.boardMat = c.GetComponentsInChildren<UnityEngine.UI.Graphic>(true).Any(g => g.material == bm) ? bm : null;
             UdonSharpEditorUtility.CopyProxyToUdon(cn); EditorUtility.SetDirty(cn); n++;
         }
         UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());

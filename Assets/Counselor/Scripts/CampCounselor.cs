@@ -11,7 +11,7 @@ using VRC.SDKBase;
 // it too); the owner drops players who left (OnPlayerLeft, and a check shortly after, whoever owns it by then).
 // What a counselor gets is local: on a counselor's client the staff boards (the shack's spawner and tape boards, the
 // camp options board, the teleport boards at every teleport spot) show and take the laser; on everyone else's their
-// canvases and laser colliders are off (Canvas.enabled / Collider.enabled, not SetActive: the options board's switch
+// canvases and laser colliders are off (Canvas.enabled, through the board's CanvasNear where it has one / Collider.enabled, not SetActive: the options board's switch
 // rows are refreshed by CampLights and must stay initialised). The counselor board's own cards are toggled with
 // SetActive (only CounselorButtons live there). "Reset all tents" (two presses) calls _CounselorReset on every tent.
 // r31: "Empty the trash cans" (LitterManager._EmptyCans: every can's trash goes back where it lay), and the camp
@@ -304,10 +304,10 @@ public class CampCounselor : UdonSharpBehaviour
         var me = Networking.LocalPlayer;
         mine = me != null && Has(me.playerId);
         bool open = IsOpen();
-        if (staffCanvases != null) for (int i = 0; i < staffCanvases.Length; i++) if (staffCanvases[i] != null) staffCanvases[i].enabled = mine;
+        if (staffCanvases != null) for (int i = 0; i < staffCanvases.Length; i++) Show(staffCanvases[i], mine);
         if (staffColliders != null) for (int i = 0; i < staffColliders.Length; i++) if (staffColliders[i] != null) staffColliders[i].enabled = mine;
         bool board = mine || open;
-        if (boardCanvas != null) boardCanvas.enabled = board;
+        Show(boardCanvas, board);
         if (boardCollider != null) boardCollider.enabled = board;
         if (claimCard != null) claimCard.SetActive(!mine && open);
         if (staffCard != null) staffCard.SetActive(mine);
@@ -332,6 +332,16 @@ public class CampCounselor : UdonSharpBehaviour
         if (lockSub != null) lockSub.text = locked ? "Shows the claim button again" : "Hide the claim button again";
         if (lockGo != null) lockGo.text = locked ? "Unlock" : "Lock";
         ShowReset();
+    }
+
+    // 12-10: a board with a CanvasNear (on only within 20 m) is shown or kept off through it; CanvasNear used to switch a
+    // counselor-only board back on for anyone who walked up to it (the teleport maps showed to everyone)
+    void Show(Canvas c, bool show)
+    {
+        if (c == null) return;
+        CanvasNear cn = c.GetComponent<CanvasNear>();
+        if (cn != null) { cn.blocked = !show; cn._Apply(); }
+        else c.enabled = show;
     }
 
     void ShowReset()
