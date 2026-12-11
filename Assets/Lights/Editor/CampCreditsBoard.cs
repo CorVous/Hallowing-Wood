@@ -24,7 +24,7 @@ public static class CampCreditsBoard
 
     // ---- the text ---------------------------------------------------------------------------------------------------
     public static readonly string[] Bus = { "\"Transit Bus | One Service Door\" by KurtisC (Blend Swap)" };
-    public static readonly string[] Extra = { "\"Sleeping bag\" by Tactical_Gamer", "\"National cooker\" by biwochan (Blend Swap)", "\"Tabasco Sauce\" by Efra_lo (Blend Swap)", "\"Ketchup Bottle\" by genx473 (Blend Swap)", "\"Display Tent\" by Dimension Dazzle (Sketchfab)" };   // SleepingBags/CREDITS.md; Display Tent: R9DisplayTent
+    public static readonly string[] Extra = { "\"Sleeping bag\" by Tactical_Gamer", "\"National cooker\" by biwochan (Blend Swap)", "\"Tabasco Sauce\" by Efra_lo (Blend Swap)", "\"Ketchup Bottle\" by genx473 (Blend Swap)", "\"Display Tent\" by Dimension Dazzle (Sketchfab)", "\"Esky Cooler\" by rileylane (Sketchfab)" };   // SleepingBags/CREDITS.md; Display Tent: R9DisplayTent; Cooler/CREDITS.md
     public const string CC0 = "Poly Haven, ambientCG, KIRI Engine, Quaternius, KayKit, Kenney, The Base Mesh";
     public const string Recordists = "TRP, Sotiris_Laskaris, Bini_trns, robotjay, CVLTIV8R, AlanCat, nfrae, Raveler1, adharca, zachrau, selsel, foranjeff, "
                                    + "hoshisato, Andy_Gardner, danielmcadams, Bansemer, applauseav, Nox_Sound, kyles, craigsmith";

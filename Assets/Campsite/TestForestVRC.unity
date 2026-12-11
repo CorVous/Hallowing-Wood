@@ -300996,6 +300996,68 @@ SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 7268775374381849114, guid: acc094ed6cf17144faf16e1ade97f93f, type: 3}
   m_PrefabInstance: {fileID: 7671203386432843631}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1325740361
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2134844101}
+    m_Modifications:
+    - target: {fileID: 394956622420554944, guid: 13580cf9bf4be794b9d36fa413ee598a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -83.82433
+      objectReference: {fileID: 0}
+    - target: {fileID: 394956622420554944, guid: 13580cf9bf4be794b9d36fa413ee598a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.2754834
+      objectReference: {fileID: 0}
+    - target: {fileID: 394956622420554944, guid: 13580cf9bf4be794b9d36fa413ee598a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 4.686636
+      objectReference: {fileID: 0}
+    - target: {fileID: 394956622420554944, guid: 13580cf9bf4be794b9d36fa413ee598a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9659059
+      objectReference: {fileID: 0}
+    - target: {fileID: 394956622420554944, guid: 13580cf9bf4be794b9d36fa413ee598a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 394956622420554944, guid: 13580cf9bf4be794b9d36fa413ee598a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.25889334
+      objectReference: {fileID: 0}
+    - target: {fileID: 394956622420554944, guid: 13580cf9bf4be794b9d36fa413ee598a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 394956622420554944, guid: 13580cf9bf4be794b9d36fa413ee598a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 394956622420554944, guid: 13580cf9bf4be794b9d36fa413ee598a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 394956622420554944, guid: 13580cf9bf4be794b9d36fa413ee598a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5321373666174856707, guid: 13580cf9bf4be794b9d36fa413ee598a, type: 3}
+      propertyPath: m_Name
+      value: Cooler
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 13580cf9bf4be794b9d36fa413ee598a, type: 3}
+--- !u!4 &1325740362 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 394956622420554944, guid: 13580cf9bf4be794b9d36fa413ee598a, type: 3}
+  m_PrefabInstance: {fileID: 1325740361}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1326816898 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4687599569834629939, guid: 95544493e3ef75a4b9faf88f764a82ec, type: 3}
@@ -305206,7 +305268,8 @@ MonoBehaviour:
     by biwochan (Blend Swap)\n\n<b><color=#F4EAD5>\u201CTabasco Sauce\u201D</color></b>
     by Efra_lo (Blend Swap)\n\n<b><color=#F4EAD5>\u201CKetchup Bottle\u201D</color></b>
     by genx473 (Blend Swap)\n\n<b><color=#F4EAD5>\u201CDisplay Tent\u201D</color></b>
-    by Dimension Dazzle (Sketchfab)"
+    by Dimension Dazzle (Sketchfab)\n\n<b><color=#F1F4F7>\u201CEsky Cooler\u201D</color></b>
+    by rileylane (Sketchfab)"
 --- !u!222 &1379341545
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -369677,6 +369740,7 @@ Transform:
   - {fileID: 2118168295}
   - {fileID: 1450860654}
   - {fileID: 1855419998}
+  - {fileID: 1325740362}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2135477953 stripped
