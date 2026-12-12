@@ -43,6 +43,10 @@ public class ItemSync : UdonSharpBehaviour
 
     Rigidbody rb; VRCPickup pickup; bool inited, following; float followUntil, capAt;
 
+    // kinematic only for a moment (gliding on this client, a cart bed, a carried box): realKin is its own state. A pickup
+    // grabbed in that moment would get the moment's kinematic back from VRCPickup on drop, and keep it for good.
+    bool forced, realKin, pickForced, pickKin;
+
     void Init()
     {
         if (inited) return; inited = true;
@@ -86,7 +90,35 @@ public class ItemSync : UdonSharpBehaviour
     }
 
     // ---- the VRCObjectSync calls ------------------------------------------------------------------------------------------
-    public void SetKinematic(bool on) { Init(); if (rb != null) rb.isKinematic = on; kin = on; Capture(); Send(); }
+    public void SetKinematic(bool on)
+    {
+        Init();
+        forced = false; pickForced = false; realKin = on; pickKin = on;
+        if (rb != null) rb.isKinematic = on;
+        kin = on; Capture(); Send();
+    }
+
+    // hold it kinematic for a while (Force(true)), then give it its own physics back (Force(false))
+    public void Force(bool on)
+    {
+        Init();
+        if (rb == null) return;
+        if (on)
+        {
+            if (!forced) { realKin = Mine() ? rb.isKinematic : kin; forced = true; }
+            if (!rb.isKinematic) { rb.velocity = Vector3.zero; rb.angularVelocity = Vector3.zero; }
+            rb.isKinematic = true;
+            return;
+        }
+        if (!forced) return;
+        forced = false;
+        if (pickup != null && pickup.IsHeld) return;   // its drop puts it back
+        rb.isKinematic = realKin;
+        if (!realKin) { rb.velocity = Vector3.zero; rb.angularVelocity = Vector3.zero; }
+    }
+
+    // on this client only (another client drives it): kinematic while it glides or rides a hand
+    void Glide() { if (!forced) forced = true; realKin = kin; rb.isKinematic = true; }
     public void SetGravity(bool on) { Init(); if (rb != null) rb.useGravity = on; grav = on; Capture(); Send(); }
     public void FlagDiscontinuity() { Init(); Capture(); rest = false; Send(); Follow(); }
     public void TeleportTo(Transform t)
@@ -132,7 +164,7 @@ public class ItemSync : UdonSharpBehaviour
             vel = moved && dt > 0.02f && dt < 0.6f ? (np - pos) / dt : Vector3.zero;
         }
         pos = np; rot = transform.rotation; capAt = Time.time;
-        if (!held && rb != null) { kin = rb.isKinematic; grav = rb.useGravity; }
+        if (!held && rb != null) { kin = forced ? realKin : rb.isKinematic; grav = rb.useGravity; }
         moved = true;
     }
 
@@ -165,6 +197,8 @@ public class ItemSync : UdonSharpBehaviour
     {
         Init();
         StopRide();
+        pickForced = forced; pickKin = forced ? realKin : (rb != null && rb.isKinematic);
+        forced = false;
         TakeOwn();
         carried = false;
         held = true; ride = -1; rest = false;
@@ -188,6 +222,7 @@ public class ItemSync : UdonSharpBehaviour
     {
         if (!Mine()) return;
         held = false; ride = -1;
+        Unforce();
         // the type scripts' OnDrop (lift out of the ground, park, stand up) may move it this frame: send the next one
         SendCustomEventDelayedFrames(nameof(_Dropped), 1);
     }
@@ -195,8 +230,18 @@ public class ItemSync : UdonSharpBehaviour
     public void _Dropped()
     {
         if (!Mine() || held) return;
+        Unforce();   // again: VRCPickup may restore its rigidbody after OnDrop
+        pickForced = false;
         Capture(); rest = false; Send();
         followUntil = Time.time + 8f; Follow();
+    }
+
+    // grabbed while only kinematic for a moment: its own physics on drop, not the moment's
+    void Unforce()
+    {
+        if (!pickForced || rb == null || rb.isKinematic == pickKin) return;
+        rb.isKinematic = pickKin;
+        if (!pickKin) rb.WakeUp();
     }
 
     // ---- from the network (ItemChunk) ------------------------------------------------------------------------------------
@@ -224,12 +269,12 @@ public class ItemSync : UdonSharpBehaviour
     {
         if (Mine() || !gameObject.activeInHierarchy) return;
         if (rb == null) { if (moved) transform.SetPositionAndRotation(pos, rot); return; }
-        if (held && ride >= 0) { rb.isKinematic = true; Ride(); return; }
-        if (!moved) { StopRide(); rb.isKinematic = kin; rb.useGravity = grav; return; }
+        if (held && ride >= 0) { Glide(); Ride(); return; }
+        if (!moved) { StopRide(); forced = false; rb.isKinematic = kin; rb.useGravity = grav; return; }
         // far off (a late joiner's first look, a teleport): no glide across the map
         if ((transform.position - pos).sqrMagnitude > 9f) { transform.SetPositionAndRotation(pos, rot); rb.position = pos; rb.rotation = rot; }
         if (rest && !held) { StopRide(); Lay(); return; }
-        rb.isKinematic = true;
+        Glide();
         Ride();
     }
 
@@ -239,6 +284,7 @@ public class ItemSync : UdonSharpBehaviour
         transform.SetPositionAndRotation(pos, rot);
         rb.position = pos; rb.rotation = rot;
         rb.useGravity = grav;
+        forced = false;
         rb.isKinematic = kin;
         if (!kin) { rb.velocity = Vector3.zero; rb.angularVelocity = Vector3.zero; rb.Sleep(); }
     }
@@ -273,6 +319,7 @@ public class ItemSync : UdonSharpBehaviour
         if (!Mine() || !gameObject.activeInHierarchy) return;
         StopRide();
         Init();
+        forced = false;
         if (rb != null && moved) { rb.isKinematic = kin; rb.useGravity = grav; }
         Capture(); rest = false; Send(); Follow();
     }

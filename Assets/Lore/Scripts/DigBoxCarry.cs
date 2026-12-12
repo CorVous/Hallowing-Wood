@@ -122,8 +122,7 @@ public class DigBoxCarry : UdonSharpBehaviour
             Rigidbody irb = t.GetComponent<Rigidbody>();
             if (irb != null && !irb.isKinematic)
             {
-                irb.isKinematic = true;
-                if (isy != null) isy.SetKinematic(true);
+                if (isy != null) isy.Force(true); else irb.isKinematic = true;
                 madeKin[i] = true;
             }
             t.SetParent(transform, true);
@@ -161,18 +160,18 @@ public class DigBoxCarry : UdonSharpBehaviour
         Transform h = homes != null && i < homes.Length && homes[i] != null ? homes[i] : contents;
         t.SetParent(h, true);
         ItemSync isy = t.GetComponent<ItemSync>();
-        if (isy != null) isy.Carry(false);
         bool own = isy == null || isy.Mine();
         if (madeKin[i])
         {
             madeKin[i] = false;
             VRCPickup pk = (VRCPickup)t.GetComponent(typeof(VRCPickup));
-            if (own && (pk == null || !pk.IsHeld))
+            if (isy != null) { if (own) isy.Force(false); }
+            else if (own && (pk == null || !pk.IsHeld))
             {
                 Rigidbody irb2 = t.GetComponent<Rigidbody>(); if (irb2 != null) irb2.isKinematic = false;
-                if (isy != null) isy.SetKinematic(false);
             }
         }
+        if (isy != null) isy.Carry(false);
         if (flag && own && isy != null) isy.FlagDiscontinuity();
     }
 

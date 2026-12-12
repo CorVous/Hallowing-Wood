@@ -182,7 +182,8 @@ public class WoodPiece : UdonSharpBehaviour
         carried = true;
         TakeOwn();
         if (rb == null) rb = GetComponent<Rigidbody>();
-        if (rb != null)
+        if (sync != null) sync.Force(true);
+        else if (rb != null)
         {
             if (!rb.isKinematic) { rb.velocity = Vector3.zero; rb.angularVelocity = Vector3.zero; }
             rb.isKinematic = true;
@@ -195,7 +196,7 @@ public class WoodPiece : UdonSharpBehaviour
     {
         if (!carried) return;
         carried = false;
-        if (sync != null) sync.carried = false;
+        if (sync != null) { sync.carried = false; if (Mine()) sync.Force(false); }
         if (!Mine() || !isLive || isSplit) return;
         VRC_Pickup pk = (VRC_Pickup)GetComponent(typeof(VRC_Pickup));
         if (pk != null && pk.IsHeld) return;

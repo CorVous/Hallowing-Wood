@@ -53,7 +53,7 @@ public class CampCart : UdonSharpBehaviour
     RaycastHit[] hits;
     // cargo (the puller's client only)
     Rigidbody cartRb;
-    Rigidbody[] carryRb; Transform[] carryT; VRC_Pickup[] carryPk; WoodPiece[] carryWood; ItemSync[] carrySync; bool[] carryKin;
+    Rigidbody[] carryRb; Transform[] carryT; VRC_Pickup[] carryPk; WoodPiece[] carryWood; ItemSync[] carrySync;
     Vector3[] carryPos; Quaternion[] carryRot;
     int carryN;
 
@@ -64,7 +64,7 @@ public class CampCart : UdonSharpBehaviour
         hits = new RaycastHit[16];
         if (maxCarry < 0) maxCarry = 0;
         carryRb = new Rigidbody[maxCarry]; carryT = new Transform[maxCarry]; carryPk = new VRC_Pickup[maxCarry];
-        carryWood = new WoodPiece[maxCarry]; carrySync = new ItemSync[maxCarry]; carryKin = new bool[maxCarry]; carryPos = new Vector3[maxCarry]; carryRot = new Quaternion[maxCarry];
+        carryWood = new WoodPiece[maxCarry]; carrySync = new ItemSync[maxCarry]; carryPos = new Vector3[maxCarry]; carryRot = new Quaternion[maxCarry];
         if (cart != null) cartRb = cart.GetComponent<Rigidbody>();
         // a late joiner's first OnDeserialization can run before Start: don't overwrite that pose with the spawn pose
         if (!gotSync) { sPos = cart.position; sRot = cart.rotation; }
@@ -385,15 +385,14 @@ public class CampCart : UdonSharpBehaviour
             if (isy != null && isy.held) continue;
             if (w != null && (w.Held || !w.isLive || w.isSplit || w.stuckAxe != null)) continue;
             Transform t = go.transform;
-            carryRb[carryN] = r; carryT[carryN] = t; carryPk[carryN] = pk; carryWood[carryN] = w; carrySync[carryN] = isy; carryKin[carryN] = r.isKinematic;
+            carryRb[carryN] = r; carryT[carryN] = t; carryPk[carryN] = pk; carryWood[carryN] = w; carrySync[carryN] = isy;
             carryPos[carryN] = cart.InverseTransformPoint(t.position);
             carryRot[carryN] = Quaternion.Inverse(cart.rotation) * t.rotation;
             if (w != null) w.CartHold();
             else
             {
                 isy.TakeOwn();
-                if (!r.isKinematic) { r.velocity = Vector3.zero; r.angularVelocity = Vector3.zero; }
-                r.isKinematic = true;
+                isy.Force(true);
                 isy.Carry(true);   // its pose goes out while the cart carries it
             }
             carryN++;
@@ -429,13 +428,7 @@ public class CampCart : UdonSharpBehaviour
             if (w != null) w.CartRelease();
             else if (carrySync[i] != null && carrySync[i].Mine())
             {
-                Rigidbody r = carryRb[i];
-                VRC_Pickup pk = carryPk[i];
-                if (r != null && !(pk != null && pk.IsHeld))
-                {
-                    r.isKinematic = carryKin[i];
-                    if (!carryKin[i]) { r.velocity = Vector3.zero; r.angularVelocity = Vector3.zero; }
-                }
+                carrySync[i].Force(false);
                 carrySync[i].Carry(false);
             }
         }

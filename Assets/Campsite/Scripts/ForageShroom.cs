@@ -44,8 +44,8 @@ public class ForageShroom : UdonSharpBehaviour
                     used = true;
                     f.SpawnAt(p, Quaternion.Euler(0f, transform.eulerAngles.y, 0f), v, 0f);
                     Debug.Log("[Forage] " + name + " -> " + f.name + " in " + v.name);
-                    // a frame later, after the pickup has restored its rigidbody
-                    SendCustomEventDelayedFrames(nameof(_Park), 1);
+                    // two frames later, after the pickup (and ItemSync) have restored its rigidbody
+                    SendCustomEventDelayedFrames(nameof(_Park), 2);
                     return;
                 }
                 Debug.Log("[Forage] every kitchen mushroom is in use: " + name + " stays as it is");
