@@ -70,6 +70,43 @@ public class CampLantern : UdonSharpBehaviour
         Debug.Log("[Lights] " + name + (lit ? " lit" : " out"));
     }
 
+    // Cor 12-12: let go near a standing tent's apex hook, it hangs there upright by its top (kinematic, s1 = 1 so whoever
+    // takes it down next lets it fall again)
+    public override void OnDrop() { if (master != null) SendCustomEventDelayedFrames(nameof(_Hang), 2); }   // after the drop's own settle and send
+
+    public void _Hang()
+    {
+        ItemSync s = Sync();
+        var pk = Pickup();
+        if (pk != null && pk.IsHeld) return;
+        if (master == null || s == null || !s.Mine()) return;
+        int i = master.HookNear(Top());
+        if (i < 0) return;
+        Quaternion r = Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
+        transform.rotation = r;
+        Vector3 p = master.tents[i].HookAt() - (Top() - transform.position);
+        transform.position = p;
+        Rigidbody rb = GetComponent<Rigidbody>();
+        if (rb != null) { rb.velocity = Vector3.zero; rb.angularVelocity = Vector3.zero; rb.position = p; rb.rotation = r; }
+        s.s1 = 1;
+        s.SetKinematic(true);
+        Debug.Log("[Lights] " + name + " hung in " + master.tents[i].gameObject.name);
+    }
+
+    public override void OnPickup()
+    {
+        ItemSync s = Sync();
+        if (s != null && s.s1 == 1) { s.TakeOwn(); s.s1 = 0; s.SetKinematic(false); }
+    }
+
+    // the top of the lantern (its handle), where it hangs from
+    Vector3 Top()
+    {
+        Vector3 p = transform.position;
+        if (body != null) p.y = body.bounds.max.y;
+        return p;
+    }
+
     VRCPickup Pickup()
     {
         if (!pickupSought) { pickupSought = true; pickup = (VRCPickup)GetComponent(typeof(VRCPickup)); }

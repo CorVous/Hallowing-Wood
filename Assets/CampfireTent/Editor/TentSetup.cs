@@ -768,7 +768,7 @@ public static class TentSetup
 
         // ---- hand everything to the manager ------------------------------------------------------------------
         var args = System.Environment.GetCommandLineArgs();
-        tm.bag = bag; tm.roll = roll; tm.corner = corner; tm.mallet = mallet; tm.zip = zip; tm.lantern = lantern;
+        tm.bag = bag; tm.roll = roll; tm.corner = corner; tm.mallet = mallet; tm.zip = zip;
         tm.poles = poles; tm.stakes = stakes; tm.lifts = lifts;
         tm.hammerHeads = heads.ToArray(); tm.hammerPickups = hp.ToArray(); tm.sfx = fire;
         tm.vis = vis; tm.footprint = footprint; tm.rollMesh = rollMesh; tm.bagStub = bagStub; tm.body = bodyT;

@@ -68,6 +68,22 @@ public class CampLights : UdonSharpBehaviour
 
     // rain: RED_SIM RainParticleManager(s) (by name, paid package) and the fire kit's manager
     public VRC.Udon.UdonBehaviour[] rainManagers;
+
+    // the tents' apex hooks (Cor 12-12: "make it so that any lantern can be hung in the tent"): a camp lantern let go
+    // within hookReach of a standing tent's hook hangs there (CampLantern.OnDrop)
+    public TentManager[] tents;
+    public float hookReach = 0.35f;
+
+    public int HookNear(Vector3 p)
+    {
+        if (tents == null) return -1;
+        for (int i = 0; i < tents.Length; i++)
+        {
+            TentManager t = tents[i];
+            if (t != null && t.Up() && (t.HookAt() - p).sqrMagnitude < hookReach * hookReach) return i;
+        }
+        return -1;
+    }
     public FireManager fire;
     // Cor 12-03 #21 ("the raindrops, when it's pitch black, still are a bit bright"): the rain's sky light (global
     // _UdonCampRainSky, read by the patched RainCommon.cginc, Tools/redsim_rain_night.py) and the rain material's Light

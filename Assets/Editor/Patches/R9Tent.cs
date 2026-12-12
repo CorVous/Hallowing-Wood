@@ -90,7 +90,7 @@ public static class R9Tent
         var parts = new List<TentPart> { tm.bag };
         if (tm.poles != null) parts.AddRange(tm.poles);
         if (tm.stakes != null) parts.AddRange(tm.stakes);
-        parts.Add(tm.mallet); parts.Add(tm.lantern);
+        parts.Add(tm.mallet);
         parts.RemoveAll(p => p == null);
         bool have = tm.homeParts != null && tm.homeParts.Length == parts.Count && tm.homePos != null && tm.homePos.Length == parts.Count
                     && tm.homeRot != null && tm.homeRot.Length == parts.Count && tm.homeKinematic != null && tm.homeKinematic.Length == parts.Count;

@@ -456,7 +456,7 @@ public static class R9Tents
     {
         var tm = kit.GetComponentInChildren<TentManager>(true);
         Pull(tm);
-        var parts = new List<TentPart> { tm.bag, tm.poles[0], tm.poles[1], tm.stakes[0], tm.stakes[1], tm.stakes[2], tm.stakes[3], tm.mallet, tm.lantern };
+        var parts = new List<TentPart> { tm.bag, tm.poles[0], tm.poles[1], tm.stakes[0], tm.stakes[1], tm.stakes[2], tm.stakes[3], tm.mallet };
         if (parts.Any(p => p == null)) throw new System.Exception("a part is missing on " + PathOf(tm.transform));
         tm.homeParts = parts.ToArray();
         if (tm.homeKinematic == null || tm.homeKinematic.Length != parts.Count) tm.homeKinematic = new bool[parts.Count];   // 96b168a: all free
@@ -488,7 +488,6 @@ public static class R9Tents
             var brb = tm.bag.GetComponent<Rigidbody>(); if (brb != null) brb.isKinematic = false;
         }
         tm.bag.gameObject.SetActive(false);
-        var light = tm.lantern.transform.Find("light"); if (light != null) light.gameObject.SetActive(false);
         if (tm.vis != null) tm.vis.gameObject.SetActive(false);
         if (tm.solid != null) tm.solid.gameObject.SetActive(false);
         // r30 dormant: every part but the bag, and the grab tabs, start inactive (no ObjectSync, no pickup until the bag
@@ -565,7 +564,7 @@ public static class R9Tents
         int added = 0;
         foreach (var g in kits)
         {
-            var pl = g.GetComponentInChildren<TentManager>(true).lantern.GetComponentInChildren<PointLightVolumeInstance>(true);
+            var pl = (PointLightVolumeInstance)null;
             if (pl == null || L.Contains(pl)) continue;
             L.Add(pl); B.Add(LanternBase); A.Add(false); added++;
         }
@@ -588,7 +587,7 @@ public static class R9Tents
         var mine = new List<PointLightVolumeInstance>();
         foreach (var g in kits)
         {
-            var pl = g.GetComponentInChildren<TentManager>(true).lantern.GetComponentInChildren<PointLightVolumeInstance>(true);
+            var pl = (PointLightVolumeInstance)null;
             if (pl == null) continue;
             mine.Add(pl);
             if (!list.Contains(pl)) { list.Add(pl); added++; }
