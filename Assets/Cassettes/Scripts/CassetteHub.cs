@@ -1,10 +1,8 @@
 using UdonSharp;
 using UnityEngine;
 
-// Every cassette tape and boombox in the world (set by the patch R8Cassettes; their `id` is their index here). A tape
-// held and pressed into an empty boombox's deck (within its pressReach), or let go of within its reach, goes in and
-// plays (Boombox._Load, on that player's client), unless it just came out of that deck (CassetteTape.CanGoIn) or the
-// boombox is behind a closed padlock. Nothing per frame.
+// Every cassette tape and boombox in the world (their `id` is their index here): finds the free deck a tape is pressed
+// into or let go at.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class CassetteHub : UdonSharpBehaviour
 {

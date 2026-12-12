@@ -3,30 +3,24 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// The steel of a flint and steel. Strike it against the flint next to tinder: every strike throws sparks, and
-// a spark catches tinder with a chance that rises with strike speed. Slow, but it never runs out.
-// Desktop: Use while holding the steel close to the flint.
-[UdonBehaviourSyncMode(BehaviourSyncMode.NoVariableSync)]   // network events only (SparkFx); the pose is ItemSync's
+// The steel of a flint and steel: each strike against a flint throws sparks that catch tinder with a chance rising
+// with strike speed. Desktop: Use while holding the steel close to the flint.
+[UdonBehaviourSyncMode(BehaviourSyncMode.NoVariableSync)]   // network events only (SparkFx)
 public class FireSteel : UdonSharpBehaviour
 {
-
-    // 12-06 ItemSync (Cor: one item sync script, a type script for the rest): driver checks go through the item's ItemSync
     ItemSync isync; bool isyncSought;
     ItemSync ISync() { if (!isyncSought) { isyncSought = true; isync = GetComponent<ItemSync>(); } return isync; }
-    bool IOwn() { ItemSync s = ISync(); return s != null ? s.Mine() : Networking.IsOwner(gameObject); }
     void ITake() { ItemSync s = ISync(); if (s != null) s.TakeOwn(); else if (!Networking.IsOwner(gameObject)) Networking.SetOwner(Networking.LocalPlayer, gameObject); }
     public FireManager manager;
     public Transform tip;
     public Collider flint;
-    public Collider[] flints;            // r29: every flint (the shack's pool has many): the nearest one out is struck; empty: `flint` only
+    public Collider[] flints;            // the nearest active one is struck; empty: `flint` only
     public float minSpeed = 0.8f, bestSpeed = 4f, minChance = 0.15f, bestChance = 0.6f;
-    // a strike: the tip passes within strikeContact of the flint after being pulled back past rearm (Cor 12-01: the
-    // old 3 cm / 8 cm was too fussy to hit in VR)
+    // a strike: the tip passes within strikeContact of the flint after being pulled back past rearm
     public float strikeContact = 0.06f, rearm = 0.07f;
     VRCPickup pickup; Vector3 lastPos, lastFlint; bool armed = true;
     Collider cur;
 
-    // the flint to strike: the nearest active one in `flints`, else `flint`
     Collider Near()
     {
         if (flints == null || flints.Length == 0) return flint;
@@ -42,7 +36,7 @@ public class FireSteel : UdonSharpBehaviour
         return best != null ? best : flint;
     }
 
-    [HideInInspector] public ItemTick tick;   // r10 (12-05 perf): frames only while in use (see ItemTick)
+    [HideInInspector] public ItemTick tick;   // drives _Tick only while in use
     void TickOn() { if (tick != null && !tick.enabled) tick.enabled = true; }
     void TickOff() { if (tick != null && tick.enabled) tick.enabled = false; }
     void Start() { pickup = (VRCPickup)GetComponent(typeof(VRCPickup)); lastPos = tip.position; }
@@ -57,7 +51,6 @@ public class FireSteel : UdonSharpBehaviour
         if (Mine() && f != null && Vector3.Distance(tip.position, f.transform.position) < 0.3f) Strike(f.transform.position, 2.5f);
     }
 
-    // was Update (r10): only while in my hand
     public void _Tick()
     {
         if (!Mine()) { TickOff(); return; }

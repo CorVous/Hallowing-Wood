@@ -5,31 +5,6 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 
 // Round 19: the lake log cabin's wood (BuildingsKit/PierCabin, model 19_log_cabin), applied IN PLACE to the open scene.
-// Cor 12-03: "can you also work on the log cabin log textures? the cut ends look odd, and the whole thing could probably use
-// a material touch up". What was odd: every log is one capped cylinder whose UVs run 0..1 round it and 0..1 along it, so
-//   - the round cut ends (the corner notches, and the logs cut at the door and windows) had no UVs of their own: the side's
-//     mapping smeared into pinwheel streaks across each disc;
-//   - the stylised "Dellis American Oak" picture was stretched along every log by its length (a 3.4 m log and a 0.5 m stub
-//     each got one copy: 1:5.6 on the long logs), and its flat orange-brown went olive under the forest's green light;
-//   - the door, frames and beams ("Dark Stained Oak", Wood077 at 1 tile per face) read near black, and the roof boards
-//     ("Old planks", 4 planks across the picture) had the picture's planks running ACROSS each 14 cm board.
-// What this does (idempotent: each run rebuilds the same meshes into the same asset and re-sets the same materials):
-//   - every model mesh of the cabin (under PierCabin, from 19_log_cabin.fbx or this patch's mesh asset) with the log, trim
-//     or roof material gets a copy (name + "_r19", all in Assets/Campsite/Generated/r9_piercabin_meshes.asset) swapped into
-//     its MeshFilter: a plain mesh swap (the MeshColliders keep the original meshes: same shape);
-//   - round meshes (the logs; the trim-wood ridge log too, when its caps are real polygon discs): principal axis by PCA; triangles whose face normal is within 32 degrees of the axis are the
-//     end caps -> submesh 1 with a planar UV per end, centred on that end, its rim at radius 0.46 (where the end texture's
-//     rim is), a random turn per end; the rest -> submesh 0, u = angle round the log (seam vertices doubled), v = distance
-//     along it / (2 x circumference) (the grain stretched 2:1 along the log, like real log grain; one repeat ~1.2 m), random
-//     offsets per log so no two logs line up;
-//   - flat pieces (the gable boards, door, frames, beams, roof boards): box UVs in metres on their own principal axes
-//     (grain along the longest side), a random offset each;
-//   - materials (Campsite/Prop Fade, so Light Volumes light them): cabin_log (Poly Haven rough_wood, graded warmer: a
-//     weathered, bark-stripped log; normal + smoothness maps), cabin_log_end (ambientCG TreeEnd003 warped to a centred disc:
-//     rings, drying checks, darker weathered rim), cabin_trim (the log wood stained dark brown, for the old near-black oak),
-//     cabin_roof (the log wood greyer: roof boards weather most). Textures by mech/r19cabin/tools/cabin_textures.py.
-// The lore pieces (padlock, hasp, buckets, lanterns, furniture, tape) are not model meshes and are never touched; the glass,
-// steel and lamp materials and the floor ("Old planks 2 5", reads fine) stay as they are. It does not save the scene.
 public static class R9CabinLogs
 {
     const string Dir = "Assets/Buildings/CabinLogs/", Gen = "Assets/Buildings/Generated/bld_19_log_cabin_";
@@ -114,7 +89,6 @@ public static class R9CabinLogs
         return "[R9CabinLogs] " + string.Join("; ", log);
     }
 
-    // ================================================================================================= assets
     static Texture2D Tex(string path, bool normal, bool srgb)
     {
         var ti = AssetImporter.GetAtPath(path) as TextureImporter;
@@ -162,7 +136,6 @@ public static class R9CabinLogs
         return m;
     }
 
-    // ================================================================================================= UVs
     static Mesh Remap(Mesh src, Matrix4x4 toWorld, Kind kind)
     {
         var v = src.vertices; var n = src.normals;

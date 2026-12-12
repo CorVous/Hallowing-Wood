@@ -8,21 +8,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using VRC.SDK3.Components;
 
-// Round 33 hand cart (Cor 12-04, for the 6 PM event), edited in place on the open scene. Runs on EVERY cart in the scene
-// (every CampCart: the first one and any copies R9CartFleet made). Idempotent: a second run finds everything there and
-// only re-wires. Does not save the scene. Never re-run R6Cart after this (it would wire the old body box and one seat).
-//  1 the seats' click box is invisible: the cushion is switched off and each seat object carries an empty renderer
-//    (a one-point mesh, no materials), so VRChat outlines that instead of drawing the collider's box; the seat still
-//    has its trigger box for Interact;
-//  2 the grab bar moves to the shaft tips (measured from the cart's own mesh: the front-most vertices) and is invisible
-//    the same way; its trigger box stays (a little taller, reaching over the ground the tips rest on);
-//    CampCart.gripLocal / tipLocal / gripHalfWidth follow;
-//  3 four seats in the bed (2 x 2), each a station with CampCartSeat; CampCart.seats / riders wired (riders counted);
-//  4 the bed: `bed` (the planks' frame, measured from the mesh: they slope ~12 degrees down toward the shafts), with a
-//    thin floor collider on the Pickup layer (players do not collide with it; pickups lie on it, also while the body is a
-//    trigger) and the cart's body box moved under the planks (tilted with them, Default layer, CampCart.body), so cargo
-//    let go after a pull is never inside a solid box. The old box on PH_wagon itself is switched off (kept).
-//    CampCart's cargo box (bedBoxCenter/Half) covers the bed up to 0.66 m over the planks.
+// Round 33 hand cart (Cor 12-04, for the 6 PM event), edited in place on the open scene.
 public static class R9CartRig
 {
     public const int PickupLayer = 13;

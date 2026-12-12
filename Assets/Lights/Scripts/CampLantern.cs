@@ -5,24 +5,9 @@ using VRC.SDKBase;
 using VRC.Udon.Common.Interfaces;
 using VRCLightVolumes;
 
-// A lantern (hurricane or wooden): a synced pickup whose Use button turns it on and off. Sits on the same GameObject
-// as its VRC Pickup and VRCObjectSync, so its sync mode is Continuous (Manual next to an ObjectSync is not allowed).
-// The light is a VRC Light Volumes point light child (dynamic, follows the lantern). Carried lanterns (the crates'
-// pools) answer only to their own Use; lanterns placed on the picnic tables (`followSwitch`) are also scaled by the
-// board's lights switch (CampLights.lightLevel, which fades on its own).
-// Cor 12-02 round 3 #12: lit / put out fades over fadeSeconds (light and glass glow together), stepped every frame only
-// while it fades; nothing runs otherwise. #13: every lantern, spawned or placed, gets the same light (intensity and
-// size from CampLightsSetup.LanternF / LanternSize) and the same glass glow; the lantern drives its own light (CampLights
-// does not), so nothing else re-scales it.
-// Cor 12-03 r28 ("make the wooden lantern need to be lit with a burning object"): a lantern with `needsFlame` (the wooden
-// ones; R28LanternFlame wires them) only lights from a flame at its wick (the point light's spot): a lit match or the
-// lighter's flame (FireManager.TryIgnite, strength 2: the fire steel's sparks don't), a campfire's flames or a burning
-// piece in a fire, or another lit wooden lantern touching it (FireManager.LanternTick). Its Use only puts it out; unlit,
-// Use does nothing but a small buzz and its hint reads "Needs a flame". Hurricane lanterns are unchanged (Use toggles).
-// _Ignite runs on whichever client saw the flame: it takes the lantern if nobody else holds it, otherwise it asks the
-// owner (the holder) to light it, so a held lantern is never pulled out of someone's hand. `lit` syncs as before.
-// 12-06 ItemSync (Cor: one item sync script, a type script for the rest): the pose and the state ride on the item's ItemSync
-// (s0); _Apply sends a change made here, _ItemNet takes one from another client.
+// A lantern: a pickup whose Use toggles its VRC Light Volumes point light, fading light and glass glow together.
+// `needsFlame` lanterns only light from a flame at the wick (_Ignite); Use then only puts them out.
+// State rides on the item's ItemSync (s0 = lit, s1 = hung in a tent).
 [UdonBehaviourSyncMode(BehaviourSyncMode.NoVariableSync)]
 public class CampLantern : UdonSharpBehaviour
 {
@@ -35,8 +20,8 @@ public class CampLantern : UdonSharpBehaviour
     public bool followSwitch;                   // placed (table) lanterns: on the board's lights switch too
     public float fadeSeconds = 0.6f;
     public bool lit = true;                     // synced through ItemSync.s0
-    public bool needsFlame;                     // wooden lanterns (r28): lit only by a flame, Use only puts it out
-    public FireManager fire;                    // r28: the catch sound (may be null)
+    public bool needsFlame;                     // lit only by a flame, Use only puts it out
+    public FireManager fire;                    // the catch sound (may be null)
     public string useLit = "Put out", useUnlit = "Needs a flame";
 
     bool applied, target, fading, matsOn, blockSet;
@@ -59,7 +44,7 @@ public class CampLantern : UdonSharpBehaviour
     public override void OnPickupUseDown()
     {
         if (needsFlame && !lit)
-        {   // r28: no flame, no light; a small buzz so the press is felt
+        {   // no flame, no light: a small buzz so the press is felt
             var pk = Pickup();
             if (pk != null && pk.currentHand != VRC_Pickup.PickupHand.None) Networking.LocalPlayer.PlayHapticEventInHand(pk.currentHand, 0.05f, 0.15f, 120f);
             return;
@@ -70,8 +55,7 @@ public class CampLantern : UdonSharpBehaviour
         Debug.Log("[Lights] " + name + (lit ? " lit" : " out"));
     }
 
-    // Cor 12-12: let go near a standing tent's apex hook, it hangs there upright by its top (kinematic, s1 = 1 so whoever
-    // takes it down next lets it fall again)
+    // let go near a standing tent's apex hook: hangs there upright by its top (kinematic, s1 = 1 until taken down)
     public override void OnDrop() { if (master != null) SendCustomEventDelayedFrames(nameof(_Hang), 2); }   // after the drop's own settle and send
 
     public void _Hang()
@@ -113,11 +97,10 @@ public class CampLantern : UdonSharpBehaviour
         return pickup;
     }
 
-    // r28: where its flame burns (the point light's spot), for the flame checks
+    // where its flame burns (the point light's spot)
     public Vector3 Wick() { return lightObject != null ? lightObject.transform.position : transform.position; }
 
-    // r28: a flame reached the wick on this client. Not held by someone else: take it and light it here; held by someone
-    // else: ask its owner (the holder), at most once a second while the flame stays there.
+    // a flame reached the wick on this client: light it here, or ask the holder if someone else holds it (max once a second)
     public void _Ignite()
     {
         if (lit) return;
@@ -137,7 +120,7 @@ public class CampLantern : UdonSharpBehaviour
         Debug.Log("[Lights] " + name + " caught a flame");
     }
 
-    // r28: the owner lights it for a flame someone else holds to it (no underscore: callable over the network)
+    // no underscore: callable over the network
     public void NetIgnite()
     {
         if (lit || !Own()) return;
@@ -145,7 +128,6 @@ public class CampLantern : UdonSharpBehaviour
         _Apply();
         Debug.Log("[Lights] " + name + " lit by another player's flame");
     }
-
 
     // the state changed (lit, or the board's lights level for a table lantern): start a fade toward `lit`, then show
     public void _Apply()
@@ -155,7 +137,7 @@ public class CampLantern : UdonSharpBehaviour
         if (!applied) { applied = true; target = lit; fade = lit ? 1f : 0f; Show(); return; }   // join / start: no fade
         if (lit != target)
         {
-            if (lit && needsFlame && fire != null) fire.Sfx(FireManager.SfxIgnite, Wick(), 0.3f);   // r28: the wick catching (every client)
+            if (lit && needsFlame && fire != null) fire.Sfx(FireManager.SfxIgnite, Wick(), 0.3f);
             target = lit; fadeFrom = fade; fadeStart = Time.time;
             if (!fading) { fading = true; SendCustomEventDelayedFrames(nameof(_Fade), 1); }
         }
@@ -178,7 +160,7 @@ public class CampLantern : UdonSharpBehaviour
     void Show()
     {
         if (needsFlame && shownHint != (lit ? 1 : 0))
-        {   // r28: the held hint says what Use does now
+        {
             var pk = Pickup();
             if (pk != null) pk.UseText = lit ? useLit : useUnlit;
             shownHint = lit ? 1 : 0;
@@ -186,8 +168,7 @@ public class CampLantern : UdonSharpBehaviour
         float sw = followSwitch && master != null ? master.lightLevel : 1f;
         float lv = fade * sw;
         bool vis = lv > 0.001f;
-        // glass: the lit set while any light shows, its emission scaled by this lantern's own fade (the switched glass of
-        // a table lantern already follows the lights level through its shared material)
+        // glass: lit set while any light shows, emission scaled by this lantern's own fade
         if (body != null && master != null)
         {
             if (!applied || matsOn != vis || shownLevel < 0f) { body.sharedMaterials = master.Set(kind, vis); matsOn = vis; }

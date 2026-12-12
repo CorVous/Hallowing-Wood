@@ -3,11 +3,8 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// A crate of lanterns: Interact takes one from its VRCObjectPool and puts it on the crate's lid. The pool is shared
-// by every crate of that kind. Whoever presses takes ownership of the pool (it can only spawn for its owner) and of
-// the lantern, so the spawn and the move happen on the presser's client and sync from there. When the pool is empty,
-// the lantern that is not held and is farthest from this crate goes back into it and comes out here. A lantern
-// comes out unlit (Cor 12-02); Use while holding it lights it.
+// A crate of lanterns: Interact spawns one from the shared pool onto the lid (the presser owns pool and lantern). When
+// the pool is empty, the farthest unheld lantern is recycled. Lanterns come out unlit.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class CampLanternCrate : UdonSharpBehaviour
 {
@@ -40,7 +37,6 @@ public class CampLanternCrate : UdonSharpBehaviour
         var rb = g.GetComponent<Rigidbody>();
         if (rb != null) { rb.velocity = Vector3.zero; rb.angularVelocity = Vector3.zero; }
         var lantern = g.GetComponent<CampLantern>();
-        // Cor 12-02 (#8): out of the crate unlit; its Use lights it
         if (lantern != null) { lantern.lit = false; lantern._Apply(); lantern._Snap(); }   // out at once, no fade at the crate
         Debug.Log("[Lights] crate " + name + " gave " + g.name);
     }
@@ -61,7 +57,7 @@ public class CampLanternCrate : UdonSharpBehaviour
         return best;
     }
 
-    // 12-06 ItemSync: the item's driver (ItemSync) or, without one, VRChat ownership
+    // the item's ItemSync or, without one, VRChat ownership
     void OwnItem(GameObject g)
     {
         var s = g.GetComponent<ItemSync>();

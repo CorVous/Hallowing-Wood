@@ -49,7 +49,6 @@ public class ShotRunner : MonoBehaviour
             var acc = new double[names.Length]; double ms = 0; int frames = 120;
             for (int f = 0; f < frames; f++)
             {
-                float t0 = Time.realtimeSinceStartup;
                 yield return null;
                 ms += Time.unscaledDeltaTime * 1000.0;
                 for (int k = 0; k < recs.Count; k++) acc[k] += recs[k].LastValue;

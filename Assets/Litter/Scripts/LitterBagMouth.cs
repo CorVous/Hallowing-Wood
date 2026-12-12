@@ -1,7 +1,7 @@
 using UdonSharp;
 using UnityEngine;
 
-// The trigger across a trash bag's open mouth: hands what falls into it to the bag.
+// The trigger across a trash can's open mouth: hands what falls into it to the can.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class LitterBagMouth : UdonSharpBehaviour
 {

@@ -3,15 +3,9 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// A cassette tape (Cor 12-03, the tapes stretch goal): a synced pickup that holds one song. It does not play on its own:
-// press it into a boombox's tape deck while holding it and it is taken from your hand and goes in (every few frames while
-// held, CassetteHub._Near; letting go of it at the deck works too, CassetteHub._Dropped); the boombox plays it, and the
-// boombox's Use (or its Eject button) pops it back out as a normal pickup. Right after it comes out it will not go
-// straight back in: it waits 1.5 s and must first leave that deck (25 cm). While it is in a deck it is hidden and still
-// where it went in (no collider, kinematic, not pickupable). Which tape is in which deck is the boombox's synced state
-// (BoomboxState), so this behaviour syncs nothing itself; its pose is the VRCObjectSync's. A tape in a dig box is held
-// there by DigLoot. A tape behind a padlock (lockedBy, the lake cabin's) cannot be picked up until that lock's synced
-// state is unlocked: the lock calls _Unlocked on it (CabinLock.unlocks), and Start checks the lock too.
+// A cassette tape: a pickup holding one song. Pressed into (or let go at) a free boombox deck it goes in and hides; after
+// an eject it won't go straight back in (1.5 s and 25 cm). Which tape is in which deck is BoomboxState's synced state.
+// Behind a padlock (lockedBy) it can't be picked up until the lock opens.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class CassetteTape : UdonSharpBehaviour
 {
@@ -29,6 +23,9 @@ public class CassetteTape : UdonSharpBehaviour
     float ejectedAt = -100f;
     Boombox ejectedFrom;
     bool mustLeave;
+    VRC_Pickup pickup;
+
+    VRC_Pickup Pk() { if (pickup == null) pickup = (VRC_Pickup)GetComponent(typeof(VRC_Pickup)); return pickup; }
 
     void Start() { _Refresh(); }
 
@@ -84,7 +81,7 @@ public class CassetteTape : UdonSharpBehaviour
     public void _HoldCheck()
     {
         if (!held) return;
-        var pk = (VRC_Pickup)GetComponent(typeof(VRC_Pickup));
+        var pk = Pk();
         if (pk == null || !pk.IsHeld) { held = false; return; }
         CheckLeave();
         if (hub != null && InBox() < 0)
@@ -137,7 +134,7 @@ public class CassetteTape : UdonSharpBehaviour
         bool hidden = box >= 0;
         if (bodies != null) for (int i = 0; i < bodies.Length; i++) if (bodies[i] != null) bodies[i].enabled = !hidden;
         if (cols != null) for (int i = 0; i < cols.Length; i++) if (cols[i] != null) cols[i].enabled = !hidden;
-        var pk = (VRC_Pickup)GetComponent(typeof(VRC_Pickup));
+        var pk = Pk();
         if (pk != null) pk.pickupable = !hidden && Open();
         if (hidden && Own())
         {

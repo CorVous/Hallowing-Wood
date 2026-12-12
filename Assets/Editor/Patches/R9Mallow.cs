@@ -10,27 +10,8 @@ using UnityEngine.UI;
 using VRC.SDK3.Components;
 using Object = UnityEngine.Object;
 
-// r36 (Cor 12-04: "marshmallow bags that dispense marshmallows that you stick onto any stick, and even the fire ones, and
-// be able to roast them on the fire"). Edits the open scene in place; idempotent; does not save. Run it twice: once
-// before the board / pool patches (makes everything), once after R9PoolCounts (wires the copies). See
-// mech/r36mallow/A/NOTES.md for the run order.
-//  Meshes  made here, no imported models: Assets/Cooking/Models/mallow/Marshmallow.asset (a rounded cylinder 3.2 cm
-//          across, 3 cm tall, its axis Y) and RoastStick.asset (an 80 cm branch, bark on the handle, peeled toward a
-//          two-prong fork tip at +X; two submeshes). Materials beside them (Standard, colour only: no textures, so no
-//          normal maps to set). The bag is two of Unity's built-in cubes (bag and label band).
-//  Kit     Supply/MallowKit: MallowKit (no sync) with Park (y -50), Follow (MallowFollow, off), EatSound (AudioSource,
-//          the cooking chop_1 clip pitched up as a soft bite) and Marshmallows: 40 Marshmallow pickups (manual sync,
-//          own pose sync, layer Pickup, hidden and parked until a bag gives one out). Their flame is a copy of a
-//          FireMatch's flame, if the scene has one (else none: the colour still goes black).
-//  Pools   Supply/CampKit/MallowBags ("Marshmallows", VRCObjectSync pickup with MallowBag) and CampKit/RoastSticks
-//          ("Roasting stick", VRCObjectSync pickup), one item each (R9PoolCounts makes 20), on the ground watch
-//          (HeldGhost) as the fork is; spots spot_MallowBags / spot_RoastSticks; spawner rows; board rows Item_MallowBags /
-//          Item_RoastSticks (copies of the Fork / Axe rows) put at the bottom of the list: R9TentPicker sorts them into
-//          "Food" / "Fire" (its staged copy knows the names).
-//  Wiring  MallowKit.sticks = every FireManager fuel piece of kind 3 that is a WoodPiece (forest sticks, split kindling)
-//          + every roasting stick in its pool (copies too), with both tips from the mesh bounds (the long axis' ends;
-//          a roasting stick: its fork end twice); stickMask = their collider layers; kitchen = the CookKitchen with
-//          campfires; fire = the FireManager; every bag's kit and mouth.
+// r36 (Cor 12-04: "marshmallow bags that dispense marshmallows that you stick onto any stick, and even the fire ones,
+// and be able to roast them on the fire").
 public static class R9Mallow
 {
     const string Dir = "Assets/Cooking/Models/mallow";
@@ -94,7 +75,6 @@ public static class R9Mallow
         return "[R9Mallow] " + string.Join("\n  ", log);
     }
 
-    // ================================================================================================================ kit
     static MallowKit Kit(Transform supply, CookKitchen kitchen, FireManager fire, Mesh mesh, Material mat, VRCPickup tPk)
     {
         var kt = supply.Find("MallowKit");
@@ -180,7 +160,6 @@ public static class R9Mallow
         return m;
     }
 
-    // ================================================================================================================ wiring
     static void Wire(MallowKit kit, FireManager fire, CookKitchen kitchen, VRCObjectPool bagPool, VRCObjectPool stickPool)
     {
         UdonSharpEditorUtility.CopyUdonToProxy(fire);
@@ -249,7 +228,6 @@ public static class R9Mallow
         return true;
     }
 
-    // ================================================================================================================ items
     static GameObject MakeBag(VRCPickup tPk, Material bag, Material band, MallowKit kit)
     {
         var g = new GameObject("MarshmallowBag"); g.layer = PickupLayer;
@@ -295,7 +273,6 @@ public static class R9Mallow
         return g;
     }
 
-    // ================================================================================================================ meshes
     // a marshmallow: rounded cylinder, axis Y, middle at the origin
     static Mesh MallowMesh()
     {
@@ -389,7 +366,6 @@ public static class R9Mallow
         return m;
     }
 
-    // ================================================================================================================ pools (as R9Utensils)
     static VRCObjectPool Pool(Transform kit, string name, System.Func<GameObject> make, float lane)
     {
         var pt = kit.Find(name);
@@ -457,7 +433,6 @@ public static class R9Mallow
         log.Add($"HeldGhost: ground watch list {before} -> {all.Count}");
     }
 
-    // ================================================================================================================ board
     // two rows (copies of the Fork and Axe rows, so they keep the board's look and their "where" line) at the bottom of
     // the list; R9TentPicker then moves them into Food / Fire
     static void Rows(Transform supply, ShackSpawner sp, int bi, int si)

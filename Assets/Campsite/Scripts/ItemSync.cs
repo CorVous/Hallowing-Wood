@@ -3,33 +3,26 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// The one network sync for every loose item (Cor 12-06: "One item sync script, with each type of item getting their own
-// script for other aspects"). It takes the place of VRCObjectSync: every live VRCObjectSync costs ~0.7 us a frame in
-// VRChat even while the item lies still, and the world has ~1,500 of them. ItemSync itself syncs nothing (sync mode
-// None, ~0 a frame): up to 16 items share an ItemChunk (Manual sync) that carries their state in arrays and sends only
-// when one of them changes.
+// The one network sync for every loose item, in place of VRCObjectSync (which costs per frame even at rest). Syncs
+// nothing itself: up to 16 items share an ItemChunk (Manual sync) that sends only when one of them changes.
 //
-// Who drives an item is `who` (a player id, synced), not VRChat object ownership (without a synced behaviour on the
-// object, Networking.IsOwner says "the master" on every client). Before anyone touched it, the master drives it, as with
-// VRCObjectSync. Type scripts ask Mine() and call TakeOwn() where they used Networking.IsOwner / SetOwner, and call the
-// same SetKinematic / SetGravity / FlagDiscontinuity / TeleportTo they called on VRCObjectSync.
+// Who drives an item is `who` (a synced player id), not VRChat object ownership; 0 means the master. Type scripts use
+// Mine() / TakeOwn() and the VRCObjectSync-like SetKinematic / SetGravity / FlagDiscontinuity / TeleportTo.
 //
-// Motion, the same for every item (Cor 12-05: "some items tracked remote players better than others"):
-//  - held: the holder sends once which hand and the item's pose in that hand bone; every other client puts it on that
-//    bone every frame (ItemRide). Nothing is sent while it is held. If the hand can't be read, poses go out 4 times a
-//    second and the others glide to them.
-//  - dropped or thrown: the driver runs the physics and sends pose and velocity 5 times a second until it rests (or 8 s;
-//    Follow() extends that, e.g. a float bobbing on the lake); the others hold it kinematic and glide along the
-//    predicted path (ItemRide), then lay it down at the rest pose with physics back on.
-//  - at rest nothing is sent; a late joiner gets the last state of every item from the chunks.
-// Small per-type state (a match lit, a bucket's water) rides along in s0, s1 and f0: the type script sets them and calls
-// Send(); the others get _ItemNet on the scripts in `notify` (and _ItemOwner when the driver changes).
+// Motion:
+//  - held: the holder sends once which hand and the item's pose in that hand bone; others put it on that bone every
+//    frame (ItemRide). If the hand can't be read, poses go out 4 times a second.
+//  - dropped or thrown: the driver sends pose and velocity 5 times a second until it rests (or 8 s; Follow() extends
+//    that); others hold it kinematic and glide along the predicted path, then lay it down at the rest pose.
+//  - at rest nothing is sent; a late joiner gets the last state from the chunks.
+// Per-type state rides in s0, s1 and f0: the type script sets them and calls Send(); other clients get _ItemNet on the
+// scripts in `notify` (and _ItemOwner when the driver changes).
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class ItemSync : UdonSharpBehaviour
 {
     public UdonSharpBehaviour[] notify;   // told _ItemNet (state from another client) and _ItemOwner (the driver changed)
 
-    [HideInInspector] public ItemChunk chunk;   // set by R10ItemSync
+    [HideInInspector] public ItemChunk chunk;
     [HideInInspector] public int slot = -1;
     // ---- synced through the chunk ----
     [HideInInspector] public int who;                     // the player driving it, 0: nobody yet (the master)

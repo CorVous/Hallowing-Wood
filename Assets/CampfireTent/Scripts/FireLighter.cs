@@ -7,8 +7,6 @@ using VRC.SDKBase;
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class FireLighter : UdonSharpBehaviour
 {
-
-    // 12-06 ItemSync (Cor: one item sync script, a type script for the rest): driver checks go through the item's ItemSync
     ItemSync isync; bool isyncSought;
     ItemSync ISync() { if (!isyncSought) { isyncSought = true; isync = GetComponent<ItemSync>(); } return isync; }
     bool IOwn() { ItemSync s = ISync(); return s != null ? s.Mine() : Networking.IsOwner(gameObject); }
@@ -17,11 +15,11 @@ public class FireLighter : UdonSharpBehaviour
     public Transform tip;
     public GameObject flame;
     public float burnSeconds = 90f;      // total flame time in one lighter
-    bool lit;              // synced through ItemSync: s0 lit, f0 fuel (sent when it lights or goes out)
+    bool lit;              // ItemSync s0 lit, f0 fuel
     float fuel = 1f;
     VRCPickup pickup; float tryT;
 
-    [HideInInspector] public ItemTick tick;   // r10 (12-05 perf): frames only while in use (see ItemTick)
+    [HideInInspector] public ItemTick tick;   // drives _Tick only while in use
     void TickOn() { if (tick != null && !tick.enabled) tick.enabled = true; }
     void TickOff() { if (tick != null && tick.enabled) tick.enabled = false; }
     void Start() { TickOn(); pickup = (VRCPickup)GetComponent(typeof(VRCPickup)); }
@@ -45,7 +43,6 @@ public class FireLighter : UdonSharpBehaviour
     public override void OnPickupUseUp() { if (IOwn()) lit = false; TickOn(); }
     public override void OnDrop() { if (IOwn()) lit = false; TickOn(); }
 
-    // was Update (r10)
     public void _Tick()
     {
         Push();
@@ -54,7 +51,7 @@ public class FireLighter : UdonSharpBehaviour
             flame.SetActive(lit);
             if (lit) manager.Sfx(FireManager.SfxLighter, tip.position, 1f);
         }
-        if (!lit || !IOwn()) { Push(); TickOff(); return; }
+        if (!lit || !IOwn()) { TickOff(); return; }
         if (!Mine()) { lit = false; return; }
         fuel -= Time.deltaTime / burnSeconds;
         if (fuel <= 0f) { fuel = 0f; lit = false; Debug.Log("[Fire] lighter empty"); return; }

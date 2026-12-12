@@ -57,7 +57,7 @@ public class BagCrate : UdonSharpBehaviour
         return best;
     }
 
-    // 12-06 ItemSync: the item's driver (ItemSync) or, without one, VRChat ownership
+    // the item's driver (ItemSync) or, without one, VRChat ownership
     void OwnItem(GameObject g)
     {
         var s = g.GetComponent<ItemSync>();

@@ -3,47 +3,10 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// A four-person dome tent pitched by hand; once it stands it stays up:
-//   1. Unroll: drop the bag on the ground, grab the fabric pull tab on the roll and pull it away from the bag. The
-//      tent's own white body fabric comes off the roll as you pull (the sheet: strips of the lying body's layout, shown
-//      up to the roll), so nothing swaps when it lies flat (Cor 12-02 #5). Let go near the end and it lies flat,
-//      unless the ground under it is too steep or
-//      uneven: then it slides back into a roll. While it is only unrolled, the corner handle drags and turns it.
-//   2. Poles: shake a folded pole to snap it straight. A straight pole is held at its base end (ExactGrip at that end;
-//      one snapped straight in the hand is redrawn so the hand is at its base). Push its far end (the tip) to a free
-//      corner grommet and it latches there (within sleeveReach) and stays in your hand. While latched the pole is
-//      drawn as a 3.7 m arc from the grommet to your hand (9 sections, length kept: the nearer your hand to the
-//      grommet the more it bows up) and the bow lifts the body a little (oneBendCap, bothBendCap). Bring the base
-//      end to the grommet of the diagonal corner (sleeveReach): it seats with a click and the pole is attached. Let go
-//      before that and the pole stays latched, lying straight across the tent; grab it again to carry on. Pull the
-//      base end further than popOut past the pole's length from the grommet and the tip comes out.
-//      Others see the arc from the synced state (which grommet, held) and the pole's ObjectSync pose (your hand).
-//   3. Raise (Cor 12-03): no pushing. One pole seated at both ends lifts the body half way (halfRaise); both poles
-//      seated and it stands. Once up it stays up (Cor 12-02 round 6 #9): a seated pole cannot be taken out again.
-//   4. Stakes (Cor 12-03 round 13 #10): each corner's webbing tab has a stake hole (a grommet stakeOut past the pole
-//      grommet, close to the tent). Let go of a stake near a free one and it stands upright in it, hook facing away
-//      from the tent; drive it with the mallet, the axe or a rock from the fire kit (harder hits go further) until it
-//      is all the way in: only the hook shows, at the ground, holding the tab down. Four in and the tent stays put.
-// No rain fly (Cor 12-02 round 6 #11): the tent is finished once it stands.
-// Standing, it is solid (round 6 #10): `solid` holds mesh colliders of the standing dome (TentSetup.SolidMeshes): the
-// walls up to 1 m (Default: players and things stop), the roof cap above (Walkthrough: things and rain stop, players'
-// heads pass, and FireManager.Covered sees it, so the inside stays dry) and the door (Default, only while the door is
-// shut; open, the doorway is free). They exist only while the tent stands, so the laid-out tent stays walkable.
-// Round 13 (#13, Cor could walk up onto the roof and fall in): the walls also carry a steep player fence (from 0.45 m
-// straight up to 1.25 m, TentSetup.SolidMeshes) so nobody climbs the dome, and the roof cap is solid (Default) for the
-// local player unless the door is open or they are inside (feet on the floor within the footprint; RoofForMe), so it
-// opens for the head only for people in the tent or coming in through the open door. Layers are per client.
-// _CounselorReset (the counselors' board, round 13 #36) packs the tent and lays every part back where it started.
-// Pitched: the door tab on the zip opens or closes the door (grab it once; the D door rolls back to its straight edge,
-// synced, Cor 12-02 #7), room for four sleeping bags, a lantern hook at the apex (any camp lantern let go near it hangs
-// there: CampLights.HookNear, Cor 12-12), dry storage inside.
-// Before the poles go in it can still be rolled back up (the roll tab) and moved (the corner handle).
-// While a stake is held near the laid-out tent, ghost stakes show where the free loops are (the nearest brighter).
-// Held tent parts pass through everything; let go under the ground they come back up onto it (TentPart).
-// Every motion has a desktop fallback: Use with a straight pole near a grommet latches its tip, Use near the diagonal
-// grommet seats its base; the Use key does the rest. One Manual-sync behaviour holds the tent's state (sent only on
-// changes); the bag, poles, stakes and mallet are ordinary synced pickups. The lift tabs (TentLift) are
-// no longer built (Cor 12-03: the poles raise it); the code still handles an old scene that has them.
+// A four-person dome tent pitched by hand: unroll it from the bag, snap the poles straight, latch each pole's tip in a
+// corner grommet and seat its base in the diagonal one (one pole: half up, both: it stands and stays up), then drive
+// the four stakes. Standing, it is solid and has a door, beds and a lantern hook. Every motion has a desktop Use
+// fallback. One Manual-sync behaviour holds all tent state; each kit sleeps while its bag is in the shack's pool.
 [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
 public class TentManager : UdonSharpBehaviour
 {
@@ -51,18 +14,17 @@ public class TentManager : UdonSharpBehaviour
     const int PLoose = 0, PLatched = 1, PSeated = 2, PBend = 3;   // poleEndsIn
     const int BendN = 9;                                        // sections in a drawn bent pole
 
-    // ---- parts and visuals (set by TentSetup) -----------------------------------------------------------
+    // parts and visuals (set by TentSetup)
     public TentPart bag, roll, corner, mallet, zip;
     public TentPart[] poles, stakes;
-    public TentLift[] lifts;              // the two lift tabs (+X side, -X side)
+    public TentLift[] lifts;              // lift tabs (+X side, -X side); empty in current kits
     public Transform[] hammerHeads;       // mallet head, axe blade, kit rocks
     public VRCPickup[] hammerPickups;
     public Transform vis, footprint, rollMesh, bagStub, body, doorRoll, hook, partsSpot;
     public Transform sheet;               // the unrolling body fabric: strip children along local Z (sheetStrips), each 0..stripLen
     public Transform doorPivot;           // the door panel's parent at the D door's straight edge: X scale rolls it open
     public GameObject[] stakeGhosts;      // per corner: faint ghost stake [c], bright one [4 + c]
-    // the door tab rides the flap's free (curved) edge while shut and the rolled flap at the straight edge while open
-    // (round 13 #11; until then the model arrived turned 180 degrees, so it showed on the back wall)
+    // the door tab: on the flap's free edge while shut, at the rolled flap while open
     public Vector3 doorTabShut = new Vector3(0.27f, 0.554f, 1.235f), doorTabOpen = new Vector3(-0.42f, 0.52f, 1.3f);
     public Transform[] poleArch;          // per diagonal (0-2, 1-3), children of body
     public Transform[] poleBend;          // per pole: the bent pole drawn while latched and held, 9 section children
@@ -75,43 +37,32 @@ public class TentManager : UdonSharpBehaviour
     public VRC.SDK3.Components.VRCStation[] bedStations;
     public LayerMask groundMask;
     public Vector3[] liftPath;            // per lift tab: its local grab point at raise 1, 0.5, 0 (from the model)
-    public Vector3[] zipPath;             // the D door's zipper, shut to open (local; kept for reference, the door tab uses doorTabShut/Open)
+    public Vector3[] zipPath;             // unused
     public CampButton phantomButton;      // optional: the camp board's switch row, shows the phantom pusher state
     public TentPart[] homeParts;          // the synced parts (bag, poles, stakes, mallet) and
-    public Vector3[] homePos;             // where each started (world), set by the R9Tent patch from the scene
+    public Vector3[] homePos;             // where each started (world)
     public Quaternion[] homeRot;
     public bool[] homeKinematic;
 
-    // ---- colours from the supply shack (r27, Cor 12-03 "can we have different colors of tent as well?") -------
-    // Each kit (r30: twenty, TentKit_01..20, any colour at run time) is complete. The shack's pool for it holds only the
-    // bag: while the bag is out (spawned, active) the kit is out; the bag's owner then lays the other parts out beside
-    // the spot (Unpack). Put back (the board's "Put everything back", or the counselors' reset) the bag goes into the
-    // pool and the whole kit packs away: every part hidden and parked under the spot (Pack), then dormant (r30, below).
-    // With no pool (an old single kit) the kit is always out.
+    // supply shack: the pool holds only the bag; while the bag is out the kit is out, back in the pool the kit packs
+    // (parts hidden and parked under the spot) and then goes dormant. With no pool the kit is always out.
     public VRCObjectPool pool;            // the shack's pool for this colour; its one item is the bag
     public Transform kitSpot;             // where the shack puts the bag; the other parts come out around it
     public Vector3[] kitPos;              // per homeParts: x, z in the spot's frame; y = height above the ground
     public Quaternion[] kitRot;           // per homeParts: rotation in the spot's frame
     public float parkDepth = 3f;          // packed parts wait this far under the spot, hidden
 
-    // ---- twenty kits, one colour picker (r30, Cor 12-03 "20 of literally everything spawnable") -----------------
-    // The board's Take spawns the first free kit of the twenty and calls SetColour(chosen) on it: the canvas (body,
-    // door, sheet strips), the roll, the tabs and the bag swap to that colour's materials, synced by `colour`. The
-    // patch (R9Tents) lists every renderer slot that uses one of the three coloured families and the five materials
-    // of each family (index = colour: Green, Orange, Blue, Red, Tan as R9Tents.Colours).
+    // colour: SetColour swaps every listed renderer slot to `colour`'s material in its family (synced)
     public Material[] bodyMats, rollMats, sackMats;
     public Renderer[] colourRenderers;    // per entry: the renderer,
     public int[] colourSlots;             // its material slot,
     public int[] colourFamily;            // and which family sits there (0 body, 1 roll, 2 sack)
-    // Dormant (r30, Cor: "the items that aren't spawned shouldn't be able to do any network pull"): while the bag is
-    // in the pool every other part, the grab tabs, vis and solid are inactive on every client (local, from the bag's
-    // active state, which the pool syncs) and this behaviour is disabled: no Update, no ObjectSync, no pickups. The
-    // bag's TentPart wakes it (OnEnable / Start: _BagOn); when the bag goes back (OnDisable: _BagOff) it runs on until
-    // the kit has packed (the existing Pack handshake), then sleeps sleepAfter seconds later.
+    // dormant while the bag is in the pool: parts inactive and this behaviour disabled (no network traffic); the bag's
+    // TentPart wakes it (_BagOn) and lets it pack and sleep (_BagOff)
     public float sleepAfter = 2f;         // seconds packed and quiet before the kit goes dormant
     public float sleepCap = 10f;          // bag in the pool this long: dormant even if the packed state never arrived
 
-    // ---- tunables -------------------------------------------------------------------------------------------
+    // tunables
     public float half = 1.3f;             // footprint is 2 * half square
     public float apex = 1.3f;
     public float maxSlope = 12f;          // degrees
@@ -140,7 +91,7 @@ public class TentManager : UdonSharpBehaviour
     public Vector3 demoFlat, demoSteep;
     public float demoFlatYaw;
 
-    // ---- synced state -----------------------------------------------------------------------------------------
+    // synced state
     [UdonSynced] public bool placed;      // the tent is out of the bag at pos/yaw
     [UdonSynced] public float unroll;     // 0 rolled up, 1 lying flat
     [UdonSynced] public Vector3 pos;
@@ -160,9 +111,9 @@ public class TentManager : UdonSharpBehaviour
     [UdonSynced] public int resetN;       // counts resets (pack, unpack, counselors): everyone lets go of the tent's parts
     [UdonSynced] public int colour;       // the canvas colour (index into bodyMats / rollMats / sackMats)
 
-    // ---- local ----------------------------------------------------------------------------------------------
+    // local
     float rise, shownDoor, sendT, hitCool, flat = 0.25f, shapedAt = -1f;
-    bool dirty, rollingOut, rollingBack, dragging, bedsOn = true, wasRaised, phantomShown, liftWarned;
+    bool dirty, rollingOut, rollingBack, dragging, bedsOn = true, wasRaised, phantomShown;
     float dragYaw0, handYaw0;
     Vector3[] lastHead; bool[] headLive;
     Vector3[] lastPolePos; float[] poleFlick;
@@ -181,7 +132,7 @@ public class TentManager : UdonSharpBehaviour
     int outShown = -1;                    // the bag's spawned state as last shown here (-1 not yet)
     float outT;                           // seconds since it changed
     int heardReset;
-    bool asleep;                          // the parts are inactive and this behaviour disabled (r30)
+    bool asleep;                          // the parts are inactive and this behaviour disabled
     float quietT;                         // seconds the bag has been in the pool with the kit packed
     int colourShown = -1;
     int heardN, wakeHeard;                // deserializations so far / at the last wake
@@ -223,7 +174,6 @@ public class TentManager : UdonSharpBehaviour
         Debug.Log("[Tent] ready: " + stakes.Length + " stakes, " + poles.Length + " poles, " + lifts.Length + " lift tabs, " + hammerHeads.Length + " things to hammer with, demo " + demo + ", phantom pusher " + phantom);
     }
 
-    // ---- geometry -------------------------------------------------------------------------------------------
     Quaternion Rot() { return Quaternion.Euler(0f, yaw, 0f); }
     Vector3 W(Vector3 local) { return pos + Rot() * local; }
     Vector3 CornerLocal(int c)
@@ -274,7 +224,6 @@ public class TentManager : UdonSharpBehaviour
     void Send() { Own(); RequestSerialization(); dirty = false; sendT = 0f; }
     void SendSoon() { Own(); dirty = true; }
 
-    // ---- step 1: unroll ------------------------------------------------------------------------------------
     // the bag lies on the ground: the tent will unroll from it along the bag's forward direction
     void PlaceFromBag()
     {
@@ -335,12 +284,8 @@ public class TentManager : UdonSharpBehaviour
         Send();
     }
 
-    // ---- step 2: poles ---------------------------------------------------------------------------------------
-    // A straight pole runs along its local Y: the tip is the +Y end, the base (where the hand is) the -Y end. A pole
-    // snapped straight in the hand was grabbed at its middle, so its straight look is drawn shifted up (poleShift)
-    // until it is let go.
-    // A folded pole held at its base grip (it was lying straight when taken, then folded in the hand) is drawn moved
-    // the other way, down to the hand (audit r25: it was left floating 1.75 m from the hand); poleShift covers both.
+    // A straight pole runs along its local Y: tip +Y, base (the hand) -Y. A pole straightened or folded in the hand is
+    // drawn shifted (poleShift) so the hand stays at the base / on the bundle until it is let go.
     float ShiftY(int p)
     {
         if (!poleShift[p]) return 0f;
@@ -354,9 +299,7 @@ public class TentManager : UdonSharpBehaviour
     {
         if (poleStraight[p] == straight) return;
         poleStraight[p] = straight;
-        // the hand stays where it took the pole: at the middle (grip 0, taken folded) or at the base (grip 1, taken
-        // straight). Snapped straight with the hand at the middle: drawn shifted up so the hand is at the base; folded
-        // with the hand at the base: drawn shifted down so the bundle is in the hand.
+        // the hand stays where it took the pole: the middle (grip 0) or the base (grip 1)
         bool atBase = gripKey != null && gripKey[p] == 1;
         poleShift[p] = poles[p].Mine() && (straight ? !atBase : atBase);
         poles[p].Haptic(0.12f, straight ? 1f : 0.5f);
@@ -593,14 +536,10 @@ public class TentManager : UdonSharpBehaviour
         }
     }
 
-    // ---- step 3: raise ---------------------------------------------------------------------------------------
-    // the lift the tabs ask for: two different people needed past soloCap (unless the phantom pusher is on)
-    int pushers; float pushTop;
+    // the raise: one pole seated, halfRaise; both, all the way; bent poles lift it a little
     float LiftTarget()
     {
-        pushers = 0; pushTop = 0f;
         if (!placed) return 0f;
-        // Cor 12-03: no pushing; the poles raise it. One pole seated: half up; both seated: all the way up
         int seated = 0;
         for (int p = 0; p < 2; p++) if (poleEndsIn[p] == PSeated) seated++;
         if (seated >= 2) return 1f;
@@ -609,9 +548,9 @@ public class TentManager : UdonSharpBehaviour
 
     void LockUp()
     {
-        raised = true; liftWarned = false;
+        raised = true;
         for (int i = 0; i < lifts.Length; i++) { lifts[i].Haptic(0.25f, 1f); if (lifts[i].Mine()) lifts[i].pickup.Drop(); }
-        Debug.Log("[Tent] lifted all the way" + (pushers < 2 ? " (phantom pusher)" : " by two people") + ": the tent stands");
+        Debug.Log("[Tent] lifted all the way (phantom pusher): the tent stands");
         Send();
     }
 
@@ -636,7 +575,6 @@ public class TentManager : UdonSharpBehaviour
         phantomButton._Refresh();
     }
 
-    // ---- step 4: stakes ----------------------------------------------------------------------------------------
     int FreeStakeNear(Vector3 a, float reach)
     {
         if (!placed || unroll < 1f) return -1;
@@ -692,7 +630,6 @@ public class TentManager : UdonSharpBehaviour
         Send();
     }
 
-    // ---- pitched: the door ------------------------------------------------------------------------
     void SetDoor(float d)
     {
         d = d > 0.5f ? 1f : 0f;
@@ -703,7 +640,7 @@ public class TentManager : UdonSharpBehaviour
         Send();
     }
 
-    // ---- events from the parts -------------------------------------------------------------------------
+    // events from the parts
     public void PartPickup(TentPart t)
     {
         int k = t.kind;
@@ -749,7 +686,7 @@ public class TentManager : UdonSharpBehaviour
         if (k == KRoll)
         {
             if (!placed) return;
-            Own();   // only the owner runs the roll (audit r25: without this a non-owner's Use stuck, and packed it later)
+            Own();   // only the owner runs the roll
             if (unroll < 1f) { rollingOut = true; Debug.Log("[Tent] unroll (Use)"); }
             else if (PolesOut() && StakesSet() == 0) { rollingBack = true; Debug.Log("[Tent] roll up (Use)"); }
             t.pickup.Drop();
@@ -757,7 +694,7 @@ public class TentManager : UdonSharpBehaviour
         else if (k == KCorner && Movable())
         {
             yaw += 45f;
-            if (dragging) dragYaw0 += 45f;   // the drag in Hands sets yaw from dragYaw0 every frame (audit r25: it snapped back)
+            if (dragging) dragYaw0 += 45f;   // Hands sets yaw from dragYaw0 every frame
             Debug.Log("[Tent] turned 45 degrees (Use)");
             Send();
         }
@@ -787,11 +724,10 @@ public class TentManager : UdonSharpBehaviour
         else if (k == KZip) SetDoor(door > 0.5f ? 0f : 1f);
     }
 
-    // a lift tab was grabbed (old scenes only): it lifts; a standing tent stays up
+    // a lift tab was grabbed
     public void LiftGrab(TentLift l)
     {
         l.lowering = raised;
-        liftWarned = false;
         if (!BothAttached()) { l.pickup.Drop(); return; }
         Debug.Log("[Tent] lift tab " + l.index + " taken" + (raised ? " (standing: pull down to lower it)" : (phantom ? " (phantom pusher on)" : "")));
     }
@@ -822,11 +758,10 @@ public class TentManager : UdonSharpBehaviour
         }
     }
 
-    // ---- every frame -----------------------------------------------------------------------------------------
     void Update()
     {
         if (!ready) Init();
-        if (!KitCheck()) return;   // packed away in the shack: nothing to draw or watch (and soon dormant: KitCheck)
+        if (!KitCheck()) return;   // packed away in the shack
         float dt = Mathf.Max(Time.deltaTime, 0.0001f);
         if (hitCool > 0f) hitCool -= dt;
         StakeSounds();
@@ -915,7 +850,6 @@ public class TentManager : UdonSharpBehaviour
             {
                 float r = LiftTarget();
                 if (Mathf.Floor(r * 8f) != Mathf.Floor(rise * 8f)) l.Haptic(0.03f, 0.25f);
-                if (pushers == 1 && !phantom && push > soloCap + 0.08f && !liftWarned) { liftWarned = true; l.Haptic(0.2f, 0.5f); Debug.Log("[Tent] too heavy alone: it takes two people to lift it all the way"); }
             }
             l.SetPush(push, dt);
         }
@@ -926,7 +860,7 @@ public class TentManager : UdonSharpBehaviour
             if (mine)
             {
                 float target = LiftTarget();
-                if (target >= lockAt && (pushers == 2 || phantom)) LockUp();
+                if (target >= lockAt && phantom) LockUp();
             }
         }
         // hammers: a head moving down fast at the top of a set stake drives it
@@ -1050,7 +984,7 @@ public class TentManager : UdonSharpBehaviour
         }
     }
 
-    // ---- drawing (every client, from the synced state) ------------------------------------------------------
+    // drawing (every client, from the synced state)
     // poles: the bent sections while latched and held; collider, straight look and grip follow fold / straight / shift
     void DrawPoles()
     {
@@ -1178,11 +1112,10 @@ public class TentManager : UdonSharpBehaviour
         if (!corner.Mine()) corner.transform.SetPositionAndRotation(W(new Vector3(half + 0.1f, 0.08f, half + 0.1f)), Rot());
         zip.Hide(!up && !zip.Mine());
         if (!zip.Mine()) zip.transform.SetPositionAndRotation(W(Vector3.Lerp(doorTabShut, doorTabOpen, shownDoor)), Rot());
-        bool liftable = false;   // Cor 12-03: no lift tabs, the poles raise it
         for (int i = 0; i < lifts.Length; i++)
         {
             TentLift l = lifts[i];
-            l.Hide(!liftable && !l.Mine());
+            l.Hide(!l.Mine());
             if (!l.Mine()) l.transform.SetPositionAndRotation(W(LiftLocal(i, rise)), Rot() * Quaternion.Euler(0f, i == 0 ? 90f : -90f, 0f));
         }
     }
@@ -1202,9 +1135,8 @@ public class TentManager : UdonSharpBehaviour
         if (doorCollider != null) doorCollider.SetActive(key == 1);
     }
 
-    // the roof cap for the local player (round 13 #13): Walkthrough (17) while the door is open or they are inside,
-    // else Default (0), so nobody falls in through it. "Inside" is set only with the feet down on the floor within the
-    // footprint and kept until they leave the footprint, so jumping inside never turns the roof solid round a head.
+    // the roof cap per local player: Walkthrough (17) while the door is open or they are inside, else Default (0).
+    // "Inside" is set only with the feet on the floor within the footprint and kept until they leave it.
     bool meInside; int roofLayerShown = -1;
     void RoofForMe(int key)
     {
@@ -1224,10 +1156,7 @@ public class TentManager : UdonSharpBehaviour
         roofCollider.layer = layer;
     }
 
-    // ---- counselors: put the tent away (round 13 #36) ----------------------------------------------------------
-    // Called on one counselor's client (CampCounselor board, every TentManager): takes the tent and its parts, clears
-    // every synced step (rolled up, poles out and folded, stakes out, door shut) and lays each
-    // synced part back where it started; the tent state goes out with one serialization, the parts by their ObjectSync.
+    // counselors' board: pack the tent and lay every synced part back where it started
     public void _CounselorReset()
     {
         if (!ready) Init();
@@ -1265,7 +1194,7 @@ public class TentManager : UdonSharpBehaviour
     }
 
     // every synced step back to the start (rolled up, poles out and folded, stakes out, door shut);
-    // resetN tells everyone else to let go of the tent's parts (audit r25: the placer never did, nor remote holders)
+    // resetN tells everyone else to let go of the tent's parts
     void ResetState()
     {
         Own();
@@ -1307,10 +1236,8 @@ public class TentManager : UdonSharpBehaviour
         }
     }
 
-    // ---- the supply shack: out and packed ---------------------------------------------------------------------
-    // Every client shows the kit by its bag: spawned (active) the parts show, in the pool they hide. The bag's owner
-    // (who pressed the row, or who put it back) lays the parts out or packs them half a second later, once the
-    // bag's ownership has settled; the master does it after 3 s if nobody did (the owner left).
+    // Every client shows the kit by its bag's active state. The bag's owner unpacks or packs half a second later, once
+    // ownership has settled; the master does it after 3 s if nobody did.
     bool KitCheck()
     {
         if (pool == null || bag == null) return true;
@@ -1332,9 +1259,7 @@ public class TentManager : UdonSharpBehaviour
         return on;
     }
 
-    // ---- dormant while packed (r30) -------------------------------------------------------------------------------
-    // the bag came out of the pool (its TentPart's OnEnable / Start, on every client; SetColour on the presser's): the
-    // parts come back on and the behaviour runs again; KitCheck then shows them and the bag's owner unpacks as before
+    // the bag came out of the pool: parts back on and the behaviour runs again
     public void _BagOn()
     {
         if (!ready) Init();
@@ -1422,8 +1347,7 @@ public class TentManager : UdonSharpBehaviour
         if (Networking.IsOwner(gameObject)) RequestSerialization();
     }
 
-    // ---- colour (r30) ----------------------------------------------------------------------------------------------
-    // The board's Take: called by the presser right after the shack spawned this kit's bag (they own the bag)
+    // the board's Take: called by the presser right after the shack spawned this kit's bag
     public void SetColour(int c)
     {
         if (!ready) Init();
@@ -1490,8 +1414,7 @@ public class TentManager : UdonSharpBehaviour
 
     Vector3 ParkAt() { return kitSpot != null ? kitSpot.position + Vector3.down * parkDepth : transform.position + Vector3.down * parkDepth; }
 
-    // the bag came out: a fresh tent. Its other parts stay packed (parked under the spot, hidden) until the tent is
-    // unrolled: they come out of it one by one as it unrolls (Reveal, Cor 12-12)
+    // the bag came out: a fresh tent; the other parts stay parked until they come out as it unrolls (Reveal)
     void Unpack()
     {
         kitOut = true;   // first: ResetState keeps the bag in the hand of whoever took it
@@ -1560,7 +1483,7 @@ public class TentManager : UdonSharpBehaviour
         Send();
     }
 
-    // ---- scripted test (-tentDemo, master only): pitches the tent with no hands ---------------------
+    // scripted test (-tentDemo, master only): pitches the tent with no hands
     float demoT, demoNext, logT, ftSum, eyeWas; int demoStep, ftN, camStep, hitS, hitN; bool bedLogged, demoBend;
     Vector3 camPos; Quaternion camRot; float camUntil;
 
@@ -1575,12 +1498,6 @@ public class TentManager : UdonSharpBehaviour
         me.TeleportTo(camPos, camRot);
         Debug.Log("[Tent] demo cam " + camStep + " " + name);
         camStep++;
-    }
-
-    void Put(TentPart t, Vector3 p)
-    {
-        t.Kinematic(false);
-        t.Place(p, Quaternion.identity);
     }
 
     void RunDemo(float dt)
@@ -1653,7 +1570,7 @@ public class TentManager : UdonSharpBehaviour
                 demoNext = demoT + 1f; break;
             case 20: Debug.Log("[Tent] demo cam " + camStep + " inside"); camStep++; demoNext = demoT + 4f; break;
             case 21: me.SetAvatarEyeHeightByMeters(eyeWas); camUntil = 0f; demoNext = demoT + 1f; break;
-            case 22:   // no packing up: once up it stays up (Cor 12-02 round 6 #9)
+            case 22:
                 Debug.Log("[Tent] demo done, door " + door + " colliders " + solidKey + " (expect 2: door open), up " + Up() + " (expect True)");
                 demoNext = 99999f; break;
         }

@@ -9,16 +9,8 @@ using UnityEngine.Rendering;
 
 // Cor 12-04 (20:12 video, 26:52; again 18:06 "can you board up the pier cabins windows?"): the pier cabin's two windows
 // are boarded up like the trail cabin's and the old hut's doors (R9BoardedCabins): planks nailed across the outside, a
-// CabinBoards on each window (no door), so an axe knocks them off the same way (two good hits a plank, or one hard one).
-//   Side window  (the long wall, by the wall lamp): 0.72 x 0.60 m, one fixed pane; 4 planks.
-//   Gable window (the end wall): 1.32 x 0.82 m, two casement leaves that stood open outward (one at 27 deg, one at
-//                61 deg) and would poke through the planks: both are swung shut about their hinges first; 5 planks.
-// Behind the planks the glass stays. An invisible box in each opening keeps anyone from climbing in once the planks are
-// off (the cabin is locked: the key and padlock of R7Lore).
-// Numbers: measured in Blender on the 19_log_cabin FBX (mech/r33win/win9.py, win10.py; rays against the logs and the
-// frames, the wall line fitted from the logs above and below each opening). Blender (x, y, z) -> the model's local
-// (-x, z, -y), as R7Lore calibrated. Idempotent: the R33* objects are rebuilt each run; a leaf already shut is left.
-// Does not save the scene.
+// CabinBoards on each window (no door), so an axe knocks them off the same way (two good hits a plank, or one hard
+// one).
 public static class R9PierWindows
 {
     const string Gen = "Assets/Buildings/Generated/";

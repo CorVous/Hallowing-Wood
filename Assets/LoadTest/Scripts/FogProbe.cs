@@ -2,13 +2,8 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// Test only (never in the upload scene): the lake fog flicker A/B (12-11). Walks the local player along the lake shore
-// (teleported every frame along `path`, looking at `look`) three times and logs the fog densities at 10 Hz as
-// "[FogProbe] ..." lines, so a window recording can be matched to them:
-//   run 0 "old": the edge fog's old behaviour (wrapper.ease ~0: a new density every 0.2 s poll, CampLights not wired,
-//                so its day / night fade and the edge fog overwrite each other); a night fade starts mid-walk
-//   run 1 "new": ease 0.35 s, CampLights wired (_Refog); a day fade starts mid-walk
-//   run 2 "perf": Performance mode (Unity exponential fog driven by the wrapper), then camp and the wrap edge
+// Test only: lake fog flicker A/B. Walks the local player along `path` three times (old edge-fog behaviour, new, then
+// Performance mode), fading day/night mid-walk, and logs fog densities at 10 Hz as "[FogProbe] ..." lines.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class FogProbe : UdonSharpBehaviour
 {

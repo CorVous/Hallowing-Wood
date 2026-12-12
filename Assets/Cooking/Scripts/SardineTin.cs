@@ -1,14 +1,9 @@
 using UdonSharp;
 using UnityEngine;
 
-// A tin of sardines (Cor 12-03 #15). The tin itself is a CookVessel on the same object (it takes only "sardine" food back);
-// this peels its lid back on Use while held and lets the little fish out: each fish is a CookFood that sat hidden in the
-// scene (alive = false) until the opener's client wakes it with CookFood.SpawnAt, which takes it and syncs it, lying in
-// the tin. The lid needs no sync of its own: every client opens it as soon as any of its fish is alive, so a late joiner
-// sees an opened tin open too. Nothing closes a tin again.
-// The lid is a chain of strips across the tin (lidSegs[0] hinged on the tin at the far end, every next strip a child of
-// the one before, lidSegs[n-1] carrying the ring pull). Peeling bends the joints from the ring end back, so the lid lifts
-// at the ring and rolls up over the far end.
+// A tin of sardines: Use while held peels the lid and spawns the hidden fish (CookFood.SpawnAt) in the tin.
+// The lid has no sync of its own: every client opens it once any of its fish is alive (late joiners too).
+// lidSegs is a chain of strips (each a child of the one before, the last carries the ring pull), bent from the ring end.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class SardineTin : UdonSharpBehaviour
 {
@@ -21,12 +16,12 @@ public class SardineTin : UdonSharpBehaviour
     public float bend = 30f, firstBend = 22f, peelTime = 1.2f;
     public AudioSource peelSound;
 
-    [HideInInspector] public ItemTick tick;   // r10 (12-05 perf): frames only while in use (see ItemTick)
+    [HideInInspector] public ItemTick tick;   // per-frame _Tick only while the peel plays
     void TickOn() { if (tick != null && !tick.enabled) tick.enabled = true; }
     void TickOff() { if (tick != null && tick.enabled) tick.enabled = false; }
     Quaternion[] rest;
     bool open, done;
-    float t, pollT;
+    float t;
 
     void Start()
     {
@@ -41,12 +36,11 @@ public class SardineTin : UdonSharpBehaviour
         if (open) return;
         if (!AnyFishOut()) { SendCustomEventDelayedSeconds(nameof(_Poll), 0.3f); return; }
         open = true; t = 0f; done = false;
-        // r25b: someone else opened it: their peel is heard here too (not the tins opened before we joined)
+        // opened by someone else: heard here too, but not for tins opened before we joined
         if (peelSound != null && Time.timeSinceLevelLoad > 20f) peelSound.Play();
         TickOn();
     }
 
-    // was Update (r10): the peel, while it plays
     public void _Tick()
     {
         if (!open || done) { TickOff(); return; }

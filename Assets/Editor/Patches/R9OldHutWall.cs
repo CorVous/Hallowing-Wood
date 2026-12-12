@@ -4,12 +4,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-// Cor 12-03: "cabins aren't rendering walls from the inside". The abandoned hut model (BuildingsKit/OldHut) has no back
-// (-Z) wall at all, so from inside the bed corner looks straight out into the forest. This mirrors the front gable wall
-// (the hut body's triangles in the 0.95-1.45 m z slab that are not roof, i.e. |normal.y| < 0.5) to -Z as "BackWall", with a
-// static copy of the door leaf mirrored into its door hole (a shut back door), both with MeshColliders. Works on
-// whatever body mesh is on the renderer (R9Huts' two-sided copy keeps it two-sided). Idempotent: BackWall and BackDoor
-// are rebuilt. Mesh saved to Assets/Campsite/Generated/r9_OldHut_backwall.asset. Does not save the scene.
+// Cor 12-03: "cabins aren't rendering walls from the inside".
 public static class R9OldHutWall
 {
     const float Mz = -1.1f;   // mirror plane z = -0.55: the front wall (z ~ 1.1) lands on the open back edge (z = -2.2)

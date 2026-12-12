@@ -2,23 +2,12 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// Knife (Cor 12-02 round 6 #14 "cutting only works on food lying on the board; the knife hitting the board makes a
-// chop sound, and each stage takes 3-4 chops"). In VR: bring the edge down onto the cutting board; every stroke whose
-// lowest blade point (the lowest corner of the blade's box, edgeMin..edgeMax in the knife's space) reaches the board's
-// top is one chop: a chop sound for everyone, and the food on the board nearest the edge gets one
-// chop toward its next form (CookFood.Chop: its `chopsNeeded` chops a stage). Lift the edge clear of the board to arm
-// the next stroke. Desktop: Use while holding the knife over the board is one chop. Food that is not on the board does
-// not cut. Only the holder detects chops; the chop count syncs (with the knife's pose), so every client plays the sound.
-//
-// r31b (Cor 12-04: "Should probably optimize the food in general"): lying still it sleeps (no per-frame pose copy or
-// slide): awake while held, for a second after it is picked up, let go or a new pose comes in, and while it moves; asleep
-// it takes a look every ~0.5 s (moved by something else, or not where the owner has it? then it wakes). The owner's pose
-// is written into the synced fields as it is sent (OnPreSerialization).
+// Knife: a downward stroke whose lowest blade corner (edgeMin..edgeMax, knife space) reaches a cutting board's top is
+// one chop on the nearest food on the board (CookFood.Chop); lift clear to arm the next. Desktop: Use over the board.
+// Only the holder detects chops; the chop count rides ItemSync.s0 so every client hears each one.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class CookKnife : UdonSharpBehaviour
 {
-
-    // 12-06 ItemSync (Cor: one item sync script, a type script for the rest): driver checks go through the item's ItemSync
     ItemSync isync; bool isyncSought;
     ItemSync ISync() { if (!isyncSought) { isyncSought = true; isync = GetComponent<ItemSync>(); } return isync; }
     bool IOwn() { ItemSync s = ISync(); return s != null ? s.Mine() : Networking.IsOwner(gameObject); }
@@ -29,15 +18,12 @@ public class CookKnife : UdonSharpBehaviour
     public AudioSource chopSource;
     public AudioClip[] chopClips;
 
-    int chopN;            // synced through ItemSync.s0: the chops so far (each new one is heard)
+    int chopN;            // synced through ItemSync.s0
 
     bool held, armed = true, heardFirst; float cool; int heardChop;
     float lastLowY;
 
-    // r10 (Cor 12-05: lean on VRChat's defaults; held items must follow other players' hands smoothly): the pose is
-    // VRChat's object sync now (R10ObjectSync adds it), not our own 10 Hz copy and easing. Per-frame work only while
-    // it is in my hand (ItemTick).
-    [HideInInspector] public ItemTick tick;
+    [HideInInspector] public ItemTick tick;   // per-frame _Tick only while in my hand
     void TickOn() { if (tick != null && !tick.enabled) tick.enabled = true; }
 
     void Start()
@@ -60,7 +46,6 @@ public class CookKnife : UdonSharpBehaviour
         return best;
     }
 
-    // was Update (r10): only while in my hand
     public void _Tick()
     {
         if (!held || !IOwn()) { if (tick != null) tick.enabled = false; return; }
@@ -69,15 +54,13 @@ public class CookKnife : UdonSharpBehaviour
         Vector3 p = Lowest();
         float down = (lastLowY - p.y) / dt;
         lastLowY = p.y;
+        CookVessel board = kitchen.BoardUnder(p, 0.04f, 0.012f);
+        if (board == null)
         {
-            CookVessel board = kitchen.BoardUnder(p, 0.04f, 0.012f);
-            if (board == null)
-            {
-                // clear of the board top by 2.5 cm (or off it): the next stroke may chop
-                if (kitchen.BoardUnder(p, 0.04f, 0.025f) == null) armed = true;
-            }
-            else if (armed && cool <= 0f && down > 0.35f) Hit(board, p);
+            // clear of the board top by 2.5 cm (or off it): the next stroke may chop
+            if (kitchen.BoardUnder(p, 0.04f, 0.025f) == null) armed = true;
         }
+        else if (armed && cool <= 0f && down > 0.35f) Hit(board, p);
     }
 
     void Hit(CookVessel board, Vector3 p)
@@ -89,14 +72,14 @@ public class CookKnife : UdonSharpBehaviour
         if (f != null) f.Chop();
     }
 
-    // r25b: the first state that comes in is the count so far, not a chop (a late joiner heard a phantom one)
     public void _ItemOwner() { }
     public void _ItemNet()
     {
         ItemSync s = ISync(); if (s == null || s.Mine()) return;
         chopN = s.s0;
+        // the first state in is the count so far, not a chop (no phantom chop for late joiners)
         if (!heardFirst) { heardFirst = true; heardChop = chopN; }
-        if (chopN != heardChop) { heardChop = chopN; PlayChop(); }   // r10: heard right here, no frames needed
+        if (chopN != heardChop) { heardChop = chopN; PlayChop(); }
     }
 
     void PlayChop()

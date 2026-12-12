@@ -5,28 +5,9 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-// Round 22 huts (Cor 12-03, from inside a cabin): "cabins aren't rendering walls from the inside, and erm, perhaps put the
-// items on the shelves, and maybe tuck some away in the corners and under the bed", "put some of the random supplies on the
-// tables in the cabins". Applied IN PLACE to the open scene (Assets/Campsite/TestForestVRC.unity); does not save it.
-//   Walls      every enterable building of BuildingsKit (the four huts, the ranger cabin, the maintenance shed, the woodshed,
-//              the outhouse): each building mesh (from its model FBX, R6Shack's cut body, R9CabinLogs' re-mapped logs, or
-//              already ours) is split into connected pieces (vertices welded by position); the pieces that are open sheets
-//              (boundary edges), or closed shells round the room that face away from it, get inward copies of their
-//              triangles (flipped winding, flipped normals, tangent w flipped) in the SAME submesh, so every material keeps
-//              its slot (the pier cabin's log ends stay cabin_log_end). Closed solids are left single-sided. The result is
-//              Assets/Campsite/Generated/r9_<building>_<mesh>_2s.asset, swapped into the MeshFilter (colliders keep their
-//              meshes). Meshes already named *_2s are skipped; transparent submeshes are not doubled.
-//   Colliders  the R6Shack furniture (bed, table, chair, bookshelf, stove) loses its one box round the whole piece for a
-//              MeshCollider of its own mesh (static, so concave is fine: the shelves, the space under the bed and the table
-//              top are real); each split log of the log stacks gets a convex MeshCollider instead of the stack's box.
-//   Stock      R9Condiments' supplies under <hut>/R15Stock (sardine tins with their fish, bottles, cup noodles, potatoes
-//              with their pieces, the matchbox with its matches; each kept with its hidden parts) are put again: supplies
-//              (not the condiments) on the table top, a couple under the bed, the condiment bottles on the bookshelf's
-//              shelves and in the room's corners, the rest wherever is left of those. Every spot is found by rays against
-//              the real colliders, the item seated on it by its MeshRenderer bounds (never particles), its box clear of
-//              every collider and colliderless small prop, all four corners standing on the same surface, a random turn
-//              (System.Random seeded per hut: the same every run). Lore (buckets, lanterns, tapes, LoreKit) never moves.
-//              A placement log is written to the path Apply takes.
+// Round 22 huts (Cor 12-03, from inside a cabin): "cabins aren't rendering walls from the inside, and erm, perhaps put
+// the items on the shelves, and maybe tuck some away in the corners and under the bed", "put some of the random
+// supplies on the tables in the cabins".
 public static class R9Huts
 {
     const string Gen = "Assets/Campsite/Generated/", FurnDir = "Assets/Buildings/Furniture/";
@@ -103,7 +84,6 @@ public static class R9Huts
     static float Flat(Vector3 v) { v.y = 0f; return v.magnitude; }
     static int Seed(string s) { unchecked { uint h = 2166136261; foreach (char c in s) { h ^= c; h *= 16777619; } return (int)(h & 0x7fffffff); } }
 
-    // ============================================================================================================ walls
     // a building mesh (not furniture, lore or our pickups): the model FBX, R6Shack's cut wall body, R9CabinLogs' logs, ours
     static bool BuildingMesh(Mesh m)
     {
@@ -338,7 +318,6 @@ public static class R9Huts
         AssetDatabase.CreateFolder(parent, System.IO.Path.GetFileName(path));
     }
 
-    // ============================================================================================================ colliders
     static void Colliders(Transform kit)
     {
         // readable furniture meshes: the table is scaled non-uniformly, so its concave collider must be cookable in builds
@@ -378,7 +357,6 @@ public static class R9Huts
         log.Add($"colliders: {meshCols} furniture pieces on MeshColliders of their own mesh, {logCols} split logs on convex MeshColliders, {boxes} old boxes removed");
     }
 
-    // ============================================================================================================ stock
     class Group
     {
         public Transform main; public string kind; public bool condiment;

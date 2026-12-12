@@ -1,12 +1,8 @@
 using UdonSharp;
 using UnityEngine;
 
-// Cor 12-04: "the items that aren't spawned shouldn't be able to do any network pull". A pooled item's hidden helpers
-// (a matchbox's matches, a kitchen roll's sheets, a food's cut pieces: synced pickups of their own, kept stowed out of
-// sight) stay switched off while the item sits in the shack's pool, so they sync nothing and run nothing. The pool
-// switches the item on and off for everyone; this follows it on each client: on, its helpers come on; off, the ones
-// still stowed or still with it go off (a struck match, a torn sheet or a cut piece out in the world stays). R9PoolDeps sets `deps` and
-// leaves them off in the scene.
+// A pooled item's hidden helpers (matches, sheets, cut pieces: synced pickups of their own) follow the item: on when it
+// comes out of the pool, off when it goes back (unless already out in the world), so parked items sync nothing.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class PoolDeps : UdonSharpBehaviour
 {

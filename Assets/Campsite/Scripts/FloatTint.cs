@@ -2,12 +2,9 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// Colours for the inner tubes and the pool noodles (Cor 12-04: "you don't want to have there be a bunch of different
-// color options for both the inner tube and the pool noodle?"). The supply board's Inner tube and Pool noodle rows are
-// ShackPicker group rows with a dot per colour: Take spawns the next free one of the 20 and calls _Paint(item, colour).
-// One synced byte per item (40 bytes, manual sync, sent only on a Take); each client swaps the item's renderers to that
-// colour's material (pre-made by R9FloatColours; colour 0 is the original material). Nothing runs per frame.
-// On its own object (Woodshed/Supply/CampKit/FloatTint), because the items carry VRCObjectSync. R9FloatColours wires it.
+// Colours for the inner tubes and pool noodles: the supply board's Take calls _Paint(item, colour). One synced byte per
+// item (manual sync, sent only on a Take); each client swaps the item's renderers to that colour's material (colour 0 is
+// the original). On its own object because the items carry VRCObjectSync.
 [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
 public class FloatTint : UdonSharpBehaviour
 {
@@ -46,7 +43,7 @@ public class FloatTint : UdonSharpBehaviour
         if (me != null && !Networking.IsOwner(gameObject)) Networking.SetOwner(me, gameObject);
         colour[i] = (byte)c;
         Apply(i);
-        // r35: two Takes within a second from different players can overwrite each other's byte: say ours again once the
+        // two Takes within a second from different players can overwrite each other's byte: send ours again once
         // ownership has settled
         pendI = i; pendC = (byte)c; SendCustomEventDelayedSeconds(nameof(_Repaint), 1.5f);
         RequestSerialization();

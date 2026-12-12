@@ -7,18 +7,7 @@ using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
 // r33 #6 (Cor's VR test 12-04, 0:50 and 9:17): "it kind of looks transparent" (the bus map board) and "the UI kind of
-// disappears in the fog". Why: Unity UI draws in the Transparent queue (3000) and writes no depth, and the VRCLV fog
-// resolve draws after it (Transparent+100) using the camera depth texture, which only has the scenery BEHIND the board:
-// so the fog of everything behind a board is painted over the board, and far boards vanish.
-// Fix: every world-space board canvas in the scene draws with one material, Assets/Lights/Generated/ui_board_nofog.mat
-// (12-10: VRChat's Supersampled UI shader, see Ssui; text, sprites, sliced shapes and RectMask2D clipping work as before), with render
-// queue 3120: after the fog resolve (3100), before the lantern glow cards (3150). The boards are then drawn over the fog,
-// fully opaque and as readable in fog as in clear air. Nothing else changes (colours, sizes, sprites, raycasts).
-// Which canvases: every world-space Canvas in the open scene whose Graphics use no material of their own (null, or the
-// default UI material) or this one: the CampUI boards (supply shack, counselor, camp options, teleport maps, volume,
-// credits, haunt) and the chalkboard faces. A canvas with any other custom material is left alone and logged.
-// Idempotent. Run it LAST, after every patch that builds or rebuilds a board (they make new Graphics without it).
-// Does not save the scene.
+// disappears in the fog".
 public static class R9BoardFog
 {
     public const string MatPath = "Assets/Lights/Generated/ui_board_nofog.mat";

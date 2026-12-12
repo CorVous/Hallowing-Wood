@@ -11,25 +11,7 @@ using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
 // Round 7 (Cor's VR test 12-03 09:50, notes #28-#31, #34-#36): camp counselors, the supply shack's boards, the shed's
-// floor, the credits board. Edits the open scene (Assets/Campsite/TestForestVRC.unity) in place; idempotent (what it
-// builds is found by name and rebuilt the same way, what it moves is moved to the same place). Does not save the scene.
-//  #28 the shack's spawner board (Woodshed/Supply/Board) moves left on the back wall, clear of the wall's middle post
-//      (the post stands at the wall's middle, model x 0; the board now spans model x -1.25..-0.12, the tape board on the
-//      right half stays where it is).
-//  #29 camp counselors: CampCounselor (Manual sync: counselor player ids + locked) on Woodshed/Supply/Counselor, and a
-//      counselor board on the shed's right wall by the door: "Claim camp counselor" while the role is open; for
-//      counselors: who the counselors are, Unlock / Lock, Reset all tents (#36). The shed's boards and the teleport
-//      boards are shown and laser-clickable only on counselors' clients.
-//  #30 the shed's plank deck (R6Shack's box) was built inside out (every face wound inward): its triangles are turned
-//      the right way in place (r6_Woodshed_deck, and the same box meshes at the trail caretaker shack and the moss hut).
-//  #31 the camp options board (LightsKit/DayNightSwitch/Board: night, rain, teleports) moves onto the shed's left wall,
-//      without its posts and roof; counselors only.
-//  #34 the credits board is rebuilt beside the walk-in site sign (Roads/RoadProps/Sign_walkin), one scrolling column of
-//      cards (models, boulder scans, free assets), each card's entries in two columns; the texts are kept from the
-//      board in the scene (whatever other patches added).
-//  #35 every teleport spot (LightsKit/TeleportSpots, the bus stop = spawn included) gets a small floating teleport
-//      board listing all the other spots and the supply shack (a new spot inside the shed); counselors only.
-//  #36 Reset all tents: TentManager._CounselorReset on every tent (SendCustomEvent, two presses).
+// floor, the credits board.
 public static class R9Counsel
 {
     const int PickupLayer = 13, Foliage = 23;
@@ -67,9 +49,7 @@ public static class R9Counsel
         catch (System.Exception e) { log.Add(what + ": FAILED " + e.Message); Debug.LogException(e); }
     }
 
-    // ================================================================================================================
     // #30 the decks: R6Shack's BoxMesh wound every face inward
-    // ================================================================================================================
     static void FlipDecks()
     {
         var paths = AssetDatabase.FindAssets("r6_ t:Mesh", new[] { "Assets/Buildings/Generated" }).Select(AssetDatabase.GUIDToAssetPath)
@@ -95,9 +75,7 @@ public static class R9Counsel
         if (flipped == 0) log.Add($"decks: {ok.Count} box meshes already face outward ({string.Join(", ", ok)})");
     }
 
-    // ================================================================================================================
     // the shed: model frame (R6Shack's "-x,z,-y": model (x, y, z up) -> the model root's local (-x, z, -y), x1.15)
-    // ================================================================================================================
     static Transform inst; static float floorY;
     static Vector3 W(float x, float y, float z) => inst.TransformPoint(new Vector3(-x, z, -y));
     static Vector3 Dir(float x, float y) { var d = inst.TransformDirection(new Vector3(-x, 0, -y)); d.y = 0; return d.normalized; }
@@ -194,9 +172,7 @@ public static class R9Counsel
         }
     }
 
-    // ================================================================================================================
     // #29 #36 the counselor board and its logic
-    // ================================================================================================================
     const float CW = 0.9f, CH = 0.5f;
     static void Counselor(Transform supply)
     {
@@ -263,9 +239,7 @@ public static class R9Counsel
         if (tents.Length == 0) log.Add("counselor: WARNING no TentManager in the scene: Reset all tents does nothing");
     }
 
-    // ================================================================================================================
     // #35 a small teleport board at every teleport spot
-    // ================================================================================================================
     const float TW = 0.46f;
     static void TeleportBoards()
     {
@@ -341,9 +315,7 @@ public static class R9Counsel
         return y;
     }
 
-    // ================================================================================================================
     // #34 the credits board beside the walk-in site sign, scrolling
-    // ================================================================================================================
     const float BW = 1.7f, BH = 1.25f, BCY = 1.45f;
     class Section { public string key, head, body, foot; }
 

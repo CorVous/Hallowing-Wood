@@ -6,11 +6,7 @@ using UnityEngine;
 using UdonSharpEditor;
 using VRC.SDKBase;
 
-// Cor 12-05: "cut the trash to a third". Removes two of every three scattered litter pieces in place (TestForestVRC is
-// the source: no LitterSetup rebuild). Keeps every cardboard piece the fires use as tinder (FireManager.fuelLitter),
-// thins the rest evenly within each chunk, then compacts each chunk's arrays, sets perChunk to the new largest chunk,
-// renumbers the pieces ("#<id>", LitterPiece.id), remaps fuelLitter and drops the deleted pieces' network IDs.
-// Idempotent guard: does nothing when there are already 260 pieces or fewer.
+// Cor 12-05: "cut the trash to a third".
 public static class R10TrashThird
 {
     public static string Apply()

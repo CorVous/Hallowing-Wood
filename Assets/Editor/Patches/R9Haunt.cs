@@ -13,22 +13,7 @@ using VRC.SDKBase;
 using Object = UnityEngine.Object;
 
 // Footsteps in the forest (Cor 12-03: "make it so that camp counselor can make it so that specific people in the
-// instance can hear random footsteps in the forest very rarely"). Edits the open scene (Assets/Campsite/TestForestVRC.unity)
-// in place; idempotent (what it builds is found by name and rebuilt the same way); does not save the scene.
-// Needs FootstepHaunt and HauntButton compiled (Assets/Counselor/Scripts/*.asset) and R9Counsel's CampCounselor.
-//   Logic   BuildingsKit/Woodshed/Supply/Haunt: FootstepHaunt (Manual sync: the chosen player ids), wired to the
-//           CampCounselor, the FootstepPlayer (clips, surface map, terrain collider) and CampVolume (Footsteps level).
-//           Its child "Steps" is one 3D AudioSource + VRC Spatial Audio Source, set like the footstep pool's sources
-//           (FootstepPlayer.pool[0]: near / far / gain), that only a chosen player's own client plays.
-//   Where   indoorMin / indoorMax: a box round every building under BuildingsKit (its renderers, without the shack's
-//           Supply and without pickups; +1 m round, 1 m under, 2 m over); seats: every VRCStation (where the player
-//           sits). A run only starts outside all of them.
-//   Board   Supply/HauntBoard on the shed's right wall, beside the counselor board toward the back (6 cm gap, tops level):
-//           a title, a line on what it does, how many hear them, and 24 player rows in two columns (name + On / Off
-//           pill; HauntButton -> FootstepHaunt._Toggle(slot)). Colours from CampUI's palette (the patch passes them to
-//           FootstepHaunt for the pills). Counselor-only: its canvas and laser collider join CampCounselor's
-//           staffCanvases / staffColliders (the old board's entries out first).
-// Re-run it after R9Counsel if that is ever run again (R9Counsel rebuilds the staff lists from its own boards only).
+// instance can hear random footsteps in the forest very rarely").
 public static class R9Haunt
 {
     const string ScriptDir = "Assets/Counselor/Scripts/";
@@ -117,7 +102,6 @@ public static class R9Haunt
 
     static string Finish(string s) { Debug.Log(s); return s; }
 
-    // ================================================================================================================ sound
     // one 3D source set like FootstepPlayer's pool (R9LightSound's near / far / gain)
     static AudioSource Source(Transform parent, FootstepPlayer fp)
     {
@@ -141,7 +125,6 @@ public static class R9Haunt
         return a;
     }
 
-    // ================================================================================================================ the board
     static void Build(RectTransform ui, FootstepHaunt h)
     {
         var cv = ui.transform;
@@ -259,7 +242,6 @@ public static class R9Haunt
         else log.Add("nothing else in the board's space");
     }
 
-    // ================================================================================================================ indoors
     static void Indoors(FootstepHaunt h)
     {
         var kit = GameObject.Find("BuildingsKit");

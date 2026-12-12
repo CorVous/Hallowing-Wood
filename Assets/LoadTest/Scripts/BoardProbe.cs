@@ -3,9 +3,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using VRC.SDKBase;
 
-// Test only (never in the upload scene): walks the local player through the UI boards and logs "[BoardProbe] shot <name>"
-// at each step, so a window recording can be matched to what was done: stand at a board, scroll its list, press its
-// buttons (by the same SendCustomEvent its Button would send). Steps are filled in by the editor that adds it.
+// Test only: walks the local player through the UI boards and logs "[BoardProbe] shot <name>" at each step (look,
+// scroll, or send the event a Button would), so a window recording can be matched to it. Steps are set by its editor.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class BoardProbe : UdonSharpBehaviour
 {

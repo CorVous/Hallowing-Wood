@@ -3,14 +3,8 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// r33 #14 (Cor 12-04, 2:10): "make it so that the camp counselor can move the chalkboard as well". Sits on the camp
-// chalkboard's model (StageCamp/Chalkboard/standing_chalkboard_01, with its two writing faces under it) next to a
-// kinematic Rigidbody, a VRCPickup and a VRCObjectSync (R9Chalkboard). 12-11 (Cor: no admin panels; "make the whole
-// object a grab point since grabbing and clicking are two different buttons"): anyone can pick it up, anywhere on it.
-// Its pickup colliders are the bar along the top, the legs, and stacked slabs inside the A-frame that stay 2 cm behind
-// both writing faces, so the laser still hits a face's own collider first (write) and a grab reaches the board. On drop the board stands itself
-// back up where it was let go: upright, turned only about the vertical, its feet on the ground under it. Nothing runs
-// per frame.
+// Lets anyone pick up the camp chalkboard; on drop it stands back up where it was let go (upright, turned only about
+// the vertical, feet on the ground under it).
 [UdonBehaviourSyncMode(BehaviourSyncMode.NoVariableSync)]
 public class ChalkboardGrab : UdonSharpBehaviour
 {

@@ -8,22 +8,6 @@ using Object = UnityEngine.Object;
 
 // Cor 12-04 (VR playtest): "make sure the fire ring rocks are all the same color, and scatter them throughout the
 // forest"; "the rocks don't look like they come from the Pacific Northwest".
-//  Look     The fire ring rocks were R9World's whole Poly Haven rocks with their own scan maps: two different rocks
-//           (fr_rocks_a, Namaqualand: orange lichen; fr_rocks_b, boulders: brown), so a pile of them had two colours,
-//           neither PNW. Now every renderer that draws them (the shack's FireRocks pool and its copies, FireManager.rocks,
-//           and with RingsToo the stone rings of the camp, the 15 drive-in sites and the host pad) uses one material,
-//           cf_basalt_rock (Campsite/Prop Fade, Light Volumes aware): ambientCG Rock 050 (CC0), a dark grey basalt,
-//           1k albedo + normal. The scans' UVs belong to their own maps, so each rock mesh gets a copy with box-projected
-//           UVs (each triangle mapped from the side it faces, TileM metres per texture repeat, the same density on every
-//           rock whatever its scale): Assets/CampfireTent/Generated/r31_basalt_<mesh>.asset. Same shapes, same colliders.
-//  Scatter  Scatter more loose fire ring rocks (copies of the pool's rocks, each a full working pickup), one by one
-//           through the forest: on the terrain (the first thing under it, so not on a log or a boulder), not in the
-//           river or the lake, Clear metres off every trail, road and footpath, out of the walk-in camp, the big tree's
-//           roots and every building and site, on slopes under 32 degrees, nothing within half a metre, Spacing metres
-//           apart. Each sits on the ground, turned and tipped to the slope, 2 cm into it, held still (DigLoot) until first
-//           picked up. Registered where the pool's rocks are: FireManager.rocks (a ring of them makes a fire ring), the
-//           tents' hammer lists (they drive stakes), the ground watch.
-// Idempotent: rocks already basalt are left, the scatter is done once (R31Placed/ForestFireRocks). Does not save.
 public static class R9FireRocks
 {
     const string Tex = "Assets/CampfireTent/Textures/rock050_";
@@ -45,7 +29,6 @@ public static class R9FireRocks
         return R9Place.End("R9FireRocks");
     }
 
-    // ============================================================================================================ look
     static Material Basalt()
     {
         foreach (var (kind, normal) in new[] { ("albedo", false), ("normal", true) })
@@ -165,7 +148,6 @@ public static class R9FireRocks
         return m;
     }
 
-    // ============================================================================================================ scatter
     static void ScatterRocks()
     {
         var log = R9Place.log;

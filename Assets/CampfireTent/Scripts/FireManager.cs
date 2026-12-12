@@ -3,19 +3,10 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// Shared state for every fire in the world: the list of things that can burn (the forest's WoodPiece logs,
-// sticks and cones, plus bought tinder), how damp each one is, the pool of fire sites, and the rules that
-// igniters ask about. Fuel kinds: 0 fire starter, 1 pine cone, 2 paper towel, 3 stick (and the kindling split from
-// a quarter log), 4 quarter log, 5 half log, 6 whole round (never burns: it has to be split first), 7 cardboard (the
-// flattened boxes among the litter, Cor 12-02 round 6 #29: tinder about two pine cones' worth).
-// Burning pieces char and glow (round 6 #30): their renderers wear Campsite/Fuel Char, and Tint() sets its _Char and
-// _Ember with the same property block as the colour.
-// Dampness is owned by the instance master and synced as one byte per piece every 10 s or so.
-// Wooden lanterns (Cor 12-03 r28, "need to be lit with a burning object"): `lanterns` (wired by R28LanternFlame) light
-// only from a flame. TryIgnite with a flame (strength 2: a match, the lighter) also lights an unlit lantern whose wick is
-// within lanternReach; twice a second LanternTick lights a lantern this client owns when its wick is in a campfire's
-// flames, by a burning piece, or touching another lit wooden lantern (a short array scan; the fuel list only when a
-// lit fire is within 1.6 m of the wick).
+// Shared state for every fire: the fuel list (forest WoodPieces, bought tinder, cardboard litter) and its dampness
+// (master-owned, one byte per piece), the pool of fire sites, the rules igniters ask about, wooden lanterns lit only
+// by a flame, and a pooled one-shot sound player. Fuel kinds: 0 fire starter, 1 pine cone, 2 paper towel, 3 stick,
+// 4 quarter log, 5 half log, 6 whole round (must be split first), 7 cardboard.
 [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
 public class FireManager : UdonSharpBehaviour
 {
@@ -34,20 +25,20 @@ public class FireManager : UdonSharpBehaviour
     public Vector3 pitPos;                // the stone fire pit counts as a rock ring
     public float pitRadius = 1.1f;
     public float rain = 1f;               // 0 dry weather, 1 steady rain
-    public bool rainWetsFuel = false;     // Cor 12-03: rain doesn't soak the wood any more, it only works on the fires
+    public bool rainWetsFuel = false;
     public LayerMask coverMask;
     public ParticleSystem sparkFx, fizzleFx, dirtFx;
     public AudioSource[] sfxPool;         // 3D one-shot players, moved to where the sound happens
     public AudioClip[] sfxClips;          // see the Sfx* constants
     public float[] sfxVolume;
-    public float volGain = 1f;            // the player's Camp volume (set by CampVolume): times every Sfx (fire, tools, tent stakes, lanterns)
+    public float volGain = 1f;            // set by CampVolume
     public bool demo;
     public const int SfxIgnite = 0, SfxMatch = 1, SfxLighter = 2, SfxFlint = 3, SfxHiss = 4, SfxDig = 5, SfxStake = 6, SfxPaper = 9;   // 6..8: three stake hits
     public FireTowelRoll towel;
     public LitterManager litter;          // cardboard litter as fuel: burnt pieces leave the litter for everyone
     public int[] fuelLitter;              // the litter id of each fuel piece, -1 for the rest (may be shorter than fuel)
     int sfxAt;
-    public CampLantern[] lanterns;        // r28: wooden lanterns (needsFlame), lit only by a flame
+    public CampLantern[] lanterns;        // wooden lanterns, lit only by a flame
     public float lanternReach = 0.12f;    // m from the wick: a match, the lighter, another lantern's flame, a burning piece
     float lanT;
 
@@ -59,7 +50,6 @@ public class FireManager : UdonSharpBehaviour
     float demoT, demoLogT; int demoStep; Vector3 demoSpot;
     int demoSheetA = -1, demoSheetB = -1; bool demoSheetsLogged;
 
-    // ---- the rules, in one place so they are easy to tune ------------------------------------------------
     public float Need(int kind)       // heat a piece needs before it catches (dry)
     {
         if (kind <= 2 || kind == 7) return 3f;
@@ -141,13 +131,6 @@ public class FireManager : UdonSharpBehaviour
         VRCPickup p = fuelPickup[i]; return p != null && p.IsHeld;
     }
 
-    public void SetChar(int i, float c)
-    {
-        if (!ready) Init();
-        if (Mathf.Abs(charV[i] - c) < 0.04f) return;
-        charV[i] = c; Tint(i);
-    }
-
     // a burning piece: how charred (0..1) and how bright its embers (0..1); the shader pulses them itself
     public void SetBurn(int i, float c, float e)
     {
@@ -191,8 +174,7 @@ public class FireManager : UdonSharpBehaviour
         if (fuelRend[i] == null) return;
         Color b = fuelBase[i];
         float w = wet[i] / 255f;
-        // damp darkens a little; burning scorches it a little all over (Cor 12-02 #4: the fire starter blackens as it
-        // burns) and the Fuel Char shader draws the char itself: black blotches that spread, cracks, embers (round 6 #30)
+        // damp darkens a little, char tints a little; the Fuel Char shader draws the char and embers itself
         Color c = Color.Lerp(Color.Lerp(b, new Color(b.r * 0.5f, b.g * 0.48f, b.b * 0.5f, 1f), w), new Color(0.07f, 0.062f, 0.055f, 1f), charV[i] * 0.3f);
         c.a = 1f;
         mpb.SetColor("_Color", c);
@@ -306,7 +288,6 @@ public class FireManager : UdonSharpBehaviour
         return true;
     }
 
-    // ---- wooden lanterns (r28) ------------------------------------------------------------------------------
     float Reach() { return lanternReach > 0.01f ? lanternReach : 0.12f; }
 
     // a flame at p (a match head, the lighter's tip): lights any unlit lantern whose wick is within reach
@@ -392,8 +373,7 @@ public class FireManager : UdonSharpBehaviour
     public void Fizzle(Vector3 p) { if (fizzleFx != null) { fizzleFx.transform.position = p; fizzleFx.Emit(3); } }
     public void DirtPuff(Vector3 p) { if (dirtFx != null) { dirtFx.transform.position = p; dirtFx.Emit(16); } }
 
-    // r10 (12-06): no Update. The wet tick (1 Hz, owner) and the lantern tick (2 Hz) run on delayed events; the
-    // scripted demo (test exports only) keeps per-frame steps through _DemoFrame.
+    // no Update: the wet tick (1 Hz, owner) and lantern tick (2 Hz) run here; the -fireDemo runs per frame in _DemoFrame
     public void _HalfSecond()
     {
         SendCustomEventDelayedSeconds(nameof(_HalfSecond), 0.5f);
@@ -458,10 +438,7 @@ public class FireManager : UdonSharpBehaviour
         fuel[i].position = p;
     }
 
-    // demo camera (only with -fireDemo): for each still, puts the local player where the kit under the tarp (seen
-    // from behind, clear of the chop block) or the demo fire is in view, and holds 4 s against the CampTour, logging
-    // "[Fire] demo cam N name" so a script can grab stills. (A scene camera cannot take over the VRChat view, so the
-    // shots are eye height, about 1.6 m, looking level.)
+    // demo camera: teleports the local player to each still's view and holds 4 s, logging "[Fire] demo cam N name"
     int camStep; float camUntil; Vector3 camPos; Quaternion camRot;
     float ftSum; int ftN;
     const int CamShots = 7;

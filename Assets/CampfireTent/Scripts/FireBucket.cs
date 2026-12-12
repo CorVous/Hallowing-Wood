@@ -4,20 +4,13 @@ using VRC.SDK3.Components;
 using VRC.SDKBase;
 using VRC.Udon.Common.Interfaces;
 
-// Bucket: dip it in water to fill it with water; push it down into the ground to scoop it full of dirt (Cor 12-02 #8,
-// about half a second of pushing, with a rumble and the dig sound; only an empty or part-dirt bucket takes dirt, and a
-// bucket with dirt in it doesn't take water: they don't mix); or shovel dirt into it. Tip it over to pour. Water knocks a fire down and
-// leaves the wood; dirt smothers faster and also kills the coals. Desktop: hold Use to pour.
-// Looks (Cor 12-03 "make the bucket water and dirt look better", wired by R6Cart): water is a see-through rippling
-// surface (Campsite/Bucket Water) that stays level in the world, sloshes a little when the bucket is swung and is clipped
-// to the bucket's inside (a tapered cylinder, handed to the shader each frame); dirt is a lumpy soil mound (Poly Haven
-// farm_soil) that rises with the fill and fits the taper. Pouring streams water drops or soil crumbs from the low side of
-// the rim. Without `dirtMound` (not patched yet) the old tinted disc shows both.
+// Bucket: dip it in water to fill it, push it into the ground (or shovel into it) for dirt; water and dirt don't mix.
+// Tip it to pour on a fire (water knocks heat down, dirt also kills the coals). Desktop: hold Use to pour.
+// The water surface stays level, sloshes and is clipped to the bucket's inside by its shader; without `dirtMound` a
+// tinted disc shows both contents.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class FireBucket : UdonSharpBehaviour
 {
-
-    // 12-06 ItemSync (Cor: one item sync script, a type script for the rest): driver checks go through the item's ItemSync
     ItemSync isync; bool isyncSought;
     ItemSync ISync() { if (!isyncSought) { isyncSought = true; isync = GetComponent<ItemSync>(); } return isync; }
     bool IOwn() { ItemSync s = ISync(); return s != null ? s.Mine() : Networking.IsOwner(gameObject); }
@@ -34,7 +27,7 @@ public class FireBucket : UdonSharpBehaviour
     public float floorY = 0.025f, innerBottom = 0.128f, innerTop = 0.146f;   // the inside, bucket space: floor height, radius at the floor and at the rim
     public float moundHeight = 0.045f;
     public float sloshHz = 1.6f, sloshDamping = 0.18f, sloshMax = 0.35f;     // the water's wobble: frequency, damping ratio, most tilt (rise over run)
-    // synced through ItemSync (12-06): s0 content, s1 pouring, f0 amount (Push: on a change, the amount at most 4 times a second)
+    // ItemSync s0 content, s1 pouring, f0 amount (amount-only changes sent at most 4 times a second)
     public int content;      // 0 empty, 1 water, 2 dirt
     public float amount;
     bool pouring;
@@ -82,8 +75,7 @@ public class FireBucket : UdonSharpBehaviour
         Debug.Log("[Fire] bucket dirt " + amount.ToString("F2"));
     }
 
-    // a shovel load tipped into a bucket someone else holds: their client (the owner) adds it, so their hold and sync stay
-    // theirs (no leading underscore: VRChat refuses network events on _-named methods)
+    // a shovel load tipped into a bucket someone else holds: the owner adds it (no leading underscore: network event)
     public void NetAddDirt()
     {
         if (!IOwn() || (content == 1 && amount > 0.05f)) return;
@@ -117,13 +109,11 @@ public class FireBucket : UdonSharpBehaviour
         if (amount <= 0.01f) { amount = 0f; content = 0; pouring = false; }
     }
 
-    // ---- looks (every client) ------------------------------------------------------------------------------------
     void Looks(float dt)
     {
         bool has = amount > 0.01f;
         if (dirtMound == null)
         {
-            // not patched yet: the old tinted disc for both
             if (contents.gameObject.activeSelf != has) contents.gameObject.SetActive(has);
             if (has)
             {

@@ -2,10 +2,8 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// Two-client check of ItemSync (12-06, Cor: "Can you do the 2-player test yourself?"). Only in the -perfMode itemtest
-// build. Once two players are in, player 1 (the master) runs a fixed script of item actions and then player 2 takes
-// some over; every client logs a snapshot of the test items every 3 s of server time ("[IT] snap <bucket> ..."), so
-// the logs of the two clients can be compared bucket by bucket (tools: mech/itemsync/compare.py).
+// Test only (-perfMode itemtest): two-client ItemSync check. Once two players are in, the master runs a fixed script of
+// item actions and player 2 takes one over; every client logs "[IT] snap <bucket> ..." every 3 s of server time.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class ItemSyncTest : UdonSharpBehaviour
 {

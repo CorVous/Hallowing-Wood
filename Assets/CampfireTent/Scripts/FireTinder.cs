@@ -3,20 +3,17 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// Bought tinder: a fire starter block or a paper towel sheet. A plain pickup (VRCObjectSync moves it) that
-// disappears for everyone once it has burnt up. Paper towel sheets start stowed inside the kitchen roll (hidden,
-// kinematic, not live fuel) until somebody tears them off.
+// Bought tinder: a fire starter block or a paper towel sheet; gone for everyone once burnt up. Towel sheets start
+// stowed inside the kitchen roll (hidden, kinematic) until torn off.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class FireTinder : UdonSharpBehaviour
 {
-
-    // 12-06 ItemSync (Cor: one item sync script, a type script for the rest): driver checks go through the item's ItemSync
     ItemSync isync; bool isyncSought;
     ItemSync ISync() { if (!isyncSought) { isyncSought = true; isync = GetComponent<ItemSync>(); } return isync; }
     bool IOwn() { ItemSync s = ISync(); return s != null ? s.Mine() : Networking.IsOwner(gameObject); }
     void ITake() { ItemSync s = ISync(); if (s != null) s.TakeOwn(); else if (!Networking.IsOwner(gameObject)) Networking.SetOwner(Networking.LocalPlayer, gameObject); }
     public GameObject mesh;
-    // synced through ItemSync (12-06): s0 gone (burnt), s1 stowed
+    // ItemSync s0 gone (burnt), s1 stowed
     bool gone;
     public bool stowed;
     bool applied, shownStowed, ready;
@@ -71,7 +68,7 @@ public class FireTinder : UdonSharpBehaviour
     {
         Init();
         if (sync == null || !sync.Mine()) return;
-        sync.s0 = gone ? 1 : 0; sync.s1 = stowed ? 1 : 0;   // sent by the caller's next ItemSync call, or here
+        sync.s0 = gone ? 1 : 0; sync.s1 = stowed ? 1 : 0;
         sync.Send();
     }
 
@@ -89,10 +86,8 @@ public class FireTinder : UdonSharpBehaviour
         if (applied) return;
         applied = true;
         mesh.SetActive(false);
-        Collider c = GetComponent<Collider>();
-        if (c != null) c.enabled = false;
-        VRCPickup p = (VRCPickup)GetComponent(typeof(VRCPickup));
-        if (p != null) { p.Drop(); p.pickupable = false; }
+        if (col != null) col.enabled = false;
+        if (pickup != null) { pickup.Drop(); pickup.pickupable = false; }
         if (sync != null && IOwn()) sync.SetKinematic(true);
         Rigidbody rb = GetComponent<Rigidbody>();
         if (rb != null)

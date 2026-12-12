@@ -1,10 +1,7 @@
 using UdonSharp;
 using UnityEngine;
 
-// One player row on the footsteps board beside the counselor board (Cor 12-03, footsteps in the forest). The uGUI
-// Button's onClick has a persistent listener UdonBehaviour.SendCustomEvent("_Click") set by the patch (R9Haunt), so the
-// VRChat laser clicks it; it tells FootstepHaunt which row it is (`slot`), and FootstepHaunt checks the presser is a
-// counselor and which player sits in that row right now.
+// One player row on the footsteps board (uGUI onClick calls _Click): tells FootstepHaunt which row was pressed.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class HauntButton : UdonSharpBehaviour
 {

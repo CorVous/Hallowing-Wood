@@ -3,24 +3,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using VRC.SDKBase;
 
-// Camp counselors (Cor 12-03 round 7 #29, #31, #35, #36). One Manual-sync behaviour holds who the counselors are
-// (`ids`, VRChat player ids) and whether the role is open to claim (`locked`). A "Claim camp counselor" row on the
-// counselor board in the supply shack adds the presser and closes the role again (the row disappears for everyone);
-// any counselor can open it again ("Unlock") so more people can claim it. When no counselor is left in the instance
-// (they all left), the role is open again. Whoever changes it takes ownership and sends the state (late joiners get
-// it too); the owner drops players who left (OnPlayerLeft, and a check shortly after, whoever owns it by then).
-// What a counselor gets is local: on a counselor's client the staff boards (the shack's spawner and tape boards, the
-// camp options board, the teleport boards at every teleport spot) show and take the laser; on everyone else's their
-// canvases and laser colliders are off (Canvas.enabled, through the board's CanvasNear where it has one / Collider.enabled, not SetActive: the options board's switch
-// rows are refreshed by CampLights and must stay initialised). The counselor board's own cards are toggled with
-// SetActive (only CounselorButtons live there). "Reset all tents" (two presses) calls _CounselorReset on every tent.
-// r31: "Empty the trash cans" (LitterManager._EmptyCans: every can's trash goes back where it lay), and the camp
-// chalkboard (CampChalkboard) asks IsCounselor before it takes what was written; its laser colliders are staff colliders.
-// r33 #7 (Cor 12-04, 4:17): the trash row empties ONE can and deletes its trash (LitterManager._EmptyCan: the pieces
-// leave the world for good). The row shows one can at a time, only cans with trash in them: "Can near the bus stop",
-// how many pieces, and < > to go through the others; Empty asks for a second press. The row refreshes every 2 s
-// while this player is a counselor (cans move, trash goes in), and not at all for anyone else.
-// Nothing runs per frame.
+// Camp counselors: synced list of counselor player ids (`ids`) and whether the role is open to claim (`locked`). On a
+// counselor's client the staff boards show and take the laser; the counselor board has claim, lock, tent reset and
+// per-can trash rows. The owner drops players who leave; with nobody left the role opens again.
 [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
 public class CampCounselor : UdonSharpBehaviour
 {
@@ -37,19 +22,19 @@ public class CampCounselor : UdonSharpBehaviour
     public Text lockLabel, lockSub, lockGo;     // the Unlock / Lock row
     public Text resetLabel, resetGo;            // the tent reset row (asks for a second press)
     public VRC.Udon.UdonBehaviour[] tents;      // TentManager: _CounselorReset
-    public LitterManager litter;                // r31: "Empty the trash cans"
+    public LitterManager litter;
     public Text trashSub, trashGo;              // that row's second line and its pill (shows how many went out for a moment)
-    public Text trashLabel;                     // r33: which can ("Can near the bus stop")
-    public Transform[] places;                  // r33: named places, to say where a can is
+    public Text trashLabel;                     // which can ("Can near the bus stop")
+    public Transform[] places;                  // named places, to say where a can is
     public string[] placeNames;                 // ... "the bus stop"
-    public GameObject trashPrev, trashNext;     // r33: the < > plates (hidden when there is one can or none)
+    public GameObject trashPrev, trashNext;     // the < > plates (hidden when there is one can or none)
 
     bool mine, armed;
-    int trashSel = -1;                          // r33: the shown can (index into litter.bags)
+    int trashSel = -1;                          // the shown can (index into litter.bags)
     bool trashArmed, trashTicking, trashShowingDone;
     int trashArmSerial;
     int armSerial;
-    float claimUntil;   // r25b: our claim is still being sent: if another claim overwrote it, ours is added back
+    float claimUntil;   // our claim is still being sent: if another claim overwrote it, ours is added back
 
     void Start() { Apply(); }
 
@@ -67,7 +52,7 @@ public class CampCounselor : UdonSharpBehaviour
 
     void TakeOwner() { if (!Networking.IsOwner(gameObject)) Networking.SetOwner(Networking.LocalPlayer, gameObject); }
 
-    // ---- buttons (CounselorButton) ------------------------------------------------------------------------------------
+    // buttons (CounselorButton)
     public void _Claim()
     {
         var me = Networking.LocalPlayer;
@@ -119,11 +104,11 @@ public class CampCounselor : UdonSharpBehaviour
         Debug.Log("[Counselor] reset " + n + " tent(s)");
     }
 
-    // r33 #7: the shown can's trash is deleted (two presses)
+    // the shown can's trash is deleted (two presses)
     public void _EmptyTrash()
     {
         var me = Networking.LocalPlayer;
-        if (me == null || !Has(me.playerId) || litter == null || trashShowingDone) return;   // r35: no second can armed under "Done"
+        if (me == null || !Has(me.playerId) || litter == null || trashShowingDone) return;   // no second can armed under "Done"
         ValidTrashSel();
         if (trashSel < 0) { ShowTrash(); return; }
         if (!trashArmed)
@@ -240,7 +225,7 @@ public class CampCounselor : UdonSharpBehaviour
         if (armed) { armed = false; ShowReset(); }
     }
 
-    // ---- sync ----------------------------------------------------------------------------------------------------------
+    // sync
     public override void OnDeserialization()
     {
         // two claims at the same moment: the later one's list replaced ours, so ours goes back on (on top of theirs)
@@ -298,7 +283,7 @@ public class CampCounselor : UdonSharpBehaviour
         Apply();
     }
 
-    // ---- what this client shows -------------------------------------------------------------------------------------------
+    // what this client shows
     public void Apply()
     {
         var me = Networking.LocalPlayer;
@@ -334,8 +319,7 @@ public class CampCounselor : UdonSharpBehaviour
         ShowReset();
     }
 
-    // 12-10: a board with a CanvasNear (on only within 20 m) is shown or kept off through it; CanvasNear used to switch a
-    // counselor-only board back on for anyone who walked up to it (the teleport maps showed to everyone)
+    // a board with a CanvasNear is shown or kept off through it (else CanvasNear would switch it back on nearby)
     void Show(Canvas c, bool show)
     {
         if (c == null) return;

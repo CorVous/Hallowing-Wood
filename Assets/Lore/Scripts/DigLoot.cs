@@ -3,9 +3,8 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// Something lying in a dug pit below the terrain's surface (the fairy ring's key). The terrain collider is still there
-// over the pit, so physics would pop it up onto the surface: it is held still (kinematic, this client) while it lies at
-// its spot, and lets go the first time it is dropped after a pickup. Sits beside the pickup's other behaviours.
+// Something lying in a dug pit below the terrain surface: held kinematic at its spot (else physics pops it up through
+// the terrain collider) until it is dropped after a pickup.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class DigLoot : UdonSharpBehaviour
 {
@@ -24,8 +23,7 @@ public class DigLoot : UdonSharpBehaviour
     void OnEnable() { Pin(); }
     void Start() { Pin(); }
 
-    // every drop schedules the check (r25b: Gemini's "if (free) return" here meant a first drop that was a hand swap
-    // or a theft never let go of the pin again); _Free only lets go when this client owns it and nobody holds it
+    // every drop schedules the check (a first drop may be a hand swap); _Free lets go only when owned here and not held
     public override void OnDrop()
     {
         free = true;

@@ -3,43 +3,25 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// Splitting axe. The blade is a trigger collider on the axe. When the person holding it swings the blade into a round
-// or a half of firewood, wherever it lies (ground, stump, rock, the woodpile; not while someone holds the piece), the
-// piece either splits or the axe sticks in it. The chance to split rises with blade speed: a gentle tap always sticks,
-// a hard swing almost always splits (Cor 12-02 #4: "Just make it so that they can be split anywhere"; the old rule
-// needed a ChopBlock* collider under the piece, and some builds had none, so every swing stuck).
-// The piece has to stand on end to split (Cor 12-03 r31: "the wood kind of has to be sitting vertically to be able to
-// chop it"): its grain within uprightAngle of vertical (WoodPiece.Tilt). A piece lying on its side never splits; a hard
-// enough swing into it sticks the axe, like a swing that wasn't hard enough.
-// The hand holds the handle near its end (VRCPickup Grip orientation on the child "Grip", placed by the R9Chop patch,
-// which also fits the axe's colliders to the handle and head).
-// Besides the trigger, every frame of a fast swing sweeps a sphere from the blade's last position to its new one, so a
-// swing that jumps through a thin half between two physics steps still lands.
-// A stuck axe stays put (kinematic) until someone grabs it again.
-// r31 (Cor 12-04: an axe on the dock, two leaning on the river bridge, one by the roadside shed): `stuck` is public so
-// the scene can start an axe "stuck" with nothing (its Rigidbody kinematic). It then rests exactly where it was placed,
-// leaning or lying, until the first grab: OnPickup -> Unstick lets it go, as for an axe pulled out of a log. A DigLoot
-// can't do this for an axe: its drop check would let go of an axe that just stuck into a log (StickInto drops it).
-// Boarded doors (Cor 12-03 r31: "you have to use an axe on the door"): a blade hit on a plank of a CabinBoards goes to
-// CabinBoards.Chop with the blade speed; the boards decide (loosen, knock off). The axe never sticks in a plank.
-// 12-06: no sync of its own: the pose and `stuck` (s0) ride on the axe's ItemSync
+// Splitting axe. A blade hit on an upright round or half of firewood splits it with a chance that rises with blade
+// speed; otherwise the axe sticks in it (kinematic until grabbed again). Fast swings also sweep a sphere between frames
+// so a thin half can't be skipped. A hit on a CabinBoards plank goes to CabinBoards.Chop. `stuck` may be set in the
+// scene so a placed axe rests still until first grabbed. Pose and `stuck` (s0) sync through the axe's ItemSync.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class Axe : UdonSharpBehaviour
 {
-
-    // 12-06 ItemSync (Cor: one item sync script, a type script for the rest): driver checks go through the item's ItemSync
     ItemSync isync; bool isyncSought;
     ItemSync ISync() { if (!isyncSought) { isyncSought = true; isync = GetComponent<ItemSync>(); } return isync; }
     bool IOwn() { ItemSync s = ISync(); return s != null ? s.Mine() : Networking.IsOwner(gameObject); }
     void ITake() { ItemSync s = ISync(); if (s != null) s.TakeOwn(); else if (!Networking.IsOwner(gameObject)) Networking.SetOwner(Networking.LocalPlayer, gameObject); }
     public Transform blade;               // a point at the middle of the cutting edge
     public float minSpeed = 1.5f;         // m/s: slower than this does nothing
-    public float sureSpeed = 5f;          // m/s: this fast always splits (was 7: a firm VR chop is about 4-6 m/s)
+    public float sureSpeed = 5f;          // m/s: this fast always splits
     public float bladeRadius = 0.05f;     // the swept check's sphere (the trigger's own radius)
     public float uprightAngle = 28f;      // degrees: a piece whose grain leans further than this from vertical doesn't split
     public LayerMask blockMask = ~0;      // only for the debug log now: what the piece lies on
 
-    public bool stuck;                    // synced through ItemSync.s0       // set in the scene too (r31): placed axes start held still until grabbed
+    public bool stuck;                    // synced through ItemSync.s0; may be set in the scene
     Vector3 lastPos; Vector3 bladeVel;
     VRCPickup pickup; ItemSync sync; Rigidbody rb;
     public void _ItemNet() { ItemSync s = ISync(); if (s != null && !s.Mine()) stuck = s.s0 != 0; }
@@ -56,12 +38,11 @@ public class Axe : UdonSharpBehaviour
         lastPos = blade.position;
     }
 
-    [HideInInspector] public ItemTick tick;   // r10 (12-06): frames only while in my hand, stuck in a log, or cooling down
+    [HideInInspector] public ItemTick tick;   // frames only while in my hand, stuck in a log, or cooling down
     void TickOn() { if (tick != null && !tick.enabled) { tick.enabled = true; lastPos = blade.position; } }
 
     bool Mine() { return pickup != null && pickup.IsHeld && pickup.currentPlayer == Networking.LocalPlayer; }
 
-    // was Update (r10)
     public void _Tick()
     {
         float dt = Mathf.Max(Time.deltaTime, 1e-4f);

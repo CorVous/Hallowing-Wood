@@ -9,16 +9,6 @@ using UnityEngine.Rendering;
 using VRC.SDK3.Components;
 
 // Round 6 fire notes (Cor's VR test 12-02 21:32, #26-#32), applied in place to the open scene TestForestVRC.unity.
-// Idempotent: run it again and it finds what it made and only fixes up fields. It does not save the scene.
-//   #26 quarters split into kindling: a pool of 60 kindling pickups (Woodcutting/Kindling, inactive), a made-here wedge
-//       mesh (3 variants, Assets/Campsite/Wood/kindling.asset), each quarter given the pool and its 3 wedge poses
-//   #27 kitchen roll: the loose end (flap + pull-to-tear grab point) off; Use on the roll tears a sheet
-//   #28 fire starters: a round sawdust-and-wax puck (made-here mesh), collider to match
-//   #29 cardboard litter is fuel (kind 7)
-//   #30 every fuel renderer wears Campsite/Fuel Char (a char copy of its material), driven by FireManager
-//   #31 ash builds over a full fire (Campfire.ashStart / ashFull)
-//   #32 red match heads; the drawer shows the matches left (the box model's own matches, one model each)
-// New and changed fuel is appended to FireManager's arrays (nothing is removed or reordered).
 public static class R6Fire
 {
     const string Gen = "Assets/CampfireTent/Generated/";

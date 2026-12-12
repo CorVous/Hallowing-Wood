@@ -2,11 +2,9 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// Profiler helper (12-07, Cor: "measure performance on each mode"): an object the PerfProfiler switches off and on.
-// Off: the graphics board goes to `mode` (1 Balanced, 2 Performance, 3 post-processing off, 4 sun shadows off only);
-// on: back to Full, post on, shadows as they were.
-// 12-07 (Cor: "get full to at least 45"): mode 5 sets one fog manager setting (varName, value; varKind 0 float, 1 int,
-// 2 bool) while off; mode 6 sets the global shader float varName (an _Udon name) to value while off, 0 while on.
+// Profiler helper: an object PerfProfiler switches off and on. Off: applies `mode` (1 Balanced, 2 Performance, 3 post
+// off, 4 sun shadows off, 5 a fog manager variable, 6 a global shader float, 7 a material float); on: restores it.
+// baseMode > 0 instead puts the graphics board in that mode at start (and again after saved settings load).
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class GfxProbe : UdonSharpBehaviour
 {
@@ -16,13 +14,10 @@ public class GfxProbe : UdonSharpBehaviour
     public string varName;
     public float value;
     public int varKind;
-    public Texture tex;   // 12-08: varKind 3 sets this texture (fogtex: drill)
-    public string dirtyEvent = "MarkFogSettingsDirty";   // 12-08: lvset: drills send RequestUpdateVolumes
-    // 12-09: baseMode > 0 (basegfx:N drill): not a switchable system; it puts the board in that mode at start and again
-    // after the player's saved settings come back, so every measurement runs on that mode
+    public Texture tex;   // varKind 3 sets this texture
+    public string dirtyEvent = "MarkFogSettingsDirty";
     public int baseMode;
-    // 12-09: mode 7 (rainmat: drill) sets the float varName on mat to value while off
-    public Material mat;
+    public Material mat;                 // mode 7
     bool started; LightShadows was; object old; float oldF;
 
     void Start() { started = true; if (baseMode > 0) { _Base(); SendCustomEventDelayedSeconds(nameof(_Base), 8f); SendCustomEventDelayedSeconds(nameof(_Base), 20f); } }

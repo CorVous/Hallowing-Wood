@@ -6,20 +6,8 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
 
-// Round 21 display tent (Cor 12-03: put the display tent at the walk-in camp "with white coverings"), applied IN PLACE to
-// the open scene (Assets/Campsite/TestForestVRC.unity). Idempotent: run it twice and nothing doubles. It does not save.
-//   Assets   Models/DisplayTent/display_tent.fbx: "Display Tent" by Dimension Dazzle (Sketchfab, CC BY 4.0) made a
-//            4.5 x 3.0 m pop-up canopy, 3.09 m peak, valance bottom 2.05 m, low side and back covers 0.76 m, 5 legs
-//            (none in the middle of the open side), decimated 79k -> 8k tris; submesh 0 white fabric, 1 metal frame
-//            (Tools~/prep_display_tent.py, Blender 4.5). Import: bake axis conversion, no FBX materials. Materials
-//            DisplayTent_Fabric / DisplayTent_Frame on Campsite/Prop Fade (Light Volumes aware).
-//   Place    under the empty "StageTentSpot" (made by the staging helper beside the supply shack, +Z toward the open
-//            side, a table centred under it): DisplayTent at local zero, its open side along +Z (read from the FBX's
-//            "open_side" marker). No StageTentSpot: a warning, assets still imported, nothing placed. A DisplayTent
-//            already in the scene keeps its transform (Cor may have nudged it) and only has its parts rebuilt.
-//   Colliders thin boxes: 5 legs, the valance band (2.05-2.34 m), the low side and back covers. Nothing between
-//            the ground and 2.05 m across the open front, so players walk in under it.
-//   Credits  the CC BY line appended to the credits board's models card (CampCreditsBoard.Extra has it for rebuilds).
+// Round 21 display tent (Cor 12-03: put the display tent at the walk-in camp "with white coverings"), applied IN PLACE
+// to the open scene (Assets/Campsite/TestForestVRC.unity).
 public static class R9DisplayTent
 {
     const string Dir = "Assets/Campsite/Models/DisplayTent/";
@@ -82,7 +70,6 @@ public static class R9DisplayTent
     static IEnumerable<Transform> SceneTransforms() =>
         Object.FindObjectsOfType<Transform>(true).Where(t => t.gameObject.scene.IsValid() && !EditorUtility.IsPersistent(t));
 
-    // ================================================================================================================= assets
     // the import settings, then the mesh and how to stand it: open side (the FBX's "open_side" empty) to +Z, base on y 0
     static Mesh ImportModel(out Quaternion rot, out float scale, out bool axesOk)
     {
@@ -185,7 +172,6 @@ public static class R9DisplayTent
         return m;
     }
 
-    // ================================================================================================================= place
     static void Place(Transform spot, Transform root, Mesh mesh, Quaternion rot, float scale, Material fabric, Material frame)
     {
         if (root == null)
@@ -255,7 +241,6 @@ public static class R9DisplayTent
         EditorUtility.SetDirty(root.gameObject);
     }
 
-    // ================================================================================================================= credits
     // as R9Condiments does: the line appended to the board's models card text, once
     static void Credits()
     {

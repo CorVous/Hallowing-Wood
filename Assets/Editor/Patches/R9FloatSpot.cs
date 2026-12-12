@@ -9,24 +9,7 @@ using VRC.SDK3.Components;
 using Object = UnityEngine.Object;
 
 // Round 33 #5 (Cor's 12-04 09:28 video 28:23-28:54): "I do not know where the inner tube just spawned, or the pool
-// noodle ... I have no clue where they went" and "there's just one inner tube sitting out here. Get rid of that."
-//
-// Where they went: R9FloatPool put both spots 4 m out from the shack door (spot_InnerTubes at about (-76.2, 2.6, -2.3),
-// spot_PoolNoodles 1.6 m beside it), with no spread, so every spawn landed on the same point in the dark, out of
-// sight of the board. The shack floor is too small for them (about 2.5 x 2 m, already holding ~30 items' spawn spots;
-// a 1.2 m tube or a 1.5 m noodle would land on top of them), and the lake is ~150 m away (no shore near the shack).
-// So they now come out RIGHT IN FRONT OF THE DOOR, in plain view as you step out:
-//  - inner tubes: a row of four places across the front of the doorway (1.35 m apart, so quick spawns never start
-//    inside each other), lying flat on the ground ~1.5-2 m out;
-//  - pool noodles: a row of four parallel noodles (0.35 m apart), lying across the door line just beyond the tubes.
-// The spot is searched near the door: the first distance / sideways offset where all four places are on ground that is
-// nearly level and free of solid scene colliders (tables, posts, fences, rocks; terrain, triggers, pickups and the
-// pools themselves ignored). If nothing is free the old spot is kept and the log says WARNING.
-// The board rows' second line reads "Just outside the door" (Text "sub" of Item_InnerTubes / Item_PoolNoodles).
-// The lone world tube (Placeholders/PH_innertube, not a pool member: the source R9FloatPool copied) is switched off:
-// an inactive object syncs nothing; it stays in the scene so older patches that look for it still find it.
-// Set AlsoLoneNoodle to true to switch off Placeholders/PH_pool_noodle the same way (it lies 1.3 m from that tube).
-// Run after R9TubeGrab (it reads the tube's real size from the pool's CampFloat). Idempotent. Does not save.
+// noodle ...
 public static class R9FloatSpot
 {
     const bool AlsoLoneNoodle = false;

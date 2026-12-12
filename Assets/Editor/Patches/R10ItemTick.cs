@@ -4,11 +4,8 @@ using UdonSharpEditor;
 using UnityEditor;
 using UnityEngine;
 
-// Cor 12-05 perf (profiler: 549 live foods 2.5 ms, 135 matches 1.7 ms a frame): CookFood and FireMatch have no
-// Update of their own any more. Each gets an ItemTick / ItemTickLate beside it, switched off in the scene; the item
-// turns it on while it needs frames (awake, held, lit, riding a moving dish). Idempotent.
-// Run after the first compile of ItemTick / ItemTickLate (a new U# script's first use in a batch fails), then
-// R33Query.Nid (an UdonBehaviour added to an object with a network ID needs its ID re-typed).
+// Cor 12-05 perf (profiler: 549 live foods 2.5 ms, 135 matches 1.7 ms a frame): CookFood and FireMatch have no Update
+// of their own any more.
 public static class R10ItemTick
 {
     public static string Apply()

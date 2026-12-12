@@ -10,28 +10,7 @@ using VRC.SDK3.Components;
 using VRCLightVolumes;
 using Object = UnityEngine.Object;
 
-// Round 31 (Cor's 12-03 VR playtest video): lights and sounds. Edits the open scene (Assets/Campsite/TestForestVRC.unity)
-// in place; idempotent (every value is set, nothing is added twice); does not save. Needs the r31 Campfire.cs and
-// FootstepPlayer.cs compiled first (new Campfire fields fireLight, fireLightFull, glowScale).
-//  Flashlights  (#10, "should go much further", "not aligned properly ... more embedded in the flashlight") every
-//               ShackFlashlight (the 20 in Supply/Flashlights and any other copy): the beam sat 1 cm in front of the
-//               torch and 2.2 cm off to one side of the lens (R6Shack put it on the middle of the whole mesh's bounds,
-//               and the lens is off-centre: the torch has a clip down one side). It now sits on the lens's own centre,
-//               TorchInset behind the glass, aimed down the barrel. Its far strength F = I x size^2 goes 40 -> 300
-//               (x7.5, i.e. the same brightness about 2.7x further away), source size 0.5 -> 0.8 m so the first metre is
-//               not blown out as much (at 1 m it is ~4x brighter than before, at 10 m ~7x).
-//  Campfires    (#30, "do the campfires put out light?") each Campfire gets a dynamic Light Volumes point light
-//               "fireLight" under its vis (on only while it burns), warm, size FireSize, full Intensity FireI (F = 50,
-//               3.5x a lantern) scaled by heat with a flicker (Campfire.cs), registered with the Light Volume Manager.
-//               The old Unity point light ("glow") lit nothing the world draws with Light Volumes and never the fog; it
-//               stays for avatars only: culling mask Player / PlayerLocal / MirrorReflection, Important, x1.5.
-//  Footsteps    (#13) FootstepPlayer: own steps 0.22 -> 0.44 (x2), others' 0.5 -> 0.8, reach 22 -> 24 m; the 3D step
-//               sources: full volume within 2.5 m (was 1.5), silent at 24 m (was 20).
-//  Boomboxes    (#27, "double the volume of the cassettes") every Boombox source: volume 0.85 -> 1.0 (+1.4 dB) and its
-//               VRC Spatial Audio Source Gain 0 -> +2.7 dB. The songs were also loudness-normalised (-16 LUFS, staged
-//               files; on average +1.9 dB over what the importer's peak normalise gave): +6 dB in all, i.e. x2. The
-//               tapes' importer "normalize" is switched off here too (the staged .meta files already have it off).
-// Fog (#11) is a shader patch, not this file: Tools/redsim_fog_nearlights.py.
+// Round 31 (Cor's 12-03 VR playtest video): lights and sounds.
 public static class R9LightSound
 {
     // flashlight beam
@@ -77,7 +56,6 @@ public static class R9LightSound
         return s;
     }
 
-    // ================================================================================================================ flashlights
     static void Flashlights(UnityEngine.SceneManagement.Scene scene)
     {
         int n = 0, moved = 0, noLens = 0; float shift = 0f;
@@ -128,7 +106,6 @@ public static class R9LightSound
                 $"Intensity {TorchI:F0} size {TorchSize} = far strength {TorchF}, was 160 / 0.5 / 40){(noLens > 0 ? $", {noLens} had no lens submesh (end face used)" : "")}");
     }
 
-    // ================================================================================================================ campfires
     static void Campfires(UnityEngine.SceneManagement.Scene scene)
     {
         var mgr = Object.FindObjectsOfType<LightVolumeManager>(true).FirstOrDefault(m => m.gameObject.scene == scene);
@@ -187,7 +164,6 @@ public static class R9LightSound
                 $"{glows} Unity glows set to the avatar layers, x{GlowScale}");
     }
 
-    // ================================================================================================================ footsteps
     static void Footsteps(UnityEngine.SceneManagement.Scene scene)
     {
         int n = 0, srcs = 0;
@@ -211,7 +187,6 @@ public static class R9LightSound
         log.Add($"footsteps: {n} players (own {StepLocal}, others {StepRemote}, reach {StepReach} m), {srcs} sources near {StepNear} / far {StepFar} m");
     }
 
-    // ================================================================================================================ boomboxes
     static void Boomboxes(UnityEngine.SceneManagement.Scene scene)
     {
         int n = 0, noSp = 0;

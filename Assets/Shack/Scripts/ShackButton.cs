@@ -1,16 +1,14 @@
 using UdonSharp;
 using UnityEngine;
 
-// One row of the supply shack's board (a flat world-space Unity UI canvas, the camp options board's style). The uGUI
-// Button's onClick has a persistent listener UdonBehaviour.SendCustomEvent("_Click") set by the patch (R6Shack), so the
-// VRChat laser / hand pointer clicks it. `index` is the item's pool on the ShackSpawner; -1 is "put everything back".
+// One row of the supply shack's uGUI board (onClick calls _Click): spawns pool `index` on the ShackSpawner, or with -1
+// puts everything back (a first press asks for confirmation for 4 s).
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class ShackButton : UdonSharpBehaviour
 {
     public ShackSpawner spawner;
     public int index = -1;
-    // "put everything back" asks first (Cor 12-04: "should also have a confirm"): the first press turns the row into
-    // the question for 4 s, a second press in that time puts everything back
+    // the confirm question shown on the row while armed
     public UnityEngine.UI.Text sub, pill;
     public string askSub = "Press again to put everything back", askPill = "Sure?";
     string sub0, pill0;

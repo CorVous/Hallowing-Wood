@@ -45,22 +45,9 @@ public static class TentSetup
         new Vector3(-0.1426f, 0.17f, 1.3041f), new Vector3(0.102f, 0.2534f, 1.2942f), new Vector3(0.2836f, 0.3834f, 1.2709f), new Vector3(0.3431f, 0.55f, 1.2238f),
         new Vector3(0.3036f, 0.7143f, 1.1548f), new Vector3(0.1628f, 0.8591f, 1.0675f), new Vector3(-0.0608f, 0.958f, 0.9839f), new Vector3(-0.3434f, 1.0091f, 0.9345f),
     };
-    const float FlyCornerXZ = 1.3582f, FlyCornerY = 0.2632f, FlyApex = 1.37f;
 
     static GameObject Part(Transform parent, PrimitiveType t, Vector3 pos, Vector3 scale, Material m, Vector3 euler = default)
         => CampfireSetup.Part(parent, t, pos, scale, m, euler);
-
-    // a grab point the tent draws itself: kinematic pickup, no ObjectSync; the look is a mesh or a small cube
-    static GameObject LocalGrab(string name, Transform parent, Vector3 size, Material m, string label, string file = null, string model = null)
-    {
-        var g = new GameObject(name); g.transform.SetParent(parent, false); g.layer = PickupLayer;
-        var bc = g.AddComponent<BoxCollider>(); bc.size = size * 1.6f;
-        var rb = g.AddComponent<Rigidbody>(); rb.isKinematic = true; rb.useGravity = false;
-        var pk = g.AddComponent<VRCPickup>(); pk.AutoHold = VRC.SDKBase.VRC_Pickup.AutoHoldMode.No; pk.InteractionText = label;
-        if (model != null) { Multi("look", g.transform, file, model, PickupLayer); bc.center = Bounds(file, model).center; }
-        else Part(g.transform, PrimitiveType.Cube, Vector3.zero, size, m).layer = PickupLayer;
-        return g;
-    }
 
     // a grab point drawn by the tent with a made-here look (a strap or a sleeve) and a glow shell for TentPart.glow
     static GameObject StrapGrab(string name, Transform parent, Vector3 colSize, Vector3 colCentre, Mesh look, Material m, Vector3 lookEuler, string label,

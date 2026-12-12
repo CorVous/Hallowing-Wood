@@ -1,16 +1,9 @@
 using UdonSharp;
 using UnityEngine;
 
-// A board row that spawns one of several pools, chosen by colour (Cor 12-04: "make it have a color selection instead
-// of separate colors for each" - the pitchable tent). The row's own Button sends "_Click" (spawn the chosen colour's
-// pool); each colour dot is a Button of its own that sends "_Pick0".."_Pick7" (choose; a nested Button takes the click,
-// so picking never spawns). The choice is local to whoever stands at the board: nothing synced. `counts` holds one
-// "n left" text per colour (the ShackSpawner keeps all of them current); only the chosen one is shown, and `rings`
-// marks the chosen dot. R9TentPicker builds it.
-// Group rows (`group`, the twenty tents): `indices` are interchangeable pools and the dot is only a colour: Take spawns
-// the first free one and paints it (TentManager.SetColour); `groupCount` shows how many are left of all of them.
-// r34: the Inner tube and Pool noodle rows are group rows over their one pool of 20; the dot is a colour painted by
-// FloatTint (`tint`, a synced byte per item) after the spawn.
+// A board row that spawns one of several pools, chosen by colour: the row's Button sends _Click, each colour dot sends
+// _Pick0.._Pick7 (local choice, not synced). Group rows treat `indices` as interchangeable pools and paint the spawned
+// item the chosen colour (tent SetColour or FloatTint).
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class ShackPicker : UdonSharpBehaviour
 {
@@ -21,7 +14,7 @@ public class ShackPicker : UdonSharpBehaviour
     public int chosen;
     public bool group;
     public UnityEngine.UI.Text groupCount;
-    public FloatTint tint;                      // r34: group rows over inner tubes / pool noodles
+    public FloatTint tint;                      // group rows over inner tubes / pool noodles
 
     void Start() { _Show(); }
 

@@ -2,10 +2,8 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// The inner tube's seat: Interact "Sit in the tube" (a station in the tube's hole that rides with the tube, legs over the
-// front rim), jump to get out. Tells the tube (CampFloat, on its root) when someone sits or gets out, on every client.
-// Placed and wired by R9Float (editor). The seat is a child of the tube pickup, with its own trigger collider in the
-// hole: pointing at the hole sits, pointing at the rubber grabs.
+// The inner tube's seat (a station in the tube's hole that rides with the tube). Tells the tube when someone sits or
+// gets out, on every client.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class CampFloatSeat : UdonSharpBehaviour
 {

@@ -8,16 +8,8 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using VRC.SDK3.Components;
 
-// Round 6 world notes (Cor's VR test 12-02 21:32), edited in place on the open scene (Assets/Campsite/TestForestVRC.unity).
-// Idempotent: a second run finds everything done and changes nothing. Does not save the scene.
-//  #1 every pickup (but the litter and the tent parts, which have their own) has a HeldGhost with its current solid
-//     colliders and the ground settings; the PickupGroundWatch list is rebuilt from them (the code fix is in HeldGhost.cs)
-//  #2 the duplicate log pile: the old placeholder stack Placeholders/PH_firewood (the real one is Woodcutting/CampWoodpile)
-//  #3 the mound (the camp's chopping stump, alone in floor cell -4,-1) and the fire kit's shovel lying beside it
-//  #4 the fog drifts again, slowly (CampLights.fogNoiseScroll, which CampLights writes into the fog at Start)
-//  #5 the lake lapping: wide volumetric radius, glide settings on AmbiencePlayer (the code fix is in AmbiencePlayer.cs)
-//  #7 the red placeholder wagon becomes Quaternius' CC0 wooden wagon (Prop_Wagon), fitted to the old one's footprint
-//  #8 the inner tube and the pool noodle become synced pickups; the noodle is skinned along its length and floppy (VRCPhysBone)
+// Round 6 world notes (Cor's VR test 12-02 21:32), edited in place on the open scene
+// (Assets/Campsite/TestForestVRC.unity).
 public static class R6World
 {
     const int PickupLayer = 13;

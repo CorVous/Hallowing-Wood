@@ -76,7 +76,6 @@ public static class CampsiteAvatarLoad
                   $"{r0.physBones.GetComponentsInChildren<Component>(true).Count(c => c.GetType().Name == "VRCPhysBone")} PhysBones; looks={Looks}");
     }
 
-    // ---------- layout ----------
 
     static (Vector3[], Quaternion[], Vector3, Quaternion) SpawnLayout()
     {
@@ -127,7 +126,6 @@ public static class CampsiteAvatarLoad
         return new Vector3(p.x, gy + 0.02f, p.z);
     }
 
-    // ---------- one avatar ----------
 
     static Built Build(int i, Vector3 pos, Quaternion rot, Transform parent)
     {
@@ -160,7 +158,6 @@ public static class CampsiteAvatarLoad
         return new Built { root = go, physBones = pbHolder, renderers = renderers.ToArray(), animator = anim };
     }
 
-    // ---------- meshes: subdivide, trim to TargetTris, cut into Parts skinned meshes of 2 submeshes ----------
 
     class MD { public List<Vector3> v = new List<Vector3>(), n = new List<Vector3>(); public List<Vector2> uv = new List<Vector2>(); public List<BoneWeight> bw = new List<BoneWeight>(); public List<int> t = new List<int>(); public Matrix4x4[] bind; }
 
@@ -254,7 +251,6 @@ public static class CampsiteAvatarLoad
         return m;
     }
 
-    // ---------- materials and textures ----------
 
     static string TexPath(int look, int t) => $"{Gen}/tex_l{look}_{t}.asset";
 
@@ -314,7 +310,6 @@ public static class CampsiteAvatarLoad
         return tex;
     }
 
-    // ---------- animator: one looping clip + FxLayers layers flipping material values ----------
 
     static AnimatorController Controller(int i, string name, Transform root, List<Renderer> parts)
     {
@@ -354,7 +349,6 @@ public static class CampsiteAvatarLoad
         return clip;
     }
 
-    // ---------- PhysBones: 34 chains of 8 (hair from the head, skirt from the hips, bits from the chest), 8 colliders ----------
 
     static void PhysBoneRig(Transform root, Transform holder)
     {
@@ -415,7 +409,6 @@ public static class CampsiteAvatarLoad
         f.SetValue(c, Enum.Parse(f.FieldType, name));
     }
 
-    // ---------- import settings and the U# program asset ----------
 
     static void PrepareModels()
     {

@@ -2,12 +2,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Cor 12-04: "Cart is still tilted 90 degrees down, look at it, can only see 2 wheels". The wagon model under
-// Placeholders/PH_wagon stood on its nose: its long axis (the bed and shafts, 2.5 m) pointed down the cart's -Y, not
-// along +Z toward the handle (the FBX came in Z-up). The model turns -90 degrees about the cart's X axis, round the
-// axle (the cart's origin, where the wheels are), so the bed lies along +Z with the shafts toward the handle. Only the
-// model moves; the wheels are its children and stay on the axle. Idempotent: it turns only while the model's long
-// axis is vertical. Does not save.
+// Cor 12-04: "Cart is still tilted 90 degrees down, look at it, can only see 2 wheels".
 public static class R9CartUpright
 {
     public static string Apply()

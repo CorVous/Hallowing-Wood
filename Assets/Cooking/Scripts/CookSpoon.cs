@@ -3,18 +3,9 @@ using UnityEngine;
 using VRC.SDKBase;
 using VRC.Udon.Common.Interfaces;
 
-// Rice spoon for the picnic table's rice cooker (Cor 12-02 #13: "have a rice cooker that you can spoon rice into a
-// bowl"). Dip the spoon's bowl into the cooker's rice and it comes out with a clump on it; tip it over (past ~70
-// degrees) above a bowl, plate or the skillet and the clump goes in as one scoop of that dish's rice (CookVessel.AddRice,
-// sent to the dish's owner). Tipped anywhere else it is spilled. Desktop: Use near the cooker scoops, Use over a dish
-// serves. Only the holder decides; the clump is one synced bool, the pose syncs like the knife's.
-//
-// r31b (Cor 12-04: "Should probably optimize the food in general"): lying still it sleeps (no per-frame pose copy or
-// slide): awake while held, for a second after it is picked up, let go or a new pose comes in, and while it moves; asleep
-// it takes a look every ~0.5 s (moved by something else, or not where the owner has it? then it wakes). The owner's pose
-// is written into the synced fields as it is sent (OnPreSerialization).
-// 12-06 ItemSync (Cor: one item sync script, a type script for the rest): the pose and the state ride on the item's ItemSync
-// (s0); _Apply sends a change made here, _ItemNet takes one from another client.
+// Rice spoon: dip into a rice cooker to fill, tip over a dish to serve one scoop (CookVessel.AddRice to its owner),
+// tipped elsewhere it spills. Desktop: Use. With `eat` on it is an eating spoon instead (bites out of a dish's rice).
+// Only the holder decides; `full` rides ItemSync.s0.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class CookSpoon : UdonSharpBehaviour
 {
@@ -22,17 +13,14 @@ public class CookSpoon : UdonSharpBehaviour
     public Transform head;          // the middle of the spoon's bowl; the spoon's own up is the bowl's opening
     public GameObject clump;        // the rice on the spoon, shown while full
     public Transform cooker;        // middle of the rice surface in the cooker's pot
-    public Transform[] cookers;     // r29: every rice cooker's rice surface (the shack's pool has many); empty: `cooker` only
+    public Transform[] cookers;     // every rice cooker's rice surface; empty: `cooker` only
     public float cookerRadius = 0.09f;
 
     public bool full;               // synced through ItemSync.s0
 
     bool held, shown;
 
-    // r10 (Cor 12-05: lean on VRChat's defaults; held items must follow other players' hands smoothly): the pose is
-    // VRChat's object sync now (R10ObjectSync adds it), not our own 10 Hz copy and easing. Per-frame work only while
-    // it is in my hand (ItemTick).
-    [HideInInspector] public ItemTick tick;
+    [HideInInspector] public ItemTick tick;   // per-frame _Tick only while in my hand
     void TickOn() { if (tick != null && !tick.enabled) tick.enabled = true; }
 
     ItemSync sync;
@@ -47,7 +35,6 @@ public class CookSpoon : UdonSharpBehaviour
 
     void Start() { shown = full; clump.SetActive(full); }
 
-    // was Update (r10): only while in my hand
     public void _Tick()
     {
         if (sync == null) sync = GetComponent<ItemSync>();
@@ -72,10 +59,7 @@ public class CookSpoon : UdonSharpBehaviour
         return d < cookerRadius + slackR && p.y < c.y + 0.03f + slackY && p.y > c.y - 0.06f;
     }
 
-    // r33 (Cor 12-04 VOD 7:19 "the rice that's in the spoon kind of disappears when I move it away from the rice cooker"):
-    // a spoon held at a natural slant (handle up, ~70 degrees) counted as tipped and spilled the moment it left the pot.
-    // Now it serves when it is tipped past ~60 degrees over a dish that takes rice, and spills only when it is turned
-    // past upright-sideways (bowl facing down) anywhere else.
+    // serves when tipped past ~60 degrees over a dish that takes rice; spills only when turned bowl-down elsewhere
     void Check()
     {
         if (eat) { EatCheck(); return; }
@@ -85,7 +69,7 @@ public class CookSpoon : UdonSharpBehaviour
         if (up < 0.5f)
         {
             CookVessel v = kitchen.RiceVesselNear(head.position, 0.04f);
-            if (v != null) { Serve(0.04f); return; }
+            if (v != null) { Serve(v); return; }
         }
         if (up < -0.1f) Spill();
     }
@@ -94,19 +78,16 @@ public class CookSpoon : UdonSharpBehaviour
 
     void Spill() { full = false; Show(); Debug.Log("[Cook] spoon spilled its rice"); }
 
-    void Serve(float extra)
+    void Serve(CookVessel v)
     {
-        CookVessel v = kitchen.RiceVesselNear(head.position, extra);
         if (v != null) { v.SendCustomNetworkEvent(NetworkEventTarget.Owner, nameof(CookVessel.AddRice)); Debug.Log("[Cook] spoon served rice into " + v.name); }
         else Debug.Log("[Cook] spoon spilled its rice");
         full = false; Show();
     }
 
-    // ---- r33 eating spoon (Cor 12-04 VOD 8:42 "a fork and a regular spoon to be able to eat the food with") -----------
-    // With `eat` on, the spoon takes a bite of rice out of a dish's rice ball (or the cooker) and the bite is eaten when
-    // the spoon comes up to your mouth (desktop: Use with a bite on it). Every `bitesPerScoop` bites take one scoop off the
-    // dish (CookVessel.RemoveRice, sent to the dish's owner). Turned bowl-down anywhere else, the bite falls off.
-    [Header("Eating spoon (r33)")]
+    // Eating spoon: a bite from a dish's rice (or the cooker), eaten at the mouth; every `bitesPerScoop` bites remove
+    // one scoop from the dish (CookVessel.RemoveRice to its owner).
+    [Header("Eating spoon")]
     public bool eat;
     public float mouthReach = 0.15f;
     public int bitesPerScoop = 3;
@@ -166,7 +147,6 @@ public class CookSpoon : UdonSharpBehaviour
     {
         if (eat)
         {
-            // r33 desktop: Use near the cooker or a dish with rice takes a bite, Use with a bite on the spoon eats it
             if (full) { Eaten(); return; }
             if (InCooker(0.12f, 0.3f)) { Fill(); return; }
             CookVessel v = kitchen.RiceVesselNear(head.position, 0.12f);
@@ -174,6 +154,6 @@ public class CookSpoon : UdonSharpBehaviour
             return;
         }
         if (!full) { if (InCooker(0.12f, 0.3f)) Fill(); }
-        else Serve(0.12f);
+        else Serve(kitchen.RiceVesselNear(head.position, 0.12f));
     }
 }

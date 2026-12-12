@@ -3,19 +3,10 @@ using UnityEngine;
 using VRC.SDKBase;
 using VRC.Udon.Common.Interfaces;
 
-// A condiment bottle that drizzles sauce on food (Cor 12-03 round 23: "do the condiments put condiments on food?" ...
-// "yes to sauce drizzling, and make it like, squiggly pattern").
-// Hold it and keep Use (the trigger) pressed: it squeezes. Everyone hears it and sees a thin stream of sauce leave the
-// nozzle (network events PourOn / PourOff, no synced variables: the bottle's pose is its VRCObjectSync's). Meanwhile the
-// holder's client looks straight down from the nozzle for food: the topmost food whose top is there (a sandwich's top
-// layer, a patty on bread, diced bits spread in a bowl), else an open bowl or plate, and locks onto the first one it
-// finds. While the trigger stays down (at most `maxPour` seconds) it traces where the nozzle passes over that top. On
-// letting go the trace becomes one drizzle: a squiggle ribbon laid along the way the bottle moved, from where it
-// started to where it stopped, over the top (a squeeze without moving is a short squiggle along the top's long side,
-// where the nozzle was). The drizzle is packed into 21 bits (SauceBook) and sent to the food's (or dish's) owner as
-// one network event with an int (NetSauce), who keeps up to 3 per food in one synced long (the oldest goes first) and
-// every client draws them, so they stay on the food when it is picked up, stacked or cooked, and late joiners see them.
-// Bottles never run out. kind: 1 ketchup, 2 mustard, 3 BBQ, 4 mayo, 5 hot sauce, 6 Tobasko (SauceBook.colors).
+// A condiment bottle: hold Use to squeeze (PourOn / PourOff network events for the stream and sound). The holder locks
+// onto the topmost food (else an open dish) under the nozzle and traces the nozzle over it; on release the trace becomes
+// one drizzle packed into 21 bits (SauceBook) and sent to the target's owner (NetSauce).
+// kind: 1 ketchup, 2 mustard, 3 BBQ, 4 mayo, 5 hot sauce, 6 Tobasko.
 [UdonBehaviourSyncMode(BehaviourSyncMode.NoVariableSync)]
 public class CondimentBottle : UdonSharpBehaviour
 {
@@ -36,7 +27,7 @@ public class CondimentBottle : UdonSharpBehaviour
     int nPts;
     Vector3 tC; float tHL, tHS, tYaw; // the target's top frame (its own space), as SauceBook draws on it
 
-    [HideInInspector] public ItemTick tick;   // r10 (12-05 perf): frames only while in use (see ItemTick)
+    [HideInInspector] public ItemTick tick;   // per-frame _Tick only while pouring
     void TickOn() { if (tick != null && !tick.enabled) tick.enabled = true; }
     void TickOff() { if (tick != null && tick.enabled) tick.enabled = false; }
     void Start() { pts = new Vector3[MaxPts]; }
@@ -54,7 +45,6 @@ public class CondimentBottle : UdonSharpBehaviour
         Sample();
     }
 
-    // was Update (r10): runs only while pouring
     public void _Tick()
     {
         if (!pouring) { TickOff(); return; }
@@ -142,7 +132,7 @@ public class CondimentBottle : UdonSharpBehaviour
     {
         CookFood[] fs = kitchen.foods;
         if (fs == null || kitchen.live == null) return null;
-        int[] live = kitchen.live; int ln = kitchen.liveN;   // r31: only the foods that are out
+        int[] live = kitchen.live; int ln = kitchen.liveN;
         CookFood best = null; float bestY = -99999f;
         for (int j = 0; j < ln; j++)
         {
@@ -167,7 +157,7 @@ public class CondimentBottle : UdonSharpBehaviour
     {
         CookVessel[] vs = kitchen.vessels;
         if (vs == null || kitchen.vlive == null) return null;
-        int[] vlive = kitchen.vlive; int vn = kitchen.vliveN;   // r31: only the dishes that are out
+        int[] vlive = kitchen.vlive; int vn = kitchen.vliveN;
         CookVessel best = null; float bestD = 99999f;
         for (int j = 0; j < vn; j++)
         {

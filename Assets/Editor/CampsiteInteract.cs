@@ -94,16 +94,6 @@ public static class CampsiteInteract
         Debug.Log($"[Campsite] interact: {food} food pickups on the picnic table, HeldGhost on {ghosts} pickups ({skipped} tent parts left alone; drop lift + fell-through watch on {watch.all.Length}, terrain {(terrainCol != null ? "found" : "MISSING")}), {boxed} pickups given a box collider, proximity {Proximity}, {tables} table colliders walk-through");
     }
 
-    // the camp board's "phantom pusher" row drives the tent (the two kits are placed by separate save hooks)
-    static void WireTentPhantom()
-    {
-        var lights = Object.FindObjectOfType<CampLights>(true); var tent = Object.FindObjectOfType<TentManager>(true);
-        var btn = Object.FindObjectsOfType<CampButton>(true).FirstOrDefault(b => b.eventName == "_TentPhantom");
-        if (lights == null || tent == null || btn == null) { Debug.LogWarning($"[Campsite] interact: tent phantom switch not wired (lights {lights != null}, tent {tent != null}, button {btn != null})"); return; }
-        lights.tent = tent; UdonSharpEditorUtility.CopyProxyToUdon(lights);
-        tent.phantomButton = btn; UdonSharpEditorUtility.CopyProxyToUdon(tent);
-    }
-
     // the skillet's sizzle loop (CC0, Cooking/Audio/sizzle.ogg); CookVessel sets its volume from the heat
     static void PanSizzle()
     {

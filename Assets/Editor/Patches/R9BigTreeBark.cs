@@ -4,19 +4,7 @@ using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-// Cor 12-04 (VR playtest): "The great tree needs colliders ... give the tree roots and tree (minus the branches) mesh
-// colliders." The big tree (Forest/BigTree, fir_big at x2, CampsiteBigTree) only had the trunk capsule of
-// CampsiteTreeColliders, so players walked through its six buttress roots and the capsule stood off the bark between
-// them. Its LOD0 mesh is merged (fir_big_LOD0_merged: submeshes bark, foliage, core), and the bark submesh holds the
-// trunk, the roots and ~200 branches together. Measured in fir_big.fbx: the bark is 211 separate pieces: the trunk
-// (one piece from the ground to the top), six roots (from 1.5 m under the origin) and the branches (15 vertices each,
-// none starting lower than ~11 m). So: the bark's vertices are welded by position (the import splits them at UV seams),
-// split into connected pieces, and the pieces that start below KeepBelow metres (tree-local, before the x2) are kept:
-// trunk and roots. That becomes a collider-only mesh, Assets/Campsite/Generated/fir_big_bark_collider.asset (deleted and
-// made again each run), on a child "bark_collider" (Environment layer 11, non-convex MeshCollider) of the LOD0 renderer,
-// so it sits exactly on the drawn bark. The trunk capsule (trunk_collider) is switched off on this tree: the mesh is
-// the real shape, the capsule stuck out of the bark between the roots. Every tree drawn with a fir_big mesh gets it.
-// Idempotent (the child is made again). Does not save.
+// Cor 12-04 (VR playtest): "The great tree needs colliders ...
 public static class R9BigTreeBark
 {
     const string MeshPath = "Assets/Campsite/Generated/fir_big_bark_collider.asset";

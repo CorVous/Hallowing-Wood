@@ -3,24 +3,9 @@ using UnityEngine;
 using VRC.SDKBase;
 using VRCLightVolumes;
 
-// The camp options board, for everyone in the instance. Two synced switches, each with its own fade:
-// - day / night (`night`, 60 s): sun, ambient, sky, sky reflections, the volumetric fog's colour and the brightness of
-//   the lights in it (its density stays, Cor 12-03 #22), and the rain's sky light and glint threshold (#21);
-// - lights: always on since Cor 12-03 (#7, "lamps just stay on"): the street lamps, the tent lantern and the picnic-table
-//   lanterns are lit day and night and nothing turns them off (the lights switch and its board row are gone);
-// - rain (`raining`, 60 s): RED_SIM GPU Rain's WeatherIntensity (drops, splashes, ripples and its rain sound all
-//   follow it) and the fire kit's FireManager.rain (wet fuel, rain on open fires).
-// Synced (Manual): whoever switches takes ownership and sends every switch's state, the level its fade starts
-// from and the server time it started, so every client (late joiners too) computes the same levels at the same
-// moment. Carried lanterns (the crates' pools) are not on the lights switch: their own Use lights and puts them out.
-// The green light at the end of the lake dock is always on (Cor 12-02).
-// Light: every fixed VRC Light Volumes point light's Intensity = its base intensity x its switch level, and nothing
-// else: no distance boost since Cor 12-02 round 3 #10 (it re-scaled every light twice a second as you moved, which
-// read as shimmer; the lights' own reach is bigger instead, CampLightsSetup). Lanterns (CampLantern) drive their own
-// light and fade. Glow: the switched glass/bulb materials' emission x the lights level.
-// The board (a flat Unity UI canvas, Cor 12-03 #7) has two toggle rows (CampUIButton) that send _ToggleNight / _ToggleRain;
-// ShowButtons sets their pills from the synced state on every client (owner on change, others in OnDeserialization,
-// late joiners too). Nothing runs per frame when idle.
+// The camp options board's synced switches: day/night (sky, ambient, fog colour and fog lights) and rain (RED_SIM rain
+// and FireManager.rain), each fading over a minute. The owner sends state, start level and server start time, so every
+// client computes the same levels. Fixed point lights and lantern materials live here; lanterns drive their own light.
 [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
 public class CampLights : UdonSharpBehaviour
 {
@@ -29,7 +14,7 @@ public class CampLights : UdonSharpBehaviour
     [UdonSynced] public bool night = false;
     [UdonSynced] public float fromLevel = 0f;
     [UdonSynced] public double changedAt = -1e9;
-    [HideInInspector] public bool lightsOn = true;    // always (Cor 12-03): not synced, nothing switches it
+    [HideInInspector] public bool lightsOn = true;    // always on: not synced, nothing switches it
     [UdonSynced] public bool raining = true;
     [UdonSynced] public float rainFrom = 1f;
     [UdonSynced] public double rainAt = -1e9;
@@ -48,29 +33,22 @@ public class CampLights : UdonSharpBehaviour
     public Color skyTintDay, skyTintNight;
     public VRC.Udon.UdonBehaviour fog;          // RED_SIM VolumetricFogManager (by name: the paid package is not in git)
     public Color fogBottomDay, fogTopDay, fogBottomNight, fogTopNight;
-    // how far from the viewer the fog shows lamp glow. Cor 12-02 (#6): "lights at all times should just be rendered at
-    // render distance" - both are the camera's far clip (260 m) since then; by day it was 25 m, so lamps past 25 m
-    // had no glow by day and only showed at night
+    // how far from the viewer the fog shows lamp glow (the camera's far clip)
     public float fogLightDistanceDay = 260f, fogLightDistanceNight = 260f;
-    // the forest fog's density. Cor 12-02 round 3 #14 had night thin it to half; Cor 12-03 #22 ("when it is dark, make it
-    // so that the light volume brightness on the fog is reduced, rather than there being reduced fog"): night keeps the
-    // day's fog (CampLightsSetup sets both ends to the day value) and the lights in the fog dim instead (below)
+    // the forest fog's density (night keeps the day's; the lights in the fog dim instead)
     public float fogTopDensityDay = 0.011f, fogTopDensityNight = 0.011f;
-    public CampsiteWrapper wrapper;   // 12-11: told right after a fog density write, so the edge fog goes back on in the same frame
-    [System.NonSerialized] public float fogScale = 1f;   // 12-07: CampGraphics (Balanced: thicker fog hides the shorter draw distance)
-    // the lights in the fog (RED_SIM PointLightsBrightness: every VRC Light Volumes point light, lamps, lanterns, the green
-    // light; LightVolumesBrightness: the fog's base light, regular volumes or the ambient probe), by day and at night
+    public CampsiteWrapper wrapper;   // told right after a fog density write, so the edge fog goes back on in the same frame
+    [System.NonSerialized] public float fogScale = 1f;   // set by CampGraphics
+    // the lights in the fog (RED_SIM PointLightsBrightness / LightVolumesBrightness), by day and at night
     public float fogPointLightsDay = 0.5f, fogPointLightsNight = 0.25f;
     public float fogVolumesDay = 1f, fogVolumesNight = 0.4f;
-    // the fog's noise scroll (RED_SIM NoiseScrolling, texture repeats per second; its default (0, 0.1, 0) slides the
-    // noise down through the world, "why does the fog always look like it's falling"): a slow sideways drift instead
+    // RED_SIM NoiseScrolling: a slow sideways drift (its default slides the noise downward, reads as falling fog)
     public Vector3 fogNoiseScroll = new Vector3(0.012f, 0f, 0.006f);
 
     // rain: RED_SIM RainParticleManager(s) (by name, paid package) and the fire kit's manager
     public VRC.Udon.UdonBehaviour[] rainManagers;
 
-    // the tents' apex hooks (Cor 12-12: "make it so that any lantern can be hung in the tent"): a camp lantern let go
-    // within hookReach of a standing tent's hook hangs there (CampLantern.OnDrop)
+    // a camp lantern let go within hookReach of a standing tent's apex hook hangs there (CampLantern.OnDrop)
     public TentManager[] tents;
     public float hookReach = 0.35f;
 
@@ -85,17 +63,15 @@ public class CampLights : UdonSharpBehaviour
         return -1;
     }
     public FireManager fire;
-    // Cor 12-03 #21 ("the raindrops, when it's pitch black, still are a bit bright"): the rain's sky light (global
-    // _UdonCampRainSky, read by the patched RainCommon.cginc, Tools/redsim_rain_night.py) and the rain material's Light
-    // Threshold (RED_SIM's high-pass on each light before the drops' highlights: the moon and far lamps make no glints,
-    // a lamp or lantern near the drops still does) follow the night level
+    // the rain's sky light (global _UdonCampRainSky, read by the patched RainCommon.cginc) and the rain material's light
+    // threshold (so far lamps make no glints) follow the night level
     public float rainSkyNight = 0.3f;
     public float rainThresholdDay = 0f, rainThresholdNight = 0.06f;
     public Material rainMat;                    // the managers' RainMaterial (the editor sets it; refreshed from the manager at runtime)
     int rainSkyId;
     public float fireRainFull = 1f;             // FireManager.rain when it rains fully (the fire kit's own value)
     float rainWritten = -1f;
-    [System.NonSerialized] public float rainScale = 1f;   // 12-07: CampGraphics (Balanced: lighter rain)
+    [System.NonSerialized] public float rainScale = 1f;   // set by CampGraphics
     public void SetRainScale(float s) { if (s == rainScale) return; rainScale = s; ApplyRain(); }
 
     public GameObject[] lampLights;             // switched fixed lamps: point light objects (on whenever lightLevel > 0)
@@ -125,9 +101,9 @@ public class CampLights : UdonSharpBehaviour
 
     public void _TestToggle() { SetNight(!night); }
 
-    // ---- switches (buttons on the board send these) -----------------------------------------------------------
+    // switches (the board's buttons send these)
     public void _ToggleNight() { SetNight(!night); }
-    // the tent's old test switch (Cor 12-02; its board row is gone since 12-03, kept so CampsiteInteract still compiles)
+    // the tent's old test switch (no board row; kept for CampsiteInteract)
     public TentManager tent;
     public void _TentPhantom() { if (tent != null) tent._TogglePhantomPusher(); }
 
@@ -178,9 +154,8 @@ public class CampLights : UdonSharpBehaviour
         _Tick();
     }
 
-    // how far a fade is (0..1) at the server time now
-    // r25b: across the server clock's wrap (every ~24.8 days) the plain difference is hugely negative: use VRChat's
-    // wrap-aware delta then (a small negative one, a switch stamped a hair ahead of this client's clock, stays 0)
+    // how far a fade is (0..1) at the server time now; across the server clock's wrap (~24.8 days) the plain difference
+    // is hugely negative, so use VRChat's wrap-aware delta then
     float T(double at, float seconds)
     {
         if (seconds <= 0) return 1f;
@@ -197,8 +172,8 @@ public class CampLights : UdonSharpBehaviour
         level = Fade(fromLevel, night, t1);
         rainLevel = Fade(rainFrom, raining, t3);
         Apply(false);
-        // the 1-minute fades step 10 times a second
-        if (t1 < 1f || t3 < 1f) { SendCustomEventDelayedSeconds(nameof(_Tick), 0.1f); if (Time.frameCount % 90 == 0) Debug.Log("[Lights] fading: night " + level.ToString("F2") + ", lights " + lightLevel.ToString("F2") + ", rain " + rainLevel.ToString("F2")); }
+        // the fades step 10 times a second
+        if (t1 < 1f || t3 < 1f) SendCustomEventDelayedSeconds(nameof(_Tick), 0.1f);
         else { ticking = false; Debug.Log("[Lights] fades done: " + (night ? "night" : "day") + ", rain " + (raining ? "on" : "off")); }
     }
 
@@ -254,7 +229,7 @@ public class CampLights : UdonSharpBehaviour
         ApplyRainLook();
     }
 
-    // the rain's light by day / night (#21): sky share and light threshold
+    // the rain's light by day / night: sky share and light threshold
     void ApplyRainLook()
     {
         float k = level;
@@ -272,12 +247,12 @@ public class CampLights : UdonSharpBehaviour
         for (int i = 0; i < rainManagers.Length; i++)
         {
             var m = rainManagers[i];
-            if (m == null || !m.gameObject.activeInHierarchy) continue;   // r25b: a switched-off manager never gets ready
+            if (m == null || !m.gameObject.activeInHierarchy) continue;   // a switched-off manager never gets ready
             if (!Networking.IsObjectReady(m.gameObject)) return;   // _RainInit retries
         }
         for (int i = 0; i < rainManagers.Length; i++) if (rainManagers[i] != null) rainManagers[i].SetProgramVariable("WeatherIntensity", want);
         if (rainWritten < 0f)
-        {   // first write: the material the manager really draws with (an A/B build may have swapped it)
+        {   // first write: the material the manager really draws with
             var rm = rainManagers.Length > 0 && rainManagers[0] != null ? rainManagers[0].GetProgramVariable("RainMaterial") : null;
             if (rm != null) { rainMat = (Material)rm; ApplyRainLook(); }
         }
@@ -290,8 +265,7 @@ public class CampLights : UdonSharpBehaviour
         if (rainWritten != rainLevel * rainScale) SendCustomEventDelayedSeconds(nameof(_RainInit), 1f);
     }
 
-    // a light's Intensity: base x level. Setting Intensity makes the light recompute its range from it and queue itself
-    // with the manager; an unchanged value is nudged so a light that was just switched back on still re-sends.
+    // a light's Intensity: base x level; an unchanged value is nudged so a light just switched back on still re-sends
     void Put(int i, float lv)
     {
         var pl = lights[i];

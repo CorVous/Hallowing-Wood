@@ -2,12 +2,8 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// A trash can (open top, carried by hand). Trash dropped into its mouth goes in and stays there: every piece is shown
-// packed inside, layer on layer from the bottom up, and can't be taken back out (r31, Cor: "you can't take the trash
-// out, and it's just packed in with all the rest of the trash"). A camp counselor empties every can from the counselor
-// board (CampCounselor -> LitterManager._EmptyCans). What a can holds lives in the LitterChunks (each packed piece's
-// pose is stored there in the can's own space), so a can syncs nothing of its own (its pose is synced by its
-// VRCObjectSync). Named for the trash bags it replaced.
+// A trash can carried by hand: trash dropped into its mouth is packed inside for good (LitterChunk stores each piece's
+// pose in the can's space), so the can syncs nothing of its own besides its ObjectSync pose.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class LitterBag : UdonSharpBehaviour
 {
@@ -17,8 +13,8 @@ public class LitterBag : UdonSharpBehaviour
     public Vector3 emptyScale, fullScale;
     public float mouthRadius = 0.17f;
     public Transform packRoot;                  // packed pieces ride under this (the can itself when not set)
-    public bool heap = false;                   // r31: the pieces themselves fill the can now, so the old heap stays hidden
-    public bool spill = false;                  // r31: upside down no longer shakes trash out (it's packed in)
+    public bool heap = false;                   // show the old heap mesh instead of the packed pieces
+    public bool spill = false;                  // upside down shakes trash out
     // the packing: rings of `perLayer` pieces (one in the middle, the rest round it), bottom layer at `floorY` (can
     // space, the origin is the rim top), each layer `layerHeight` higher; a piece is shrunk so its longest side fits `fit`
     public int perLayer = 6;
@@ -66,7 +62,6 @@ public class LitterBag : UdonSharpBehaviour
 
     public override void OnPickup() { held = true; if (spill && !polling) { polling = true; SendCustomEventDelayedSeconds(nameof(Poll), 0.35f); } }
     public override void OnDrop() { held = false; }
-
 
     public void Poll()
     {

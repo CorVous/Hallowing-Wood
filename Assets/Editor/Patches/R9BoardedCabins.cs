@@ -9,41 +9,7 @@ using UnityEngine.Rendering;
 using VRC.SDK3.Components;
 using Object = UnityEngine.Object;
 
-// Round 31 cabins (Cor's VR test 12-03, 5:41-7:20). The two cabins by the west trail: "the trail cabin" is
-// BuildingsKit/TrailCaretaker_1 (its teleport spot is called "Trail cabin"), and "the other cabin", 34 m from it, is
-// BuildingsKit/OldHut (the abandoned hut: in the video, its open gables show the sky). Edits the open scene
-// (Assets/Campsite/TestForestVRC.unity) in place; idempotent (everything it adds lives in its own R31* objects, rebuilt
-// each run; the lift is measured each run and is 0 the second time); does not save the scene.
-//   Floor     "strange hitbox, I cannot even walk into it, the wood floor is sticking out of the door": both models sit
-//             sunk into the slope. The trail cabin's plank deck (R6Deck) had to go 0.7 m over the model's base to clear
-//             the ground, so it crossed its doorway 0.7 m over the sill, with only 1.35 m of headroom, and ran 8 cm out
-//             through the door. The old hut's floor lies under the ground (up to 0.19 m) and its doorway has 1.65 m
-//             over the ground. Now the shell (the model and the door) is lifted so the door sill sits on the floor and
-//             the floor clears the ground everywhere inside: the trail cabin's deck stays where it is and the shell
-//             comes up to it; the old hut's shell comes up until its floor clears the ground, and the furniture, the
-//             supplies on it and the things on the floor come up with the floor. The deck is cut back to the inside of
-//             the walls (no more wood out of the door). A plank skirt hides the gap under the lifted walls on the low
-//             side (no collider), and a step goes in front of a door that now stands over the ground.
-//             The walls' colliders are the walls' own meshes (concave MeshColliders, no box over the room): they stay.
-//   Roof      "the roof is just kind of missing some textures": the old hut's gables were open (only the trusses), so
-//             the sky showed through over both end walls, and its back wall (R9OldHutWall) left a 0.9 m gap at the
-//             back left corner. Plank infill (R31Infill under the model): both gables boarded up under the roof, the
-//             gap closed (with a collider).
-//   Boards    "both cabins boarded up with wood ... you have to use an axe on the door": three planks nailed across
-//             each door (R31Boards: CabinBoards, synced; CabinDoor.boardedBy). The planks are boxes with the Poly Haven
-//             modular wooden pier's plank texture (CC0, already in the project), one plank of the texture each.
-//   Axe       "put an axe on the boarded up door": a copy of one of the supply shack's axes (Axe, VRCPickup,
-//             VRCObjectSync, HeldGhost), leaning on the wall on the latch side of each door, held still (DigLoot) until
-//             it is first picked up and dropped. On the PickupGroundWatch list.
-//   Firewood  "I didn't see any wood in the cabins": two copies of a forest FirewoodSet (a round, its halves and its
-//             quarters, splitting into the shared eighths pool) stand on end by each cabin's stove and log stack, on the
-//             FireManager's fuel list and the watch list (Woodcutting/Firewood/FirewoodSet_R31_<hut>_<k>).
-//   Trash     "something in here that I can deposit items with": a copy of a supply shack trash can (LitterBag) stands
-//             in a far corner of each cabin, held still (DigLoot) until first carried, appended to LitterManager.bags
-//             (existing cans keep their index), on the watch list (<hut>/R31TrashCan).
-// Every step and number goes to the log file Apply(logPath) writes.
-// r34: four boarded cabins (R9SpreadCabins moved the two and made TrailCaretaker_2 / OldHut_2 as full copies); Rebase()
-// rebuilds one hut's skirt, footing and steps after a move; the old hut infill mesh is named per hut.
+// Round 31 cabins (Cor's VR test 12-03, 5:41-7:20).
 public static class R9BoardedCabins
 {
     const string Gen = "Assets/Buildings/Generated/";
@@ -51,7 +17,6 @@ public static class R9BoardedCabins
     const string FloorMatPath = "Assets/Buildings/Furniture/floor/floor.mat";
     const string ProgramAsset = "Assets/Buildings/Scripts/CabinBoards.asset";
     public const string DefaultLog = "D:/VRChat Worlds/Campsite/mech/r31cabin/R9BoardedCabins_log.txt";
-    const int PickupLayer = 13;
     const float PlankW = 0.15f, PlankT = 0.025f;
 
     // the hut and its model (the shell that is lifted, with R6Door)
@@ -190,7 +155,6 @@ public static class R9BoardedCabins
         return b;
     }
 
-    // ================================================================================================== clean (re-runs)
     // what this patch builds (not the pickups: those are made once, R9Place's way) is rebuilt on every run
     static void Clean(Transform kit)
     {
@@ -206,7 +170,6 @@ public static class R9BoardedCabins
         log.Add($"clean: {n} objects of an earlier run removed");
     }
 
-    // ================================================================================================== one hut
     class Room
     {
         public Transform hut, model, door, deck;

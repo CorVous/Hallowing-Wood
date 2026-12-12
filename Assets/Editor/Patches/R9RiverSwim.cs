@@ -7,22 +7,7 @@ using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
 
 // Round 31 river swimming (Cor 12-03: "Can we get the underwater effect for the river as well? And the swimming?"),
-// edited in place on the open scene (Assets/Campsite/TestForestVRC.unity). Needs the round 31 SwimPlayer.cs compiled
-// first (its river fields). Idempotent: every run re-bakes the same arrays from the scene and writes them again.
-// Does not save the scene.
-//
-// The lake's swimming reads a flat water level and a depth grid. The river's surface slopes downstream, so it gets a
-// bake of its own on the scene's SwimPlayer, read from what is in the scene (not from the world generator):
-//  - the river ribbon (the MeshFilter "River" on the Water layer, two vertices across per centre line point, level
-//    across): the centre line, with the water height at each point;
-//  - the stretches that still have triangles (the wrap clipped the water off where the bed rises out of it near the
-//    edges): only those get depth;
-//  - the terrain under a strip along the centre line, 1.5 m along x 1 m across, out to the ribbon's half width: depth =
-//    water height - terrain height, 0 where the bank is above the water;
-//  - a coarse 24 m map of the nearest centre line stretch (-1 away from the river), so SwimPlayer's lookup off the
-//    river is one array read.
-// The river water material is made double-sided, as the lake's is, so its surface shows from under the water (the
-// Mochie underwater look, the fog switch and the muffle are SwimPlayer's and work wherever it says the head is under).
+// edited in place on the open scene (Assets/Campsite/TestForestVRC.unity).
 public static class R9RiverSwim
 {
     const float CellAlong = 1.5f, CellAcross = 1f, HintCell = 24f;

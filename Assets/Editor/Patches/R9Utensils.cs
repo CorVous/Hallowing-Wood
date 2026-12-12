@@ -10,21 +10,7 @@ using UnityEngine.UI;
 using VRC.SDK3.Components;
 using Object = UnityEngine.Object;
 
-// r33 #17 (Cor 12-04 VOD 8:42: "we need a fork ... and a regular spoon to be able to eat the food with"). Edits the open
-// scene in place; idempotent; does not save.
-//  Fork   Supply/CampKit/Forks: a VRCObjectPool with one "Fork" (The Base Mesh fork, CC0, steel like the knife): a
-//         physics pickup synced by VRCObjectSync, on the ground watch (HeldGhost), as the mugs are. R9PoolCounts makes it 20.
-//  Spoon  Supply/CampKit/EatSpoons: one "Spoon" (The Base Mesh spoon, CC0, the same steel): a copy of the rice spoon's
-//         rig (CookSpoon, its own continuous sync, HeldGhost) with `eat` on: it takes a bite out of a dish's rice ball or
-//         the cooker, and the bite is eaten when the spoon comes to your mouth (desktop: Use). R9PoolCounts makes it 20.
-//         Its clump of rice is fitted to the spoon's bowl (R9RiceShapes.FitClump).
-//  Both come out on the shack floor beside the knife and plate (KitSpots/spot_Forks, spot_EatSpoons), parked at y -50 in
-//  their pools like every other pooled item (switched off until taken: no sync, no Update).
-//  Board  two rows, copies of the Knife row (so they keep the board's theme): "Fork" and "Spoon" right after the chicken
-//         tray in Cooking; the rows under them move down one line. ShackSpawner gets the two pools, spots, spreads and
-//         counts. R9OneBoard's and R9TentPicker's lists know the two rows, so a later rebuild keeps them in Cooking.
-// The models' axes are worked out from their meshes (long axis, head end, which way the bowl / the tines curve), so the
-// FBX import's axis conversion does not matter (the FBX axis gotcha). Run order: see mech/r33food/NOTES.md.
+// r33 #17 (Cor 12-04 VOD 8:42: "we need a fork ...
 public static class R9Utensils
 {
     const string ForkFbx = "Assets/Cooking/Models/utensils/fork.fbx";
@@ -89,7 +75,6 @@ public static class R9Utensils
         return "[R9Utensils] " + string.Join("\n  ", log);
     }
 
-    // ================================================================================================================ pools
     static VRCObjectPool Pool(Transform kit, string name, System.Func<GameObject> make)
     {
         var pt = kit.Find(name);
@@ -121,7 +106,6 @@ public static class R9Utensils
         return P.Count - 1;
     }
 
-    // ================================================================================================================ items
     // the model under a new transform at the origin, turned so its long axis is +X with the head (tines / bowl) at +X
     // and the side the head curves toward (a spoon's bowl opening, a fork's tines) up, `len` m long, lowest point at y 0
     static GameObject Model(GameObject src, Material mat, float len, bool spoon, out Vector3 headC, out float bowlFloor)
@@ -286,7 +270,6 @@ public static class R9Utensils
         log.Add($"HeldGhost: ground watch list {before} -> {all.Count}");
     }
 
-    // ================================================================================================================ board
     static void Rows(Transform supply, ShackSpawner sp, int fi, int si)
     {
         var board = supply.Find("Board");

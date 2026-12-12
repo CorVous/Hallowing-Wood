@@ -3,26 +3,10 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// r34 (Cor 12-04, VR test: "Make the iron boxes pick-up-able with the contents inside them"). On a dig site's
-// MetalBox (and the pier's GreenLightBox), beside its Rigidbody (always kinematic), VRCPickup, VRCObjectSync and
-// HeldGhost. Wired by R9BoxCarry (editor).
-//
-//  - Until the site is dug out the box stays put: DigBox.SetReady (from DigSite.Show, on every client, late joiners
-//    too) calls SetReady, which makes it pickupable only once it is dug out.
-//  - Shut, its Contents (the tape, the supplies) are children of the box, inactive: they ride along on every client.
-//  - Opened (DigBox.ShowOpen -> Opened, every client): Contents leaves the box for the site's own object, world pose
-//    kept, so an item taken out is never dragged about by the box again (a late joiner waits joinWait first, so the
-//    box's own sync has put it, with its contents, where it was left). The opener takes the items over and re-sends
-//    their poses (a box carried shut and opened elsewhere). From then on, picking the box up takes the
-//    items still lying inside it with it: on the holder's client each one (not held, its middle inside the box) is
-//    taken over (ownership of its networked parts), held still (kinematic) and parented to the box while it is
-//    carried. Its own sync (VRCObjectSync, or the fire / kitchen pieces' own pose sync) shows everyone else where it
-//    goes, late joiners too. An item grabbed out of the box while it is carried is let go of within checkEvery.
-//  - Let go of: two frames later (after HeldGhost's drop), the holder sets the box down on what is under it (upright,
-//    on the ground's slope when it is gentle; never on a pickup), tells its VRCObjectSync it jumped, and puts the
-//    riding items back under Contents where they now are.
-// The box has no physics of its own: it cannot be thrown, and it never pushes against what lies in it.
-// No Update: a 0.2 s check runs only while it is held with something in it.
+// A dig site's metal box as a pickup (always kinematic, beside VRCPickup + ItemSync). Pickupable once dug out. Shut, its
+// contents ride as children; once opened they leave for the site, and picking the box up carries the items still lying
+// inside (holder takes them over, parents them, kinematic) until it is set down on the ground two frames after the drop.
+// A 0.2 s check runs only while held with something in it.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class DigBoxCarry : UdonSharpBehaviour
 {
@@ -40,7 +24,7 @@ public class DigBoxCarry : UdonSharpBehaviour
     VRCPickup pickup; ItemSync sync; Rigidbody rb;
     bool inited, held, opened, checking;
     bool[] riding; int nRiding;
-    bool[] madeKin;                     // r35: we made it kinematic for the ride: physics back on when it stops riding
+    bool[] madeKin;                     // made kinematic for the ride: physics back on when it stops riding
     RaycastHit[] hits;
 
     void Init()
@@ -65,10 +49,8 @@ public class DigBoxCarry : UdonSharpBehaviour
         if (!r && pickup.IsHeld) pickup.Drop();
     }
 
-    // DigBox.ShowOpen(true): the contents stop being the box's children (every client, the same moment in the story).
-    // live (someone opened it just now): at once; and the opener's client takes the items over and re-sends their
-    // poses, so a box carried shut and opened somewhere else has its items' synced poses there for late joiners.
-    // Not live (a late joiner's first state): after joinWait, once the box's own sync has put it where it was left.
+    // the contents stop being the box's children. Live: at once, and the opener re-sends the items' poses. Not live (a
+    // late joiner): after joinWait, once the box's own sync has put it where it was left.
     public void Opened(bool live)
     {
         Init();
@@ -113,7 +95,7 @@ public class DigBoxCarry : UdonSharpBehaviour
         SendCustomEventDelayedFrames(nameof(_Settle), 2);
     }
 
-    // ---- the items lying in it ride along (holder's client) ------------------------------------------------------------
+    // the items lying in it ride along (holder's client)
     void Gather()
     {
         // shut (or a late joiner's wait): the contents are still the box's children and ride as they are
@@ -201,7 +183,7 @@ public class DigBoxCarry : UdonSharpBehaviour
         nRiding = 0;
     }
 
-    // ---- set down ----------------------------------------------------------------------------------------------------------
+    // set down
     public void _Settle()
     {
         Init();

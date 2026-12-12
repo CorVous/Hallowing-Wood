@@ -4,20 +4,9 @@ using UnityEngine.UI;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// The supply shack (Cor 12-02 round 6 #12): every spawnable item (lanterns, flashlights, camp mugs, sleeping bags in each
-// colour, the cassette tapes and boomboxes, and since 12-03 the whole camp kit with the rice cooker and spoon: one board,
-// R9OneBoard) is a VRCObjectPool of pre-placed synced pickups; a row on the shack's board (ShackButton) takes the next
-// free one to its spot (the counter, the floor, the tape shelf, the kit counter outside). Whoever presses takes
-// ownership of the pool (it can only spawn for its owner) and of the item, so the spawn and the move happen on the
-// presser's client and sync from there. When a pool is empty, its item that nobody holds and is farthest from the shack
-// is moved here (never deactivated on the way, so a boombox's ejected tape and a lantern switched off reach everyone).
-// "Put everything back" returns every item nobody is holding; a loaded boombox ejects first, a lit lantern or torch is
-// switched off first, and those go back into their pool only after their state has had time to serialize (FlushDelay),
-// otherwise remotes keep the old state (a tape hidden in a boombox that is gone, a lantern that flashes on when it next
-// comes out). A lantern or flashlight comes out switched off, a tape stopped and rewound; Use switches it on. The board's
-// "n left" counts refresh every 2 s, and only while you are near the shack; nothing runs per frame.
-// r33: firewood (R9FirewoodPool) is a pool of WoodPiece logs, which sync themselves (no VRCObjectSync): one handed out
-// is made live and unsplit (a burnt-up one comes back fresh) and sends its new pose at once (WoodPiece.Pushed).
+// The supply shack: every spawnable item is a VRCObjectPool of synced pickups. Spawn takes the next free one to its spot
+// (presser owns pool and item; an empty pool recycles the farthest unheld item). ReturnAll puts back everything unheld,
+// waiting FlushDelay for items whose state was just switched off. Also switches off parked items' dormant helpers.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class ShackSpawner : UdonSharpBehaviour
 {
@@ -27,13 +16,11 @@ public class ShackSpawner : UdonSharpBehaviour
                                                 // quick spawns do not start inside each other
     public Text[] counts;                       // per pool: "n left" on the board (may be null)
     public ShackPicker[] pickers;
-    // r10 (12-05 perf, profiler census): the hidden helpers of items still parked in their pools (a matchbox's matches, a
-    // food's cut pieces, a tin's sardines) came up switched on at load (~460 dormant foods and ~105 matches live on every
-    // client, PoolDeps never got to switch them off). Two seconds in, every client switches off the dormant helpers of
-    // the items that are parked; PoolDeps switches them on again when their item comes out. Pairs: depItems[i] owns depObjs[i].
+    // hidden helpers of parked items (depItems[i] owns depObjs[i]): switched off on every client after load, PoolDeps
+    // switches them on again when their item comes out
     public GameObject[] depItems;
     public GameObject[] depObjs;
-    public Vector3[] depHome;   // where each helper lies stowed (a dormant one has not moved from here)               // group rows (one "n left" over several pools): counted with the rest
+    public Vector3[] depHome;                   // where each helper lies stowed (a dormant one has not moved from here)
     public Transform centre;                    // the middle of the shack
     public float nearDistance = 16f;
 
@@ -85,7 +72,7 @@ public class ShackSpawner : UdonSharpBehaviour
         SendCustomEventDelayedSeconds(nameof(_Tick), 2f);
     }
 
-    // the first of these pools with a free item; the spawned item, or null when every one is out. ShackPicker's group rows (twenty tents, any colour each) use it.
+    // the first of these pools with a free item; the spawned item, or null when every one is out
     public GameObject SpawnFirstFree(int[] idx)
     {
         if (idx == null || idx.Length == 0 || pools == null) return null;
@@ -114,8 +101,8 @@ public class ShackSpawner : UdonSharpBehaviour
         var g = pool.TryToSpawn();
         if (g == null)
         {
-            // none free: the farthest one nobody holds comes here as it is (still spawned: no Return / TryToSpawn in one
-            // frame, which deactivated it before its ejected tape or its switched-off light could serialize)
+            // none free: the farthest one nobody holds comes here still spawned (a Return + TryToSpawn in one frame would
+            // deactivate it before its ejected tape or switched-off light could serialize)
             g = Farthest(pool);
             if (g == null) { Debug.Log("[Shack] " + pool.name + ": every one is held"); return null; }
             OwnItem(g);
@@ -209,7 +196,7 @@ public class ShackSpawner : UdonSharpBehaviour
                 var tp = g.GetComponent<CassetteTape>();
                 if (tp != null && tp.InBox() >= 0) continue;   // in a boombox: it comes back when ejected
                 var tb = g.GetComponent<TentPart>();
-                if (tb != null && tb.tent != null && tb.tent.placed) continue;   // Cor 12-04: a pitched tent stays up (its bag is out)
+                if (tb != null && tb.tent != null && tb.tent.placed) continue;   // a pitched tent stays up
                 if (!owner) { if (!Networking.IsOwner(pool.gameObject)) Networking.SetOwner(me, pool.gameObject); owner = true; }
                 OwnItem(g);
                 bool needSyncDelay = false;
@@ -264,7 +251,7 @@ public class ShackSpawner : UdonSharpBehaviour
         return best;
     }
 
-    // 12-06 ItemSync: the item's driver (ItemSync) or, without one, VRChat ownership
+    // the item's ItemSync or, without one, VRChat ownership
     void OwnItem(GameObject g)
     {
         var s = g.GetComponent<ItemSync>();

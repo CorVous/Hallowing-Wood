@@ -6,15 +6,7 @@ using VRC.SDK3.Components;
 using VRCLightVolumes;
 using Object = UnityEngine.Object;
 
-// Cor 12-12 (after the admin-free upload): "remove the lantern that comes with the tent ... make it so that any lantern
-// can be hung in the tent". Applied IN PLACE to the open scene; does not save it. Idempotent.
-//   Tent lanterns  each kit's own lantern (TentPart kind 9) leaves the kit's parallel part lists (homeParts, homePos,
-//                  homeRot, homeKinematic, kitPos, kitRot), its point light leaves CampLights.lights (+ baseIntensity,
-//                  alwaysOn) and the LightVolumeManager, its ItemSync leaves its chunk, then it is deleted. Any other
-//                  scene reference to it is logged (none expected).
-//   Hooks          CampLights.tents = every TentManager (CampLantern.OnDrop hangs a camp lantern on a standing tent's hook).
-//   Mugs           Audit (): the mugs' pickup/body/sync setup, odd ones out logged, for "one mug that doesn't adhere to
-//                  physics when all the rest do".
+// Cor 12-12 (after the admin-free upload): "remove the lantern that comes with the tent ...
 public static class R12Tent
 {
     static List<string> log;

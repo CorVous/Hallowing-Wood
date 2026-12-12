@@ -14,41 +14,7 @@ using VRCLightVolumes;
 using Object = UnityEngine.Object;
 
 // Round 27 (Cor 12-03): "can we have different colors of tent as well?" -> the pitchable camping tent, in five colours,
-// each spawnable from the shack's one supply board like the sleeping bags. Edits the open scene
-// (Assets/Campsite/TestForestVRC.unity) in place; idempotent; does not save. Needs the r27 TentManager.cs / TentPart.cs
-// compiled first (new fields pool, kitSpot, kitPos, kitRot, kitOut, resetN).
-//  Restore  R9Stage deleted the pitchable kit (TentKit, 208 objects). If the scene has no tent kit, Apply copies the last
-//           scene that had it (git 96b168a, or the file given as oldScene) to Assets/_r27tmp/old.unity, opens it
-//           additively, re-points the kit's references into that scene to the open scene's objects by hierarchy path
-//           (FireManager, Light Volume Manager; the axe and the fire rocks moved into the shack's pools, so the hammer
-//           lists are rebuilt below), moves TentKit into the open scene, closes the old scene unsaved and deletes the
-//           temp folder.
-//  Colours  TentKits/TentKit_Green, _Orange, _Blue, _Red, _Tan: the restored kit and four copies, each a complete kit (its
-//           own TentManager "Tent_<colour>", bag, poles, stakes, mallet, lantern, grab tabs). The canvas (body, door,
-//           sheet strips), the roll and the bag get per-colour copies of cf_tent2_body / _roll / _fly_tile (Prop Fade,
-//           Generated/TentColours); poles, stakes, webbing and the floor stay as they were.
-//  Shack    each colour is a one-item VRCObjectPool (Supply/CampKit/TentPools/Tent_<Colour>: the bag; the Tent prefix keeps R9PoolCounts off it) on Supply/Spawner with
-//           a spot outside past the kit counter (Supply/CampKit/TentSpots, two rows on the ground, clear of colliders),
-//           and a row on the one board (R9OneBoard.Apply rebuilds it), with a colour dot, moved up after the sleeping
-//           bags. The bag comes out at the spot; TentManager (r27) lays the other parts out beside it and packs them
-//           away (hidden, parked under the spot) when the bag goes back. In the scene every kit starts packed: the bag
-//           inactive, the parts kinematic under the spot, the lantern's light off.
-//  Wiring   CampCounselor.tents (Reset all tents), CampLights.lights / baseIntensity / alwaysOn (the lanterns' point
-//           lights, base 10 as before; not lampLights: CampLights would switch a packed lantern's light back on under
-//           the ground), Light Volume Manager point lights (+ registry order), hammer lists (every tent mallet, the
-//           pooled axe blades and fire rocks), sfx = the fire kit's FireManager. No nulls left in any of those arrays.
-//  Round 30 (Cor 12-03: "20 of literally everything spawnable", "the items that aren't spawned shouldn't be able to do any
-//           network pull"): twenty kits TentKit_01..20 instead of one per colour (the five colour kits become 01..05 in
-//           place: renamed, every reference kept; 06..20 are copies of 01). Each kit is any colour at run time:
-//           TentManager.SetColour (the board's Take, after ShackSpawner.SpawnFirstFree) swaps the coloured slots this patch
-//           lists (colourRenderers / colourSlots / colourFamily, every slot on a cf_tent2_body / _roll / _fly_tile
-//           material) to bodyMats / rollMats / sackMats[colour]; in the scene every kit is Green. Pools Tent_01..20 (one
-//           bag each; the colour pools are renamed), on the five spots round robin (kit i at spot i % 5; the shack hands
-//           out the first free kit, so the first five out land on five different spots). Packed kits are dormant: in
-//           the scene every part but the bag (itself inactive in its pool), the grab tabs, vis and solid are inactive;
-//           the TentManager stays enabled and puts itself to sleep a couple of seconds after load (TentManager r30).
-//           The per-colour board rows are gone: R9TentPicker makes the one Tent row from the Tent_NN pools.
-// Every step goes to the log file given to Apply(logPath).
+// each spawnable from the shack's one supply board like the sleeping bags.
 public static class R9Tents
 {
     public const string DefaultLog = "D:/VRChat Worlds/Campsite/mech/r30tents/R9Tents_log.txt";
@@ -173,7 +139,6 @@ public static class R9Tents
     static void Push(UdonSharpBehaviour b) { if (b == null) return; UdonSharpEditorUtility.CopyProxyToUdon(b); EditorUtility.SetDirty(b); }
     internal static Color Hex(int rgb) => new Color(((rgb >> 16) & 255) / 255f, ((rgb >> 8) & 255) / 255f, (rgb & 255) / 255f, 1f);
 
-    // ================================================================================================================ kits
     static List<GameObject> Kits(Scene main, string oldScene)
     {
         var container = RootIn(main, "TentKits");
@@ -292,7 +257,6 @@ public static class R9Tents
         return idx >= 0 && idx < mcs.Length ? mcs[idx] : null;
     }
 
-    // ================================================================================================================ colour
     static Material ColourMat(string family, int k, Color c)
     {
         if (!AssetDatabase.IsValidFolder(MatDir)) AssetDatabase.CreateFolder(GenDir, "TentColours");
@@ -358,7 +322,6 @@ public static class R9Tents
         log.Add($"{kit.name}: {Colours[k].name} canvas #{Colours[k].hex:X6} in the scene, {n} renderers re-pointed");
     }
 
-    // ================================================================================================================ spots
     // two rows on the ground past the kit counter (3 + 2 spots, 2.1 m apart, 1.6 m between rows), pushed further out
     // while anything solid is in a spot's footprint; kept once made. r30: still five (named by the r27 colours); the
     // twenty kits share them round robin
@@ -429,7 +392,6 @@ public static class R9Tents
         return outv;
     }
 
-    // ================================================================================================================ pool
     static VRCObjectPool Pool(Transform campKit, GameObject kit, int k)
     {
         var tm = kit.GetComponentInChildren<TentManager>(true);
@@ -451,7 +413,6 @@ public static class R9Tents
         return pool;
     }
 
-    // ================================================================================================================ fields
     static void Configure(GameObject kit, int k, VRCObjectPool pool, Transform spot)
     {
         var tm = kit.GetComponentInChildren<TentManager>(true);
@@ -532,7 +493,6 @@ public static class R9Tents
         log.Add($"hammers: {mallets.Count} tent mallets + {axes} axe blade(s) + {extraH.Count - axes} fire rocks on every tent (own mallet first)");
     }
 
-    // ================================================================================================================ wiring
     static void Counselor(List<GameObject> kits)
     {
         var cc = Object.FindObjectsOfType<CampCounselor>(true).FirstOrDefault();
@@ -604,7 +564,6 @@ public static class R9Tents
         log.Add($"light volumes: point lights {before} -> {list.Count} ({added} tent lanterns), registry order {(sync != null ? "resynced" : "set by hand")}");
     }
 
-    // ================================================================================================================ shack
     static void AddPools(ShackSpawner sp, List<VRCObjectPool> pools)
     {
         Pull(sp);
@@ -675,7 +634,6 @@ public static class R9Tents
             log.Add($"references: {kv.Key} -> kits {string.Join(",", kv.Value)}{(kv.Value.Count < kits.Count ? "  (NOT all twenty: check)" : "")}");
     }
 
-    // ================================================================================================================ load
     static void Counts(List<GameObject> kits)
     {
         int sync = 0, ub = 0, manual = 0, pickups = 0, lights = 0, objs = 0;

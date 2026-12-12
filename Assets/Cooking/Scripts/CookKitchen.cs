@@ -3,15 +3,9 @@ using UnityEngine;
 using VRC.SDKBase;
 using VRC.Udon.Common.Interfaces;
 
-// Shared lookups for cooking: the fire, every vessel and food, and where things stack.
-// No synced state of its own. With `demo` on it also runs a scripted demo on the master once two players
-// are in, and every client logs what it sees, so two clients' logs can be compared.
-// Heat: in the campsite world `campfires` holds the campfire kit's fire pool (fires appear wherever tinder is lit)
-// and heat comes from whichever of them is burning; the cooking test scene leaves it empty and uses the fixed `fire`.
-// Round 9 (Cor's 12-03 notes): every lookup skips empty slots in `vessels` / `foods` (a dish removed from the scene
-// leaves a hole until the arrays are rebuilt); #19 on the cutting board food lies on the board's top (bits never
-// pile, a piece only sits on another it is right on top of); #21 diced bits on a bread slice spread over it in one thin
-// layer; #17 noodle cups: BowlUnder, CountIn, SpillContents.
+// Shared lookups for cooking: heat, every vessel and food, and where things stack. No synced state.
+// Heat comes from the lit `campfires`; the cooking test scene leaves them empty and uses the fixed `fire`.
+// With `demo` on (test builds) the master runs a scripted demo and every client logs its state.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class CookKitchen : UdonSharpBehaviour
 {
@@ -26,12 +20,8 @@ public class CookKitchen : UdonSharpBehaviour
 
     float logT, demoT; int demoStep;
 
-    // ---- r31 (Cor 12-04: "once the cooking ingredients spawn, I kind of lag the hell out"): with 20 of everything the
-    // shack holds ~1,500 foods and ~200 dishes, nearly all switched off in their pools. Every lookup used to walk the
-    // whole of `foods` / `vessels` (several times a frame for each food or pot that is out). Now each food and dish
-    // tells the kitchen when it comes on and goes off (OnEnable / OnDisable, on every client), and the lookups walk
-    // only those: `live` / `vlive` hold their indices into `foods` / `vessels`. Indices themselves (vesselIdx, baseIdx,
-    // synced) still point into the full arrays.
+    // Indices of the foods / vessels that are active (they report in OnEnable / OnDisable); lookups walk only these.
+    // Synced indices (vesselIdx, baseIdx) still point into the full arrays.
     [HideInInspector] public int[] live;
     [HideInInspector] public int liveN;
     [HideInInspector] public int[] vlive;
@@ -63,11 +53,7 @@ public class CookKitchen : UdonSharpBehaviour
         for (int k = 0; k < vliveN; k++) if (vlive[k] == i) { vliveN--; vlive[k] = vlive[vliveN]; return; }
     }
 
-    // ---- r31b (Cor 12-04: "Should probably optimize the food in general"): asking every campfire of the pool for its heat
-    // (an Udon call each, lit or not) was done for every food and pan that is out. Four times a second the kitchen
-    // notes which fires are lit (`litFires`, `litN`) and whether there is any heat anywhere (`anyHeat`); HeatAt and
-    // OnCoals ask only those, and a food or pan with no heat anywhere asks nothing. A fire that just caught is felt at
-    // most a quarter second later; one that went out gives no heat at once (Campfire.HeatAt checks `lit` itself).
+    // Four times a second: which campfires are lit, and whether there is heat anywhere. HeatAt / OnCoals ask only those.
     [HideInInspector] public bool anyHeat = true;
     Campfire[] litFires; int litN;
 
@@ -100,7 +86,7 @@ public class CookKitchen : UdonSharpBehaviour
         {
             float h = 0f;
             if (litFires == null) { for (int i = 0; i < campfires.Length; i++) if (campfires[i] != null) h = Mathf.Max(h, campfires[i].HeatAt(p)); }
-            else for (int i = 0; i < litN; i++) h = Mathf.Max(h, litFires[i].HeatAt(p));   // r31b: only the lit ones
+            else for (int i = 0; i < litN; i++) h = Mathf.Max(h, litFires[i].HeatAt(p));
             return h;
         }
         if (Mathf.Abs(p.y - fire.position.y) > 0.6f) return 0f;
@@ -115,7 +101,7 @@ public class CookKitchen : UdonSharpBehaviour
     {
         if (campfires != null && campfires.Length > 0)
         {
-            int n = litFires == null ? campfires.Length : litN;   // r31b: only the lit ones
+            int n = litFires == null ? campfires.Length : litN;
             for (int i = 0; i < n; i++)
             {
                 Campfire c = litFires == null ? campfires[i] : litFires[i];
@@ -164,7 +150,7 @@ public class CookKitchen : UdonSharpBehaviour
             float d = Mathf.Sqrt((p.x - q.x) * (p.x - q.x) + (p.z - q.z) * (p.z - q.z));
             if (v.halfSize.x > 0f)
             {
-                // the cutting board: anywhere over its whole top (round 6: food at the board's ends did not land on it)
+                // the cutting board: anywhere over its whole top
                 Vector3 lp = v.transform.InverseTransformPoint(p);
                 if (Mathf.Abs(lp.x) >= v.halfSize.x + extra || Mathf.Abs(lp.z) >= v.halfSize.y + extra) continue;
                 d = Mathf.Min(d, v.innerRadius);
@@ -220,7 +206,6 @@ public class CookKitchen : UdonSharpBehaviour
         return -1;
     }
 
-    // ---- sandwiches (Cor 12-02 round 6 #13) ------------------------------------------------------------------------
     // the bread slice a food let go at its position lands on: a slice that is not itself on another slice, under it
     public CookFood BaseFor(CookFood f, float extra)
     {
@@ -246,7 +231,7 @@ public class CookKitchen : UdonSharpBehaviour
     }
 
     // height above the slice's top where a food dropped at xz (the slice's frame) sits: on whatever is stacked there.
-    // Diced bits spread over the whole slice in a thin layer (#21): they count 4 mm, wherever they were dropped.
+    // Diced bits spread over the whole slice in a thin layer: they count 4 mm, wherever they were dropped.
     public float StackHeight(int baseI, CookFood self, Vector2 xz)
     {
         if (baseI < 0 || baseI >= foods.Length || foods[baseI] == null) return 0f;
@@ -262,7 +247,6 @@ public class CookKitchen : UdonSharpBehaviour
         return h;
     }
 
-    // ---- the cutting board (round 6 #14) ---------------------------------------------------------------------------
     // the board whose top `p` is at (within its footprint, from `below` under the top to `above` over it), or null
     public CookVessel BoardUnder(Vector3 p, float below, float above)
     {
@@ -294,25 +278,9 @@ public class CookKitchen : UdonSharpBehaviour
         return best;
     }
 
-    public CookFood FoodNear(Vector3 p, float r)
-    {
-        CookFood best = null; float bd = r;
-        for (int j = 0; j < liveN; j++)
-        {
-            CookFood f = foods[live[j]];
-            if (f == null) continue;
-            float d = Vector3.Distance(p, f.transform.position + Vector3.up * 0.02f);
-            if (d < bd) { bd = d; best = f; }
-        }
-        return best;
-    }
-
-    // height above the vessel surface where a piled food dropped at xz should sit. On the cutting board (#19: pieces
-    // and bits "snap above it and pop upward") food lies on the board's top: diced bits never pile and are never piled
-    // on, and a piece only sits on another piece it is dropped right on top of (3 cm), not on everything within 7 cm.
-    // r33: `floor` is the height (dish space) the caller lays the food at when nothing is under it (the dish's curved
-    // floor or the rice ball right there, CookVessel.SurfaceAt); diced bits spread in the dish are a layer the food lies
-    // on (Cor 12-04: food sensibly placed; before, a piece sat inside the spread bits at the dish's middle)
+    // height above `floor` (dish space: the dish's floor or rice ball right there) where a piled food dropped at xz sits.
+    // On the cutting board diced bits never pile and a piece only sits on one right under it (3 cm, else 7 cm);
+    // spread bits in a dish are a layer the food lies on.
     public float PileHeight(int vessel, CookFood self, Vector2 xz, float floor)
     {
         if (vessel < 0 || vessel >= vessels.Length || vessels[vessel] == null) return 0f;
@@ -344,7 +312,6 @@ public class CookKitchen : UdonSharpBehaviour
         return n;
     }
 
-    // ---- noodle cups (#17) -----------------------------------------------------------------------------------------
     public int CountIn(int vessel)
     {
         int n = 0;
@@ -367,7 +334,7 @@ public class CookKitchen : UdonSharpBehaviour
         return best;
     }
 
-    // the open dry cup under the cooking pot's lip `p` (ramen round 2)
+    // the open dry cup under the cooking pot's lip `p`
     public CookVessel CupUnder(Vector3 p)
     {
         CookVessel best = null; float bd = 999f;
@@ -395,8 +362,8 @@ public class CookKitchen : UdonSharpBehaviour
         if (from == null || to == null) return;
         int fi = IndexOfVessel(from);
         if (fi < 0) return;
-        // r25b: the rice goes in first (the food lands on it, not under it: `pendingRice` lifts it while the AddRice
-        // events are on their way to the dish's owner), and stays in `from` when `to` takes no rice
+        // the rice counts first (`pendingRice` lifts the food while the AddRice events travel to the dish's owner),
+        // and stays in `from` when `to` takes no rice
         int addRice = from.rice > 0 && to.TakesRice() ? Mathf.Min(from.rice, Mathf.Max(0, to.riceMax - to.rice)) : 0;
         to.pendingRice = addRice;
         int k = 0;
@@ -415,18 +382,14 @@ public class CookKitchen : UdonSharpBehaviour
         Debug.Log("[Cook] served " + k + " from " + from.name + " into " + to.name);
     }
 
-    // was Update (r10, 12-06): only the demo used it; it runs per frame only in demo exports
+    // demo builds only: per-frame state log and the scripted demo (uses foods 0, 1 and 3)
     public void _DemoFrame()
     {
         if (!demo) return;
         SendCustomEventDelayedFrames(nameof(_DemoFrame), 1);
-        // r31: the state log (every food and dish, every 5 s) only with the demo: with 20 of everything it was ~450
-        // Debug.Log lines every 5 s on every client
-        if (!demo) return;
         logT += Time.deltaTime;
         if (logT > logEvery) { logT = 0f; LogState(); }
-        // the demo uses foods 0, 1 and 3 (the kit itself has no food now: it is the picnic table's or the test table's)
-        if (demo && foods.Length >= 4 && Networking.IsMaster && VRCPlayerApi.GetPlayerCount() >= 2) { demoT += Time.deltaTime; RunDemo(); }
+        if (foods.Length >= 4 && Networking.IsMaster && VRCPlayerApi.GetPlayerCount() >= 2) { demoT += Time.deltaTime; RunDemo(); }
     }
 
     void RunDemo()
@@ -434,7 +397,7 @@ public class CookKitchen : UdonSharpBehaviour
         if (demoStep == 0 && demoT > 10f)
         {
             Debug.Log("[Cook] demo start");
-            // campsite world: if a fire is burning (-fireDemo lights one), put the skillet on it first
+            // if a fire is burning, put the skillet on it first
             if (campfires != null)
                 for (int i = 0; i < campfires.Length; i++)
                     if (campfires[i] != null && campfires[i].lit)

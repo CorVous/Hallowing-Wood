@@ -11,31 +11,7 @@ using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
 // Round 31 (Cor's VR test 12-03, 26:15): "the camp counselor should be able to click on the chalkboard so that they can
-// write text on it". Edits the open scene (Assets/Campsite/TestForestVRC.unity) in place; idempotent; does not save.
-// Needs CampChalkboard (new U#, Assets/Counselor/Scripts/CampChalkboard.asset) and the r31 CampCounselor compiled.
-//   Board    the camp's standing chalkboard (Poly Haven "Standing Chalkboard 01", CC0, already in
-//            Assets/Campsite/Scans) was taken out of camp by R9Stage (round 20), so the scene has none. It comes back
-//            as StageCamp/Chalkboard at its old spot (world x -85.6, z 0.8, on the ground), turned to face the camp's
-//            picnic table; if something stands there it moves to the nearest clear spot within 3 m. Once it exists the
-//            patch never moves it again (move it by hand freely). Same model, materials and size (1.6 m tall) as before.
-//   Writing  each slate face (found from the model's board triangles: the A-frame has two) gets a world-space canvas
-//            just in front of it with one uGUI InputField over the whole slate, white chalk-coloured Lato (no
-//            handwriting font in the project), best-fit size, top-left. onEndEdit -> CampChalkboard._EndEdit, which
-//            syncs the text (Manual, 300 letters at most) for everyone.
-//   Who      the faces' laser colliders join CampCounselor.staffColliders (on only on counselors' clients), so only a
-//            counselor's laser can click the board and open VRChat's keyboard; everyone reads it.
-// r33 #11 (Cor's VR test 12-04, 30:13: "the chalkboard doesn't look right at all ... a handwritten font"): the writing
-//            floated in the air, upright through the middle of the A-frame (frames 121-123: "hello" above the board).
-//            The slate search took every material with "board" in its name, and "standing_chalkBOARD_01_frame" has
-//            it too, so the frame's triangles joined the slates: the face came out vertical, the whole board's height.
-//            Now only the "_board" material counts, and only triangles on the outside of each leaf (the inner sides of
-//            the A are skipped): each face lies on its slate, tilted with it (about 12 degrees), 0.82 x 1.2 m. The chalk
-//            is Caveat SemiBold (OFL, the cassette labels' hand, Assets/Counselor/Fonts) in chalk white, a little bigger.
-// r33 #14 (2:10, "the camp counselor can move the chalkboard"): the faces now live under the model, and the model is a
-//            counselor-only pickup (ChalkboardGrab, new U#: Assets/Counselor/Scripts/ChalkboardGrab.asset): a kinematic
-//            Rigidbody, a VRCPickup (auto hold) and a VRCObjectSync; the grab collider is a bar along the top of the
-//            frame on the Pickup layer and a CampCounselor staff collider (only counselors can reach it). Let go, the
-//            board stands back up on the ground where it was dropped. The faces' canvases go to layer 17 Walkthrough.
+// write text on it".
 public static class R9Chalkboard
 {
     const string ScriptDir = "Assets/Counselor/Scripts/";

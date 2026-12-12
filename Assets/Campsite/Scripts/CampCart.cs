@@ -3,32 +3,12 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// The camp's wooden hand cart (Cor 12-03: "use the wooden hand cart and add a seat to it, make it so that someone can grab
-// the handle to roll it around"). This behaviour sits on the cart's handle, a pickup of its own beside the cart (never a
-// child of it: the cart follows the handle, so a child would chase itself). Placed and wired by R6Cart (editor).
-//
-// While someone holds the handle, their client drives the cart, kinematically, every frame:
-//  - the handle's height lifts the shafts: the cart turns about its axle until the crossbar is at the hand's height
-//    (between its rest and maxLift degrees above it);
-//  - the axle is towed: it moves straight toward the hand until it is the crossbar's reach behind it (a trailer on a
-//    hitch: the wheels never slide sideways), so the cart swings round behind the puller;
-//  - each wheel sits on the ground under it (terrain, roads, floors, rocks), the axle tilts with the ground across;
-//  - a step that is too high, a side slope too steep, water deeper than wading or a wall in the way stops it there;
-//    the hand pulling more than dropDistance away from the crossbar lets go.
-// Let go, the shafts settle back down onto the ground (their tips rest on it, as the model does). The pose is synced
-// (manual, a few times a second while it moves), others ease toward it; a rider in the seat (CampCartSeat, a station on
-// the cart) rides along. The cart's body collider is a trigger while it is pulled or ridden, solid at rest. The handle has
-// only a trigger collider, so it never drags on anything (and HeldGhost / PickupGroundWatch leave it alone).
-// Wheels turn by the distance each hub rolled, on every client.
-// Round 33 (Cor 12-04, for the 6 PM event; set up by R9CartRig / R9CartFleet):
-//  - the grab bar sits at the shaft tips (gripLocal), invisible (the handle and the seats carry an empty renderer so
-//    VRChat draws no highlight box);
-//  - up to four seats (CampCartSeat, each a station): `seats` are counted, the body stays a trigger while anyone rides;
-//    `riders` (every seat's enter point) are kept upright while the cart moves;
-//  - cargo: when the pull starts, the puller's client takes the pickups lying in the bed (OverlapBox on `bed`, once):
-//    VRCObjectSync items and loose wood (WoodPiece, its own light sync), at most maxCarry, none that someone holds. It
-//    owns them, holds them kinematic where they lay relative to the cart while it moves (and while the shafts settle),
-//    then lets them go (physics back on). One a player grabs meanwhile is let go at once. Nothing runs while idle.
+// The camp's wooden hand cart. Sits on the cart's handle, a pickup beside the cart (never a child: the cart follows it).
+// The holder's client drives the cart kinematically every frame: the hand's height lifts the shafts about the axle, the
+// axle is towed toward the hand like a trailer, each wheel sits on the ground, and too high a step, too steep a side
+// slope, deep water or a wall stops it. Let go, the shafts settle onto the ground. Pose is manual-synced; others ease
+// toward it. Riders sit in CampCartSeat stations. When a pull starts, the puller takes the unheld items in the bed
+// (at most maxCarry) and holds them kinematic in place until the cart settles.
 [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
 public class CampCart : UdonSharpBehaviour
 {
@@ -36,12 +16,12 @@ public class CampCart : UdonSharpBehaviour
     public Collider body;                   // the cart's own solid box
     public Transform wheelL, wheelR;
     public Transform rider;                 // the seat's station enter point: kept upright (yaw only) while the bed tilts, for comfort in VR
-    public Transform[] riders;              // r33: every seat's enter point (rider is riders[0])
-    public CampCartSeat[] seats;            // r33: the seats; SeatChanged counts who sits in them
-    public Transform bed;                   // r33: the bed's floor frame (origin on the planks' middle, +Y out of them)
+    public Transform[] riders;              // every seat's enter point (rider is riders[0])
+    public CampCartSeat[] seats;            // the seats; SeatChanged counts who sits in them
+    public Transform bed;                   // the bed's floor frame (origin on the planks' middle, +Y out of them)
     public Vector3 bedBoxCenter = new Vector3(0f, 0.33f, 0f);   // the cargo box, in bed space
     public Vector3 bedBoxHalf = new Vector3(0.41f, 0.33f, 0.81f);
-    public int maxCarry = 10;   // r35: 24 carried logs at 4 Hz each came close to a player's network budget
+    public int maxCarry = 10;   // more carried items at once strains the puller's network budget
     public LayerMask carryMask = ~((1 << 9) | (1 << 10));       // all but the players
     public Vector3 wheelAxis = Vector3.right;   // the axle, in the wheels' parent space
     public float wheelRadius = 0.34f;
@@ -71,7 +51,7 @@ public class CampCart : UdonSharpBehaviour
     float curGL, curGR; bool haveGround;   // the ground under each wheel, last step
     Vector3 lastHubL, lastHubR;
     RaycastHit[] hits;
-    // r33 cargo (the puller's client only)
+    // cargo (the puller's client only)
     Rigidbody cartRb;
     Rigidbody[] carryRb; Transform[] carryT; VRC_Pickup[] carryPk; WoodPiece[] carryWood; ItemSync[] carrySync; bool[] carryKin;
     Vector3[] carryPos; Quaternion[] carryRot;
@@ -86,8 +66,7 @@ public class CampCart : UdonSharpBehaviour
         carryRb = new Rigidbody[maxCarry]; carryT = new Transform[maxCarry]; carryPk = new VRC_Pickup[maxCarry];
         carryWood = new WoodPiece[maxCarry]; carrySync = new ItemSync[maxCarry]; carryKin = new bool[maxCarry]; carryPos = new Vector3[maxCarry]; carryRot = new Quaternion[maxCarry];
         if (cart != null) cartRb = cart.GetComponent<Rigidbody>();
-        // r25b #10: only seed the pose from the scene when no synced pose has come in yet (a late joiner's first
-        // OnDeserialization can run before Start: it must not be overwritten with the spawn pose)
+        // a late joiner's first OnDeserialization can run before Start: don't overwrite that pose with the spawn pose
         if (!gotSync) { sPos = cart.position; sRot = cart.rotation; }
         if (wheelL != null) lastHubL = wheelL.position;
         if (wheelR != null) lastHubR = wheelR.position;
@@ -135,7 +114,7 @@ public class CampCart : UdonSharpBehaviour
     public void SeatChanged(bool sitting, VRCPlayerApi player)
     {
         Init();
-        // r33: count the riders (several seats); without a seat list, count up and down
+        // count the riders (several seats); without a seat list, count up and down
         if (seats != null && seats.Length > 0)
         {
             int n = 0;
@@ -380,14 +359,13 @@ public class CampCart : UdonSharpBehaviour
         if (body.isTrigger != ghost) body.isTrigger = ghost;
     }
 
-    // ---- r33 cargo: the pickups lying in the bed ride along while it is pulled -------------------------------------
+    // ---- cargo: the pickups lying in the bed ride along while it is pulled -------------------------------------
     // once, when the pull starts: what lies in the bed now (not held, at most maxCarry) becomes ours and kinematic
     void CollectCarried()
     {
         if (carryN > 0 || bed == null || carryT == null || maxCarry <= 0) return;   // still carrying from a quick re-grab: keep that
         Collider[] cs = Physics.OverlapBox(bed.TransformPoint(bedBoxCenter), bedBoxHalf, bed.rotation, carryMask, QueryTriggerInteraction.Ignore);
         if (cs == null) return;
-        VRCPlayerApi me = Networking.LocalPlayer;
         for (int i = 0; i < cs.Length && carryN < maxCarry; i++)
         {
             Collider c = cs[i];
@@ -402,7 +380,7 @@ public class CampCart : UdonSharpBehaviour
             VRC_Pickup pk = (VRC_Pickup)go.GetComponent(typeof(VRC_Pickup));
             if (pk != null && pk.IsHeld) continue;
             WoodPiece w = go.GetComponent<WoodPiece>();
-            ItemSync isy = go.GetComponent<ItemSync>();   // 12-06: items sync through ItemSync
+            ItemSync isy = go.GetComponent<ItemSync>();
             if (w == null && isy == null) continue;
             if (isy != null && isy.held) continue;
             if (w != null && (w.Held || !w.isLive || w.isSplit || w.stuckAxe != null)) continue;
@@ -431,7 +409,7 @@ public class CampCart : UdonSharpBehaviour
             Transform t = carryT[i];
             if (t == null) continue;
             VRC_Pickup pk = carryPk[i];
-            WoodPiece cw = carryWood[i];   // r10: firewood is driven by its chunk-synced `who`, not object ownership
+            WoodPiece cw = carryWood[i];   // firewood's driver is its ItemSync, not object ownership
             ItemSync cs = carrySync[i];
             bool mine = cw != null ? cw.Mine() : (cs != null ? cs.Mine() : Networking.IsOwner(t.gameObject));
             if ((pk != null && pk.IsHeld) || !mine) { LetGo(i); continue; }   // someone took it
@@ -491,9 +469,8 @@ public class CampCart : UdonSharpBehaviour
         return best;
     }
 
-    // r25b #11: the way the cart heads, from the axle (cart.right: the shafts' lift turns about it, so it never
-    // changes it). Flattening cart.forward instead leaks a little yaw when the axle is tilted across a slope and the
-    // shafts are lifted (atan(sin roll * tan lift)), and rebuilding the pose from it every frame spun the cart.
+    // the way the cart heads, from the axle (the shafts' lift turns about it); flattening cart.forward instead leaks
+    // yaw on a side slope with the shafts lifted, which spun the cart over frames
     Vector3 Heading() { return Flat(Vector3.Cross(cart.right, Vector3.up)); }
 
     Vector3 Flat(Vector3 v)

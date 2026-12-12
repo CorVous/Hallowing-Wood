@@ -5,16 +5,8 @@ using VRC.SDK3.Components;
 using VRC.SDKBase;
 using VRC.Udon.Common.Interfaces;
 
-// 32 trash pieces and their synced state: where each lies, which trash can it is in, or whose hand holds it. Only the
-// owner writes; anyone who moves a piece applies it at once on their side and sends the change to the owner, who syncs
-// the chunk. Nothing is sent while trash lies still, and a chunk sends about 1 KB when one of its pieces changes. Late
-// joiners get it all, including pieces in someone's hand.
-// r31: a piece in a trash can is shown packed inside it (parented to the can, collider and pickup off, so it rides with
-// the can and can't be taken out). While it is in a can its synced pose is in the can's own space. A camp counselor's
-// "Empty the trash cans" asks each chunk's owner (NetEmpty) to put its canned pieces back where they lay at the start.
-// r33 #7 (Cor 12-04, 4:17: "empty the trash can while deleting the trash ... a specific trash can, not just any"):
-// NetEmptyCan(can) takes one can's pieces out of the world for good (state 200, as burnt-up cardboard: hidden, for
-// everyone, late joiners too). NetEmpty stays for old wiring but nothing calls it now.
+// 32 trash pieces and their synced state: on the ground, packed in a can (pose in the can's space), held (pose in the
+// holder's hand) or gone. Only the owner writes; others apply a change locally and send it to the owner (NetSet).
 [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
 public class LitterChunk : UdonSharpBehaviour
 {
@@ -28,7 +20,7 @@ public class LitterChunk : UdonSharpBehaviour
     [UdonSynced] public Quaternion[] rot;
     [UdonSynced] public byte[] fall;         // 1: just let go / shaken out at pos, let it fall (the final pose follows)
     [UdonSynced] public int[] who;           // player id of the holder while held
-    public Vector3[] homePos;                // where each piece lay in the scene (set by R9TrashCans): emptied cans send it back there
+    public Vector3[] homePos;                // where each piece lay in the scene: NetEmpty sends it back there
     public Quaternion[] homeRot;
 
     Rigidbody[] rbs;
@@ -65,7 +57,7 @@ public class LitterChunk : UdonSharpBehaviour
     // the can a state means (st = can + 1), or -1
     int CanOf(int s) { return s >= 1 && manager.bags != null && s <= manager.bags.Length ? s - 1 : -1; }
 
-    // ---- packed in a can ------------------------------------------------------------------------------------------
+    // packed in a can
     // how much a piece shrinks to fit the can (its longest side at most `fit`; never grows)
     public float PackFactor(int i, float fit)
     {
@@ -137,7 +129,7 @@ public class LitterChunk : UdonSharpBehaviour
         Debug.Log("[Litter] chunk " + baseId / Mathf.Max(items.Length, 1) + ": " + n + " piece(s) out of the cans, back where they lay");
     }
 
-    // r33: does this chunk hold pieces in can `can`?
+    // does this chunk hold pieces in can `can`?
     public bool HasIn(int can)
     {
         if (st == null) return false;
@@ -145,7 +137,7 @@ public class LitterChunk : UdonSharpBehaviour
         return false;
     }
 
-    // r33: the owner takes one can's pieces away: gone for good (state 200, hidden), for everyone
+    // the owner takes one can's pieces away: gone for good (state Gone, hidden), for everyone
     [NetworkCallable]
     public void NetEmptyCan(int can)
     {
@@ -165,7 +157,7 @@ public class LitterChunk : UdonSharpBehaviour
         Debug.Log("[Litter] chunk " + baseId / Mathf.Max(items.Length, 1) + ": " + n + " piece(s) emptied out of can " + can + " (gone)");
     }
 
-    public const int Gone = 200;   // out of the world: burnt up (FireManager) or emptied out of a can (r33)
+    public const int Gone = 200;   // out of the world: burnt up (FireManager) or emptied out of a can
 
     // a local change: show it now, and have the owner sync it
     public void Report(int i, int s, Vector3 p, Quaternion r, bool f, int holder)

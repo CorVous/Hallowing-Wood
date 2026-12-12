@@ -6,19 +6,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-// r33 (Cor's 12-04 VOD 7:19-9:17, frames 29-36, and 24:21). Edits the open scene in place; idempotent; does not save.
-//  Rice mound  every dish's "Rice" holder (CookVessel.riceMound) had its rice_mound mesh lying on its side: the FBX keeps
-//              the dome's height on the mesh's Z, and the build scaled it as if Y were up (scale 1, 0.25, 4), so the
-//              rice showed as a thin standing half-disc (the "flat odd wedge" in a bowl). The mesh child is turned so its
-//              dome points up and sized to exactly 0.1 m across and 0.025 m high, base centre on the holder's origin:
-//              CookVessel scales the holder per scoop into a rounded ball (CookVessel.RiceRadius / RiceHeight).
-//  Floors      every bowl / plate / tray (kind 1, 2) gets `floorProfile`: the height of its inside over surfaceY at 8
-//              distances from the middle (0..innerRadius), measured by casting down onto its own meshes (temporary mesh
-//              colliders, removed again). Food and the rice ball are laid on that curve (CookVessel.SurfaceAt).
-//  Spoons      every CookSpoon's clump (the rice on the spoon) is turned upright like the mound and fitted to its spoon's
-//              bowl: 92% of the bowl's length and width, its lower part filling the bowl up to the rim, heaped over it
-//              (Cor: "the whole spoon is taken up by rice"). Bowl measured from the spoon's own mesh around `head`.
-// Run after R9Utensils and R9PoolCounts (so every copy is covered; running it again changes nothing).
+// r33 (Cor's 12-04 VOD 7:19-9:17, frames 29-36, and 24:21).
 public static class R9RiceShapes
 {
     static List<string> log;

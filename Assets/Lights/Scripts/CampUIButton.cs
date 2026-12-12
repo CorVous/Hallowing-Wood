@@ -2,11 +2,8 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// One button on the camp options board (a flat world-space Unity UI canvas, CampLightsSetup.Switch). The uGUI
-// Button's onClick has a persistent listener UdonBehaviour.SendCustomEvent("_Click") set by the editor setup, so the
-// VRChat laser / hand pointer clicks it. Either a switch: _Click sends `eventName` to CampLights (synced there, for
-// everyone), and CampLights shows the state back here (`on`, then _Refresh: the pill's on / off parts are shown or
-// hidden); or a teleport: _Click moves only the local player to `target` (position and facing). Nothing per frame.
+// One uGUI button on the camp options board (its onClick calls _Click): a switch (sends `eventName` to CampLights, which
+// shows the state back via `on` and _Refresh) or a teleport (moves the local player to `target`).
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class CampUIButton : UdonSharpBehaviour
 {

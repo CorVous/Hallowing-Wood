@@ -2,11 +2,8 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// A seat in the hand cart: Interact to sit in the cart (a station that moves with the cart, so the rider goes wherever
-// it is pulled), jump to get out. Tells the cart (CampCart, on the handle) when someone sits or gets out, on every client.
-// Placed and wired by R6Cart (editor); round 33 (R9CartRig): up to four per cart, each knows whether it is taken
-// (`occupied`, from the station events, every client) so the cart counts its riders instead of a single flag. A rider
-// who leaves the instance while seated frees the seat too.
+// A seat in the hand cart (a station that rides with the cart). Tells the cart when someone sits or gets out, on every
+// client; a rider who leaves the instance while seated frees the seat too.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class CampCartSeat : UdonSharpBehaviour
 {

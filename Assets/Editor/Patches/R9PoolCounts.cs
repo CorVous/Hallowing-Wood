@@ -12,33 +12,11 @@ using VRC.SDK3.Components;
 using VRCLightVolumes;
 using Object = UnityEngine.Object;
 
-// Round 29 (Cor 12-03): "can we get like, 20 each" of the items on the supply board. Edits the open scene
-// (Assets/Campsite/TestForestVRC.unity) in place; idempotent (a pool already at its number is left alone, nothing is ever
-// taken out); does not save. Run it after R9OneBoard (and every other patch that adds pools).
-//  Targets  the table below, by pool name (Supply/Spawner's ShackSpawner.pools); "Bags_" and Tape_ pools by prefix (20)
-//         (one of each song); Tent* pools are left as they are; any other pool gets Default. A pool never shrinks.
-//  Copies   each new item is a full working copy of one of the pool's own items (round robin over the pool's originals:
-//         the four bowls, the sauces, the potatoes all stay mixed) together with its hidden dependents: whatever it (or
-//         something under <pool>/hidden pointing back at it) references under <pool>/hidden (cut food pieces, the
-//         matchbox's matches, the kitchen roll's sheets and loose end). Dependents are copied into the same hidden holder,
-//         at the originals' poses (stowed / not alive, as the originals). Every reference inside the copied group points at
-//         the copies; references outside it (FireManager, CookKitchen, SauceBook, CampLights, the hub...) are kept. Names
-//         "<orig> (n)". Items parked at y -50 in a lane per pool under the spawner (inactive in the pool at run time).
-//  Lists    every place the originals are registered gets the copies too: FireManager's parallel fuel arrays together
-//         (the synced wet byte array is sized from fuel at Start), its rocks and water sources; CassetteHub.boxes (each
-//         boombox's id = its index); Light Volumes (onboarded, registry order resynced); then EVERY other MonoBehaviour in
-//         the scene: a top-level array holding an original gets the copies' counterparts (HeldGhost.all, CampLights.lanterns,
-//         CookKitchen.vessels / foods, LitterManager.bags, a pot's buckets, TentManager hammer heads + pickups together...);
-//         an array with same-length siblings that cannot be proven parallel is left alone and logged. A copy's single
-//         reference to another pool's original (the steel's flint, the rice spoon's cooker) goes to the copy with the same
-//         number (steel (3) strikes flint (3)) until FireSteel / CookSpoon take lists (flints / cookers: filled when present).
-//         Then R9Sauce.WireAll() and, if it exists, R9LanternFlame.Apply().
-// Every step goes to the log file given to Apply(logPath).
+// Round 29 (Cor 12-03): "can we get like, 20 each" of the items on the supply board.
 public static class R9PoolCounts
 {
     public const string DefaultLog = "D:/VRChat Worlds/Campsite/mech/r29counts/R9PoolCounts_log.txt";
 
-    // ================================================================================================================ the numbers
     // Cor: change any number here. A pool smaller than its number gets copies; a bigger one is left as it is.
     public const int Default = 20;                                   // a pool not named below
     static readonly Dictionary<string, int> Targets = new Dictionary<string, int> {
@@ -141,7 +119,6 @@ public static class R9PoolCounts
         catch (System.Exception e) { log.Add(what + ": FAILED " + e.Message); Debug.LogException(e); return default; }
     }
 
-    // ================================================================================================================ helpers
     static string First(string s) { if (s == null) return "null"; int i = s.IndexOf('\n'); return i < 0 ? s : s.Substring(0, i) + " ..."; }
     static string PathOf(Transform t) { var s = t.name; for (var p = t.parent; p != null; p = p.parent) s = p.name + "/" + s; return s; }
     static GameObject Root(string name) => EditorSceneManager.GetActiveScene().GetRootGameObjects().FirstOrDefault(r => r.name == name);
@@ -205,7 +182,6 @@ public static class R9PoolCounts
         }
     }
 
-    // ================================================================================================================ copies
     // an item's hidden dependents: what it references under <pool>/hidden, what those reference there, and anything there
     // that references the group (the kitchen roll's loose end points at the roll); top-level children of hidden
     static List<GameObject> Deps(GameObject item, Transform hidden)
@@ -386,7 +362,6 @@ public static class R9PoolCounts
     static IEnumerable<Dictionary<Object, Object>> CopiesOf(Object o) =>
         o != null && groupOf.TryGetValue(o, out int g) ? groupClones[g] : Enumerable.Empty<Dictionary<Object, Object>>();
 
-    // ================================================================================================================ fire manager
     // fuel and its parallel arrays together (each copy's starter / sheet like its original's row); rocks, water sources
     static void Fuel()
     {
@@ -440,7 +415,6 @@ public static class R9PoolCounts
         return l.ToArray();
     }
 
-    // ================================================================================================================ cassette hub
     static void Hub()
     {
         foreach (var hub in Object.FindObjectsOfType<CassetteHub>(true))
@@ -459,7 +433,6 @@ public static class R9PoolCounts
         }
     }
 
-    // ================================================================================================================ sweep
     // owner type -> arrays that always grow together (a row each); owner type -> plain lists (no sibling check)
     static readonly Dictionary<string, string[]> Parallel = new Dictionary<string, string[]> {
         { "CampLights", new[] { "lights", "baseIntensity", "alwaysOn" } },
@@ -580,7 +553,6 @@ public static class R9PoolCounts
         }
     }
 
-    // ================================================================================================================ light volumes
     static void LightVolumes(List<VRCObjectPool> grown)
     {
         var pls = newRoots.Where(g => g != null).SelectMany(g => g.GetComponentsInChildren<PointLightVolumeInstance>(true)).ToList();
@@ -610,7 +582,6 @@ public static class R9PoolCounts
                 + " (the manager draws at most 128 lit at once; pooled ones count only while out and on)");
     }
 
-    // ================================================================================================================ flints, cookers
     // once FireSteel has `Collider[] flints` / CookSpoon `Transform[] cookers`, every one lists them all (originals + copies)
     static void FillAll<T>(string single, string many) where T : UdonSharpBehaviour
     {
@@ -638,7 +609,6 @@ public static class R9PoolCounts
         log.Add($"{typeof(T).Name}.{many}: {n} filled with {vals.Count}");
     }
 
-    // ================================================================================================================ the rest
     static void LightsOff()
     {
         int n = 0;

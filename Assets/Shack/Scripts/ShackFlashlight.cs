@@ -3,24 +3,19 @@ using UnityEngine;
 using VRC.SDKBase;
 using VRCLightVolumes;
 
-// A flashlight from the supply shack (Cor 12-02 round 6 #12): a synced pickup whose Use button switches its beam on and
-// off for everyone. The beam is a VRC Light Volumes spot light child (dynamic, follows the torch, aimed out of the lens);
-// the lens glass shows lit while it is on. Sits on the same GameObject as its VRC Pickup and VRCObjectSync, so its sync
-// mode is Continuous (Manual next to an ObjectSync is not allowed), like CampLantern. Nothing runs per frame.
-// 12-06 ItemSync (Cor: one item sync script, a type script for the rest): the pose and the state ride on the item's ItemSync
-// (s0); _Apply sends a change made here, _ItemNet takes one from another client.
+// A flashlight: a pickup whose Use switches its VRC Light Volumes spot beam and lit lens for everyone (state on
+// ItemSync.s0). While held lit by this player, a shader global thins the near fog lights out to the beam's reach.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class ShackFlashlight : UdonSharpBehaviour
 {
     public GameObject beam;                     // the spot light's GameObject (shown only while on)
     public PointLightVolumeInstance beamLight;
-    public float intensity = 400f;              // set by the patch (R6Shack)
+    public float intensity = 400f;
     public Renderer body;
     public int lensSlot = 1;                    // the lens submesh
     public Material lensOn, lensOff;
     public bool on;                             // synced through ItemSync.s0
-    // Cor 12-04 (31:58-35:39): while you hold it lit, the lights' fog close to you is only very faint out to the beam's
-    // reach (the lantern alone keeps the usual near fade). This client only: a shader global (redsim_fog_nearfloor.py).
+    // _UdonFogLightNear (this client only): near fog-light fade while held lit
     public float fogNear = 1.0f, fogReach = 12f, fogFloor = 0.12f;
 
     bool applied, shown, fogSet;

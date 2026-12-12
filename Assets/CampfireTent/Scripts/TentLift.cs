@@ -3,12 +3,8 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// One of the two lift tabs on the tent's side walls (a local grab point: kinematic pickup, no ObjectSync; the
-// TentManager draws it on the body at the current raise). Whoever holds it owns it and syncs that they hold it and
-// how far up they lift (`push`, 0..1, sent at most 5 times a second while it changes). The TentManager reads both
-// tabs on every client to raise the body, and locks it standing when two different people lift it past lockAt.
-// A holder who leaves counts as let go at once (their player id no longer resolves); the master also clears it.
-// Desktop (or Use in VR): holding it lifts by itself over autoLift seconds (or lowers a standing tent).
+// A lift tab on the tent's side wall (local grab point). The holder syncs that they hold it and how far they lift
+// (`push`); a holder who leaves counts as let go. Not built in current kits (the poles raise the tent).
 [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
 public class TentLift : UdonSharpBehaviour
 {

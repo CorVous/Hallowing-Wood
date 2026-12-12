@@ -6,19 +6,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Round 33 (Cor 12-04, for the 6 PM event): three hand carts. Edited in place on the open scene; does not save.
-//  - two full working copies of the finished first cart (Placeholders/PH_wagon + Placeholders/PH_wagon_handle) as
-//    Placeholders/PH_wagon_2 + PH_wagon_handle_2 and PH_wagon_3 + PH_wagon_handle_3: R9Place.Clone re-points every
-//    reference inside the copy (CampCart.cart/body/wheels/bed/seats/riders, each CampCartSeat's cart and station, the
-//    stations' enter/exit), so each has its own handle, seats and sync; the SDK gives them network IDs at build.
-//  - each stands near the first one on flat open ground, facing the same way: first tried side by side (2, 4, 6 m to
-//    either side), then rings out to 16 m. A spot is taken when both wheels and the shaft tips find ground within a
-//    gentle slope, it is not in water, and nothing solid (but the terrain) is in the cart's box; carts keep 2.2 m apart.
-//  - cart 3 is the firewood cart: copies of a whole forest FirewoodSet (a round with its pre-placed halves and quarters,
-//    as R9BoardedCabins' Firewood()) stand on end in a grid on its planks, in Woodcutting/Firewood/CartWood; registered
-//    like every R9Place copy (FireManager's parallel fuel arrays, the ground watch, the sweep).
-// Idempotent: an existing copy (by name) is left where it is; CartWood that already holds sets is left alone. Runs
-// R9CartRig first when the first cart is not rigged yet (no bed / seat_1), so the copies come out finished.
+// Round 33 (Cor 12-04, for the 6 PM event): three hand carts.
 public static class R9CartFleet
 {
     public static int Copies = 2;          // carts made besides the first

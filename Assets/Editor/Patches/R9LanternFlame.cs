@@ -8,13 +8,7 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using Object = UnityEngine.Object;
 
-// Cor 12-03 r28: "make the wooden lantern need to be lit with a burning object". Finds every wooden CampLantern in the
-// open scene (the WoodenLanterns pool, any TableLantern, anything of material kind 2/3, clones included), sets
-// needsFlame + its FireManager, puts it out in the scene (a late joiner never sees one lit for no reason) and sets its
-// held hint, then hands the whole list to the world FireManager (FireManager.lanterns), which lights them from a flame.
-// Hurricane lanterns get needsFlame = false (Use toggles them, as before). The pier cabin's wall lanterns
-// (R7CabinLanterns) are static decor with no CampLantern: untouched.
-// Idempotent: re-run it after cloning pool lanterns (the list is rebuilt from the scene every time). Does not save.
+// Cor 12-03 r28: "make the wooden lantern need to be lit with a burning object".
 public static class R9LanternFlame
 {
     static void Pull(UdonSharpBehaviour b) { if (b != null) UdonSharpEditorUtility.CopyUdonToProxy(b); }

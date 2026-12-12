@@ -3,18 +3,15 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// The matchbox holds its matches. Use while holding it (trigger in VR, click on desktop) and the next match pops
-// out and drops, ready to pick up and strike on the box's sides. The box's pose is synced by its
-// VRCObjectSync; which matches are still inside is each match's own synced `stowed`.
-// Round 6 #32: the open drawer shows the matches still inside, red heads up, one fewer each time one pops out
-// (`inBox`, one small model per match; checked a few times a second, so every client's box shows the same count).
-[UdonBehaviourSyncMode(BehaviourSyncMode.None)]   // 12-06: its pose is ItemSync's; no state of its own
+// The matchbox: Use while holding it drops the next stowed match out. The drawer shows one model per match still
+// inside (`inBox`), polled a few times a second; which matches are inside is each match's own synced `stowed`.
+[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class FireMatchbox : UdonSharpBehaviour
 {
     public FireManager manager;
     public FireMatch[] matches;
     public Vector3 dropOut = new Vector3(0f, 0.035f, 0f);   // box space: just above the box, clear of its collider
-    public GameObject[] inBox;            // the matches drawn in the drawer, shown while that many are still inside
+    public GameObject[] inBox;
     VRCPickup pickup; int shownLeft = -1;
 
     void Start() { pickup = (VRCPickup)GetComponent(typeof(VRCPickup)); SendCustomEventDelayedSeconds(nameof(_Count), 1f); }

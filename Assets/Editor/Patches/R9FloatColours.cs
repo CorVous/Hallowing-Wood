@@ -11,18 +11,7 @@ using VRC.SDK3.Components;
 using Object = UnityEngine.Object;
 
 // r34 #2 (Cor 12-04 VR test: "you don't want to have there be a bunch of different color options for both the inner
-// tube and the pool noodle?"). The supply board's Inner tube and Pool noodle rows become colour rows like the tent's:
-// a dot per colour (picks, local), Take spawns the next free one of the 20 (ShackPicker group row over the one pool)
-// and paints it the chosen colour through FloatTint (one synced byte per item; colour 0 is the look it has now).
-//  - materials: Assets/Campsite/Props/FloatColours/tube_<colour>.mat (copies of Generated/ph_rubber, _Color set) and
-//    noodle_<colour>.mat (copies of Generated/ph_noodle). ph_rubber itself (shared with the wagon wheels) is untouched.
-//  - Woodshed/Supply/CampKit/FloatTint: a FloatTint (U#, manual sync) listing the 40 pool items, their renderers (every
-//    renderer under an item wearing the original or a colour material: the tube's "tube", the noodle's four rigs) and
-//    the materials. Every item is reset to colour 0 here.
-//  - the rows Item_InnerTubes and Item_PoolNoodles are rebuilt in place (same name, place, label, second line), now
-//    ShackPicker group rows with tint = FloatTint; the spawner's "n left" for those two pools moves to the picker.
-// Run after R9NoodleRig (it lists the noodle rigs' renderers) and after any board rebuild (R9OneBoard) and R9TentPicker;
-// then R9FloatSpot, R9BoardTheme, R9BoardFog. Idempotent. Does not save.
+// tube and the pool noodle?").
 public static class R9FloatColours
 {
     public static readonly (string name, int hex)[] TubeColours = {

@@ -2,21 +2,15 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// The pier cabin's door (Cor 12-02 walkthrough #23: "this shack should be openable"). Interact opens or closes it for
-// everyone; the swing plays over swingTime on each client. No Update: a short delayed-frame loop runs only while it moves.
-// The pivot sits on the hinge pins; openYaw / closedYaw are its local yaw open (as the model has it) and closed,
-// set by CampBuildings.CabinDoorSetup.
+// A cabin door: Interact opens or closes it for everyone (synced), swinging over swingTime. A padlock (lockedBy) or
+// boards (boardedBy) block it until opened / cleared.
 [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
 public class CabinDoor : UdonSharpBehaviour
 {
     public float openYaw, closedYaw;
     public float swingTime = 0.9f;
-    // Cor 12-03: the lake cabin's door has a padlock (CabinLock). While it is locked Interact only rattles it; the lock
-    // calls SetLocked(false, "Door") when the key opens it. Null on every other door.
-    public CabinLock lockedBy;
-    // Cor 12-03 r31: the trail cabin's and the old hut's doors are boarded up (CabinBoards). While any plank is on,
-    // Interact only thuds ("Boarded up"); the boards call RefreshText when the last plank comes off. Null elsewhere.
-    public CabinBoards boardedBy;
+    public CabinLock lockedBy;            // null: no padlock
+    public CabinBoards boardedBy;         // null: not boarded up
     public string doorText = "Door";      // the hover text once it opens
     [UdonSynced] bool open;
 

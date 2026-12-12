@@ -2,20 +2,11 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// r36 (Cor 12-04: "marshmallow bags that dispense marshmallows that you stick onto any stick, and even the fire ones, and
-// be able to roast them on the fire"). One marshmallow: a small synced pickup from MallowKit's shared set (40). It is
-// never switched off: a marshmallow not in play (`alive` false) is hidden, parked, kinematic, not pickupable, and sends
-// nothing (no Update at all; MallowKit does every timed look). Manual sync, sent only when something changes:
-//  alive   in play or not (eaten, gone stale, or its stick took it into nowhere)
-//  tip     -1 loose; else stuck on MallowKit.tips[tip] (stick = tip / 2): every client places it from that stick's own
-//          pose (lPos / lRot in the stick's space), so it rides the stick however the stick itself is synced (a forest
-//          WoodPiece at 4 Hz, a roasting stick by VRCObjectSync). It is never parented to the stick: WoodPiece.ApplyActive
-//          switches a stick's children off, and a child collider would join the stick's rigidbody.
-//  sPos/sRot   the loose pose (owner's, written as it is sent)
-//  roast   0 white .. 0.35 golden .. 0.7 brown .. 1 burnt; the owner adds to it from CookKitchen.HeatAt at its own position
-//  flaming on fire for a moment (left in the hot middle, or nearly burnt in any heat); ends burnt
-//  hover   just out of the bag: floats at the bag's mouth (kinematic everywhere) until grabbed or MallowKit.hoverSeconds
-//  sHeld   someone holds it (so another client's bag doesn't take it back)
+// One marshmallow of MallowKit's shared set. Never switched off: out of play (`alive` false) it is hidden and parked.
+// No Update; MallowKit does all timed work. Manual sync, sent on change.
+//  tip: -1 loose, else on MallowKit.tips[tip] (stick = tip / 2), placed from the stick's pose (lPos / lRot). Never
+//       parented: WoodPiece.ApplyActive switches a stick's children off, and a child collider would join its rigidbody.
+//  roast: 0 white .. 0.35 golden .. 0.7 brown .. 1 burnt. hover: floating at a bag's mouth. sHeld: someone holds it.
 [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
 public class Marshmallow : UdonSharpBehaviour
 {
@@ -35,9 +26,7 @@ public class Marshmallow : UdonSharpBehaviour
     [UdonSynced] public bool flaming;
     [UdonSynced] public bool hover;
     [UdonSynced] public bool sHeld;
-    // r10 (Cor 12-05: held items must follow other players' hands): which of the owner's hands holds it (0 left,
-    // 1 right, -1 none) and its pose in that hand bone (lPos / lRot, free while it is off a stick). Others put it on
-    // that bone every frame (MallowKit's follow loop, through Slide).
+    // held: the owner's hand (0 left, 1 right, -1 none), pose in that hand bone in lPos / lRot; others follow it in Slide
     [UdonSynced] public sbyte ride = -1;
     [UdonSynced] public bool ate;    // gone because someone ate it (others hear the bite), not because it went stale
 
@@ -131,13 +120,13 @@ public class Marshmallow : UdonSharpBehaviour
         if (tip != shownTip)
         {
             shownTip = tip;
-            if (col != null) col.isTrigger = tip >= 0 || hover;   // riding a stick: no push against the stick's own collider
             if (rb != null && (tip >= 0 || hover || !Owner()))
             {
                 if (!rb.isKinematic) { rb.velocity = Vector3.zero; rb.angularVelocity = Vector3.zero; }
                 rb.isKinematic = true;
             }
         }
+        // on a stick or hovering: a trigger, so it never pushes against the stick's own collider
         if (col != null) { bool trig = tip >= 0 || hover; if (col.isTrigger != trig) col.isTrigger = trig; }
         if (Mathf.Abs(roast - shownRoast) > 0.004f)
         {
@@ -220,7 +209,6 @@ public class Marshmallow : UdonSharpBehaviour
     public void Despawn(bool eaten)
     {
         Init();
-
         if (pk != null && pk.IsHeld) pk.Drop();
         ate = eaten; alive = false; tip = -1; flaming = false; hover = false; sHeld = false; held = false; ride = -1;
         Apply(); Send();
@@ -261,7 +249,7 @@ public class Marshmallow : UdonSharpBehaviour
         if (kit != null) kit.Wake(0.5f);
     }
 
-    // r10: the owner notes its pose in the holding hand once (others then follow that hand)
+    // the owner notes its pose in the holding hand once (others then follow that hand)
     public void _CaptureRide()
     {
         if (!Owner() || !held || tip >= 0 || !alive || pk == null || !pk.IsHeld) return;

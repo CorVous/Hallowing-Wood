@@ -4,47 +4,12 @@ using VRC.SDK3.Components;
 using VRC.SDK3.UdonNetworkCalling;
 using VRC.SDKBase;
 
-// One piece of food. Its forms (whole, piece, diced...) are child roots built in the editor; only the current one is
-// shown. The owner cooks it and syncs (manual sync, sent when something changes and ~10 times a second while held or
-// falling): form, how cooked, what it sits on (a dish: vesselIdx, or a bread slice: baseIdx) and where on it, and how
-// many knife chops the current stage has had. Every client places food that sits on something from that thing's own
-// pose, so a plate or a sandwich carried by someone else still has its food on it (Cor 12-02 round 6 #13).
-//
-// Round 6 (Cor's 12-02 VR notes):
-//  #13 food let go on a plate, in a bowl or on a bread slice sticks to it and travels with it: bread slices are bases
-//      (`isBase`), food stacks on them (a sandwich), the bread can sit on a plate. One synced index + offset per food.
-//  #14 the knife only cuts food lying on the cutting board, and a stage takes `chopsNeeded` (3-4) chops (CookKnife).
-//  #23 food that sits on a dish or a slice has a trigger collider (still grabbable), on every client, so a dish that
-//      falls with physics never collides with its own contents (the plate launched when bread landed on it).
-//  #34 cutting a whole one (form 0) makes `split`: pieces that were hidden in the scene (alive = false) appear where the
-//      knife left them, each its own pickup that can be carried, put on a plate or bread, and diced on its own.
-//  #22 with `cookShader` the materials are Campsite/Cook Food: the renderers get _Cook (raw texture -> cooked texture
-//      -> browned -> charred) instead of a colour.
-//
-// Round 9 (Cor's 12-03 VR notes):
-//  #26 every form has its own name (`formNames`: Potato, Potato slice, Diced potato), and cooking puts a word in front
-//      (`cookWords`: Cooked / Fried / Toasted / Wilted / Burnt ...): the pickup's hover text follows on every client.
-//  #21 diced bits let go on a bread slice spread over it in one flat layer (`spreadRadius` of the slice), like they fan
-//      out in a bowl; bits never stack on each other (the forms are laid flat at their lowest bit).
-//  #19 on the cutting board food lies on the board (CookKitchen.PileHeight), and cutting a piece again keeps it where
-//      it lies (no hop up onto its neighbours).
-//  #22 greens and mushrooms wilt (`wilt`): the shown form shrinks and flattens as it cooks.
-//  #17 food in a noodle cup can be spilled out of it (Spill).
-//
-// Round 23 (Cor 12-03, condiment bottles: "make it like, squiggly pattern"): a CondimentBottle squirted over food asks
-// the food's owner (network event NetSauce with the drizzle packed in an int) to add a drizzle: up to 3 (the oldest
-// goes first), kept in one synced long (`sauce`, 21 bits each, see SauceBook). Every client draws them as squiggle ribbons in the sauce's colour on the top of the current
-// form (`sauceTop` / `sauceSpan`, measured per form by the R9Sauce patch; diced bits spread in a bowl or on bread get
-// one over the whole spread), under `sauceRoot`, so they move with the food, stay on it in a sandwich, follow a cut
-// and darken a little as it cooks.
-//
-// r31b (Cor 12-04: "Should probably optimize the food in general"): a food that is just lying there sleeps. Udon is slow
-// and every food that is out ran its whole Update and PostLateUpdate every frame (owner checks, pose copies, a heat
-// lookup over every campfire, the looks). Now a food is awake (the old per-frame work) while it is held, for a second
-// after anything happens to it (Wake: picked up, let go, synced in, attached, cut, sauced, switched on, its owner
-// changed), while it is cooking, and while a non-owner's copy is still sliding to the synced pose. Asleep it only takes
-// a look every ~0.5 s (moved by something? near a lit fire? then it wakes) and keeps its pose. Food on a dish or a
-// bread slice follows it only while that moved in the last half second (CookVessel.movedAt / this.movedAt).
+// One piece of food. Its forms (whole, piece, diced...) are child roots; only the current one is shown. The owner cooks
+// it and syncs (manual): form, cook, what it sits on (dish vesselIdx or bread slice baseIdx) and where, chops, sauce.
+// Every client places food that sits on something from that thing's own pose. Attached food has a trigger collider so
+// a falling dish never collides with its own contents.
+// Sleeps when idle: per-frame work only while held, cooking, sliding, or for a second after a change (Wake); asleep it
+// polls every ~0.5 s. Food on a dish or slice follows it only while that moved in the last half second (movedAt).
 [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
 public class CookFood : UdonSharpBehaviour
 {
@@ -59,22 +24,22 @@ public class CookFood : UdonSharpBehaviour
     public Vector3[] boxSize;
     public Color rawColor = Color.white, cookedColor = Color.white;
     public float speed = 1f, coalChar = 1f;
-    public bool cookShader;      // materials are Campsite/Cook Food (#22)
-    public int chopsNeeded = 3;  // knife chops on the board per stage (#14)
-    public bool isBase;          // a bread slice: food dropped on it stays on it (#13)
-    public float spreadRadius = 0.035f;   // a base: how far diced bits on it spread out (#21)
-    public string[] formNames;   // per form, the hover text (#26); "" keeps the pickup's own
-    public string[] cookWords;   // 4 words (raw, done, browned, burnt) put in front of the name as it cooks (#26)
-    public float wilt;           // 0..1: the form shrinks and flattens this much when done (#22)
+    public bool cookShader;      // materials are Campsite/Cook Food: set _Cook instead of _Color
+    public int chopsNeeded = 3;  // knife chops on the board per stage
+    public bool isBase;          // a bread slice: food dropped on it stays on it
+    public float spreadRadius = 0.035f;   // a base: how far diced bits on it spread out
+    public string[] formNames;   // per form, the hover text; "" keeps the pickup's own
+    public string[] cookWords;   // 4 words (raw, done, browned, burnt) put in front of the name as it cooks
+    public float wilt;           // 0..1: the form shrinks and flattens this much when done
 
-    [Header("Sauce (round 23)")]
+    [Header("Sauce")]
     public SauceBook sauceBook;  // the shared drizzle look
     public Transform sauceRoot;  // child holding the 3 drizzle renderers (not part of any form)
     public Vector4[] sauceTop;   // per form, in the form root's space: middle of its top (x, y, z); w: a bit's top over its origin
     public Vector3[] sauceSpan;  // per form: half length, half width of the top, its long axis (degrees about up, 0 = +X)
 
-    [Header("Pieces (#34)")]
-    public CookFood[] split;     // the other pieces of this whole: woken when form 0 is cut (or torn by hand)
+    [Header("Pieces")]
+    public CookFood[] split;     // the other pieces of this whole (hidden until form 0 is cut or torn)
     public int splitForm = 1;    // the form this one takes then (its own piece)
     public Vector3[] splitOffset;// where each piece lands, in this food's local frame: [0] this one, [k + 1] split[k]
     public int spawnForm = 1;    // a piece: its form when it appears
@@ -89,10 +54,8 @@ public class CookFood : UdonSharpBehaviour
     [UdonSynced] Quaternion syncRot = Quaternion.identity;
     [UdonSynced] public bool alive = true;
     [UdonSynced] public int chops;
-    [UdonSynced] public long sauce;   // up to 3 drizzles, 21 bits each (round 23, SauceBook)
-    // r10 (Cor 12-05: held items must follow other players' hands smoothly): while held, which of the owner's hands
-    // holds it (0 left, 1 right; -1 not held) and its pose in that hand bone (localPos / localRot, free while held).
-    // Other clients put it on that bone every frame, like VRChat's own object sync, instead of easing to 10 Hz poses.
+    [UdonSynced] public long sauce;   // up to 3 drizzles, 21 bits each (SauceBook)
+    // held: the owner's hand (0 left, 1 right, -1 none), pose in that hand bone in localPos / localRot; others follow it
     [UdonSynced] sbyte ride = -1;
 
     Renderer[] rends; MaterialPropertyBlock mpb;
@@ -108,8 +71,7 @@ public class CookFood : UdonSharpBehaviour
     [HideInInspector] public Vector3 sC;   // the top frame SauceFrame works out (a bottle reads it)
     [HideInInspector] public float sHL, sHS, sYaw;
 
-    // r31: this food's index in kitchen.foods (looked up once), and the kitchen's list of foods that are on
-    // (`kitchenIdx` is written by the R9KitchenIdx patch, so a world load does not search 1,500 entries 1,500 times)
+    // index in kitchen.foods, prefilled by an editor patch so a world load does not search for it
     public int kitchenIdx = -1;
     int myIdx = -2;
     public int MyIdx()
@@ -123,11 +85,9 @@ public class CookFood : UdonSharpBehaviour
     void OnEnable() { if (kitchen != null) kitchen._FoodOn(MyIdx()); Wake(); }
     void OnDisable() { if (kitchen != null) kitchen._FoodOff(MyIdx()); }
 
-    // ---- r31b sleep ---------------------------------------------------------------------------------------------------
-    float wakeUntil, nextTick, tNow;
-    // r10 (12-05 perf, profiler: 549 live foods cost 2.5 ms a frame just returning early): no Update of its own.
-    // ItemTickLate runs _Tick / _LateTick while the food is awake, held, or riding something that moves; asleep it
-    // is switched off and a look every ~0.5 s (_Poll) wakes it. A dead (hidden) piece costs nothing at all.
+    float wakeUntil, tNow;
+    // No Update: ItemTickLate runs _Tick / _LateTick while awake, held, or riding something that moves; asleep it is
+    // off and _Poll looks every ~0.5 s. A dead (hidden) piece costs nothing.
     [HideInInspector] public ItemTickLate tick;
     bool polling;
     void TickOn() { if (tick != null && !tick.enabled) tick.enabled = true; }
@@ -191,13 +151,13 @@ public class CookFood : UdonSharpBehaviour
         if (!Attached())
         {
             Vector3 p = transform.position;
-            if (owner) { if ((p - sentPos).sqrMagnitude > 0.0004f) return true; }   // the old "moved: send it" rule
+            if (owner) { if ((p - sentPos).sqrMagnitude > 0.0004f) return true; }   // moved since last sent
             else if ((p - syncPos).sqrMagnitude > 0.000001f) return true;           // not where the owner put it
         }
         return owner && HeatRate() > 0f;
     }
 
-    // asleep: the collider / kinematic upkeep the awake Update does when not held (a no-op when nothing changed)
+    // asleep: the collider / kinematic upkeep _Tick does when not held (a no-op when nothing changed)
     void Upkeep()
     {
         bool trig = Attached();
@@ -240,9 +200,8 @@ public class CookFood : UdonSharpBehaviour
         }
         if (localRot.x == 0f && localRot.y == 0f && localRot.z == 0f && localRot.w == 0f) localRot = Quaternion.identity;
         syncPos = transform.position; syncRot = transform.rotation; sentPos = syncPos;
-        shownAlive = !alive;   // the first Update applies it
+        shownAlive = !alive;   // the first _Tick applies it
         Wake();
-        nextTick = Time.time + (MyIdx() % 23) * 0.02f;   // r31b: spread the sleepers' looks over the frames
     }
 
     public bool IsSpread() { return spreadForm[form]; }
@@ -263,7 +222,6 @@ public class CookFood : UdonSharpBehaviour
         return transform.rotation;
     }
 
-    // was Update (r10: called by ItemTickLate while awake)
     public void _Tick()
     {
         if (alive != shownAlive) ShowAlive();
@@ -271,8 +229,7 @@ public class CookFood : UdonSharpBehaviour
         float now = Time.time; tNow = now;
         if (!held && ride < 0 && now >= wakeUntil)
         {
-            // r31b asleep: nothing to do but a look now and then. r10: riding a dish that moves keeps the frames
-            // for _LateTick; otherwise the ticks stop and _Poll looks every ~0.5 s
+            // asleep: riding a dish that moves keeps the frames for _LateTick; otherwise the ticks stop and _Poll looks
             if (Riding()) return;
             if (Stirred()) Wake();
             else { Upkeep(); Visuals(); if (tick != null) tick.enabled = false; Poll(); return; }
@@ -300,19 +257,16 @@ public class CookFood : UdonSharpBehaviour
             if (box != null && box.isTrigger != trig) box.isTrigger = trig;
             if (trig && rb != null && !rb.isKinematic) rb.isKinematic = true;
         }
-        // r31b: cooking keeps it awake (every frame, as before); off the heat it falls asleep within ~0.6 s
+        // cooking keeps it awake; off the heat it falls asleep within ~0.6 s
         if (owner && !held && Heat(Time.deltaTime)) { float t = now + 0.6f; if (t > wakeUntil) wakeUntil = t; }
         Visuals();
     }
 
-    // after every pickup, dish and animation has moved: follow what it sits on
-    // r31b: only while this food is awake or what it sits on moved in the last half second (a bowl standing on the table
-    // leaves its food where it was put: the same pose, not set again every frame)
-    // was PostLateUpdate (r10: called by ItemTickLate while awake)
+    // after pickups and dishes have moved: follow the hand, fork or what it sits on (only while awake or that moved)
     public void _LateTick()
     {
         if (!alive) return;
-        // 12-08 on a fork (CookFork): the owner keeps it on the tines; everyone else follows the owner's hand (ride)
+        // on a fork: the owner keeps it on the tines; everyone else follows the owner's hand (ride)
         if (spearTip != null)
         {
             if (!Networking.IsOwner(gameObject)) { spearTip = null; }
@@ -393,8 +347,7 @@ public class CookFood : UdonSharpBehaviour
 
     float CutMul() { return form == 0 ? 1f : (spreadForm[form] ? 2.4f : 1.6f); }
 
-    // how fast it cooks where it is now (0: not cooking); hMul is the char multiplier once past done.
-    // r31b: no lit fire anywhere (the kitchen looks 4 times a second) is no heat, without asking every campfire
+    // how fast it cooks where it is now (0: not cooking); hMul is the char multiplier once past done
     float HeatRate()
     {
         hMul = 1f;
@@ -475,13 +428,13 @@ public class CookFood : UdonSharpBehaviour
 
     // spread forms fan out over a bowl, pan, plate or bread slice (same pattern on every client, turned a little per
     // food so two foods' bits don't sit on each other); on the board or loose the pieces keep their cluster. The bits of
-    // a spread form are all laid at the lowest one's height (no bit stacked on another, #19 #21).
+    // a spread form are all laid at the lowest one's height (no bit stacked on another).
     void Layout()
     {
         laidVessel = vesselIdx; laidForm = form; laidBase = baseIdx;
         bool inDish = SpreadIn(vesselIdx), onBread = !inDish && SpreadOnBase();
         float rad = inDish ? kitchen.vessels[vesselIdx].innerRadius * 0.8f : (onBread ? kitchen.foods[baseIdx].spreadRadius : 0f);
-        // r33: in a dish the bits follow its floor (a bowl curves up) and sit on top of a rice ball, not over the whole dish
+        // in a dish the bits follow its floor (a bowl curves up) and sit on top of a rice ball, not over the whole dish
         CookVessel lv = inDish ? kitchen.vessels[vesselIdx] : null;
         float mid = 0f;
         if (lv != null)
@@ -508,12 +461,11 @@ public class CookFood : UdonSharpBehaviour
             else pieces[k].localPosition = flat ? new Vector3(home[k].x, low, home[k].z) : home[k];
             i++;
         }
-        // round 23: where a drizzle goes on this layout (1: spread over the dish or slice, 2: a flat cluster, 0: as built)
+        // where a drizzle goes on this layout (1: spread over the dish or slice, 2: a flat cluster, 0: as built)
         sauceMode = (inDish || onBread) ? 1 : (flat ? 2 : 0);
         sauceY = inDish ? Mathf.Min(low, 0.012f) : low; sauceRad = rad; sauceLay++;
     }
 
-    // ---- round 23 sauce ---------------------------------------------------------------------------------------------
     public bool TakesSauce() { return sauceBook != null && sauceRoot != null && alive && form >= 0 && form < forms.Length; }
 
     // the middle of the shown form's top, in world space (a bottle looks for it under its nozzle)
@@ -555,12 +507,11 @@ public class CookFood : UdonSharpBehaviour
     {
         if (!Networking.IsOwner(gameObject) || !alive || sauceRoot == null || sauceBook == null) return;
         sauce = sauceBook.Add(sauce, drizzle);
-        Wake();   // r31b: drawn on the next frames
+        Wake();
         RequestSerialization();
         Debug.Log("[Cook] sauce " + (drizzle & 7) + " on " + name + " (" + sauceBook.Count(sauce) + ")");
     }
 
-    // ---- #26 names ----------------------------------------------------------------------------------------------------
     int CookStage() { return cook < 0.75f ? 0 : (cook < 1.4f ? 1 : (cook < 1.9f ? 2 : 3)); }
 
     void Label()
@@ -574,7 +525,6 @@ public class CookFood : UdonSharpBehaviour
         pickup.InteractionText = n;
     }
 
-    // ---- #22 wilting ------------------------------------------------------------------------------------------------
     void Wilt()
     {
         if (wilt <= 0f || form < 0 || form >= forms.Length) return;
@@ -599,7 +549,7 @@ public class CookFood : UdonSharpBehaviour
     {
         held = false; Wake();
         if (ride >= 0 && Networking.IsOwner(gameObject)) { ride = -1; RequestSerialization(); }
-        // r25b #15: taken out of our hand by someone else (they own it now): their client puts it down, not ours
+        // taken out of our hand by someone else (they own it now): their client puts it down, not ours
         if (!Networking.IsOwner(gameObject)) { if (rb != null) rb.isKinematic = true; return; }
         if (Settle()) return;
         DropPhysics();
@@ -644,10 +594,7 @@ public class CookFood : UdonSharpBehaviour
 
     public override void OnPickupUseDown() { Hand(); }
 
-    // ---- 12-08 fork (Cor's queue: "fork picks up food", FOR_LATER 12-04 "needs food state") ---------------------------
-    // CookFork spears a food it touches: the fork's holder takes it over and it rides the tines (others see it on that
-    // hand, as when it is held). At the mouth it is eaten: `alive` off, synced, so it is gone for everyone. Let go of the
-    // fork and it drops like a food let go of.
+    // Fork (CookFork): the fork's holder takes the food over and it rides the tines; eaten = `alive` off, synced.
     Transform spearTip; Vector3 spearPos; Quaternion spearRot = Quaternion.identity; sbyte spearHand;
     public bool Speared() { return spearTip != null; }
 
@@ -697,7 +644,7 @@ public class CookFood : UdonSharpBehaviour
         Debug.Log("[Cook] ate " + name);
     }
 
-    // snap onto the surface below, upright (scripted demo only)
+    // snap onto the surface below, upright
     void Place()
     {
         if (Settle()) return;
@@ -741,12 +688,12 @@ public class CookFood : UdonSharpBehaviour
             else
             {
                 float lim = v.innerRadius * 0.55f;
-                // r33 (Cor: "food kind of gets put on top of" the rice): with a rice ball in the dish, on top of the ball
+                // with a rice ball in the dish, on top of the ball
                 float rr = v.RiceBallRadius();
                 if (rr > 0f && !v.Liquid()) lim = Mathf.Min(lim, rr * 0.45f);
                 if (xz.magnitude > lim) xz = xz.normalized * lim;
             }
-            // r33: the dish's real floor (a bowl curves up), or the rice ball, right where it lands
+            // the dish's real floor (a bowl curves up), or the rice ball, right where it lands
             float floorY = v.surfaceY + v.SurfaceAt(xz.magnitude);
             // a fresh piece keeps the height the knife left it at (lettuce leaves lie on each other); others pile up
             lp = new Vector3(xz.x, noPile ? Mathf.Max(yHere, floorY) : floorY + kitchen.PileHeight(idx, this, xz, floorY), xz.y);
@@ -759,7 +706,7 @@ public class CookFood : UdonSharpBehaviour
         return true;
     }
 
-    // on a bread slice: on top of it and of whatever is already on it near there (#13)
+    // on a bread slice: on top of it and of whatever is already on it near there
     public void AttachToBase(CookFood b)
     {
         if (b == null) return;
@@ -768,7 +715,7 @@ public class CookFood : UdonSharpBehaviour
         Quaternion br = b.RotNow();
         Vector3 lp = Quaternion.Inverse(br) * (transform.position - b.PosNow());
         Vector2 xz = new Vector2(lp.x, lp.z);
-        if (spreadForm[form]) xz = Vector2.zero;   // #21: diced bits spread out over the whole slice from its middle
+        if (spreadForm[form]) xz = Vector2.zero;   // diced bits spread out over the whole slice from its middle
         else if (xz.magnitude > 0.035f) xz = xz.normalized * 0.035f;
         lp = new Vector3(xz.x, b.Height() + kitchen.StackHeight(bi, this, xz), xz.y);
         Own();
@@ -824,8 +771,7 @@ public class CookFood : UdonSharpBehaviour
         Reseat();
     }
 
-    // re-seated where it lies after a cut (#19: a piece diced on the board stays on the board, it does not hop up onto
-    // whatever lies next to it)
+    // re-seated where it lies after a cut (no hop up onto whatever lies next to it)
     void Reseat()
     {
         if (vesselIdx >= 0 && vesselIdx < kitchen.vessels.Length && kitchen.vessels[vesselIdx] != null)
@@ -836,14 +782,14 @@ public class CookFood : UdonSharpBehaviour
         else if (baseIdx >= 0 && baseIdx < kitchen.foods.Length && kitchen.foods[baseIdx] != null) { CookFood b = kitchen.foods[baseIdx]; baseIdx = -1; AttachToBase(b); }
     }
 
-    // out of a cup tipped over nothing (#17): it falls
+    // out of a cup tipped over nothing: it falls
     public void Spill()
     {
         Own(); vesselIdx = -1; baseIdx = -1;
         DropPhysics();
     }
 
-    // #34: the whole becomes its pieces: this one turns into the first, the others appear where the knife left them
+    // the whole becomes its pieces: this one turns into the first, the others appear where the knife left them
     // (on the board they lie in it; cut or torn in the hand, they drop)
     void Split()
     {

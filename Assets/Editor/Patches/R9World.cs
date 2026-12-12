@@ -9,31 +9,7 @@ using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
 
 // Round 9 world notes (Cor's VR test 12-03 09:29 + 09:50, triage round 7), edited in place on the open scene
-// (Assets/Campsite/TestForestVRC.unity). Idempotent: a second run finds everything done and changes nothing (the fire
-// rings are made once, from the scanned pits they replace). Does not save the scene.
-//  #1  park signs: every wooden-post road sign's face sat 17 cm in front of its posts (CampsiteRoadProps.Sign put the
-//      face at z -0.17, the posts are 10-20 cm thick at z 0): the face now rests on the posts' front (Sign_walkin by the
-//      bus, the site numbers, entrance, host)
-//  #2  hung buckets (LoreKit/TreeBuckets, LoreKit/CabinBuckets) hang the way gravity hangs them: bail straight up from
-//      the bucket's lugs to the nail, the bucket straight under it; the nail (a 1.2 cm spike) now reaches out from the
-//      bark / wall / post to the bail's top. Buckets, mounds and boxes stay where they are.
-//  #3  the cart (Placeholders/PH_wagon, CampCart): stood again on its wheels on the ground under them, axle across the
-//      ground, shafts resting on the ground ahead (level on flat ground); the handle back on the crossbar
-//  #4  Placeholders/PH_coal (the cardboard box and the black balls) removed
-//  #5  Placeholders/PH_fire_starter (the small red block) removed
-//  #6  the inner tube grabs by the tube: its box collider (R6World) becomes a ring of 12 capsules along the tube
-//  #7  Placeholders/SCAN_pan and Placeholders/SCAN_speaker (the stray pan and boombox by the shack) removed; the real
-//      boomboxes (BuildingsKit/Woodshed/Supply/Tapes, PierCabin/R8Tape) and CookingKit/Skillet are not touched
-//  #8  fire pits: every instance of the scanned stone_fire_pit (the camp's, the 15 sites' and the host's) is replaced
-//      by a ring of whole Poly Haven rocks (Namaqualand Rocks 01 + Boulders 01, CC0, decimated in Blender:
-//      Assets/Campsite/Props/FireRing) around an ash bed; the fire kit's 8 loose rocks (CampfireKit/Kit/rock_N, also
-//      cut from the scan) get the same whole rocks. FireManager.pitPos / pitRadius / rocks stay as they were.
-//  #32 the walk-in camp's shed bucket (LoreKit/CabinBuckets/CabinBucket_Woodshed + Post_Woodshed, its dig site
-//      LoreKit/DigSites/Dig_CabinBucket_Woodshed with its box, note and tape) removed, out of FireShovel.sites,
-//      PickupGroundWatch.all and CassetteHub.tapes (tape ids renumbered); any other cabin bucket within RoadsideM of a
-//      road goes the same way (none expected: R7Dig skipped those within 15 m)
-//  #33 the campground registration board: Roads/RoadProps/Kiosk and the "Campground Registration" sign
-//      Roads/RoadProps/Sign_registration removed (the bear-proof trash bin stays)
+// (Assets/Campsite/TestForestVRC.unity).
 public static class R9World
 {
     const int PickupLayer = 13;
@@ -166,9 +142,7 @@ public static class R9World
         return 1;
     }
 
-    // ================================================================================================================
     // #1 the park signs' faces onto their posts
-    // ================================================================================================================
     static void Signs()
     {
         var rp = FindPath("Roads/RoadProps");
@@ -195,9 +169,7 @@ public static class R9World
         log.Add(faces > 0 ? $"#1 {faces} sign faces on {signs} wooden-post signs moved back onto their posts (gap was up to {maxGap * 100f:F0} cm)" : "#1 sign faces already on their posts");
     }
 
-    // ================================================================================================================
     // #4 #5 #7 leftover placeholders
-    // ================================================================================================================
     static void Placeholders()
     {
         int n = 0;
@@ -211,9 +183,7 @@ public static class R9World
         else log.Add($"#4 #5 #7 {n} placeholders removed (cardboard box + balls, red block, stray pan, stray boombox)");
     }
 
-    // ================================================================================================================
     // #32 no bucket at the walk-in camp's shed nor by a road
-    // ================================================================================================================
     static float RoadDist(float x, float z)
     {
         float m = CampsiteRoads.Edge(x, z);
@@ -248,9 +218,7 @@ public static class R9World
         log.Add($"#32 cabin buckets removed: {string.Join(", ", gone)}; kept (away from roads): {(kept.Count > 0 ? string.Join(", ", kept) : "none")}");
     }
 
-    // ================================================================================================================
     // #2 the hung buckets hang straight
-    // ================================================================================================================
     static void Buckets()
     {
         var kit = FindPath("LoreKit");
@@ -287,9 +255,7 @@ public static class R9World
         log.Add($"#2 {done} hung buckets now hang straight (bail up, nail to the bail's top, longest nail {maxLen * 100f:F0} cm), {already} already straight" + (notes.Count > 0 ? "; " + string.Join("; ", notes) : ""));
     }
 
-    // ================================================================================================================
     // #3 the cart on its wheels
-    // ================================================================================================================
     static float Ground(Vector3 p, float refY, Collider[] own)
     {
         float best = float.NaN;
@@ -348,9 +314,7 @@ public static class R9World
         log.Add($"#3 cart stood on its wheels: was {before}; now axle {na.y:F3} (wheels' ground {gl:F3} / {gr:F3}), roll {Mathf.Atan2(gr - gl, 2f * half) * Mathf.Rad2Deg:F1}, shafts {lift:F1} deg (moved {moved * 100f:F0} cm, turned {turned:F1} deg), handle on the crossbar{sunk}");
     }
 
-    // ================================================================================================================
     // #6 the inner tube grabs by the tube
-    // ================================================================================================================
     const int TubeCaps = 12;
     static void InnerTube()
     {
@@ -384,9 +348,7 @@ public static class R9World
         log.Add($"#6 inner tube: {removed} box collider(s) -> {TubeCaps} capsules along the tube (ring {major * 2f:F2} m across, tube {minor * 2f:F2} m thick), HeldGhost.solid {(hg != null ? "rewired" : "MISSING")}");
     }
 
-    // ================================================================================================================
     // #8 fire rings of whole rocks
-    // ================================================================================================================
     static readonly string[] RockNames = { "ringrock_a0", "ringrock_b0", "ringrock_a1", "ringrock_a2", "ringrock_b1", "ringrock_a3" };
     static Dictionary<string, Mesh> rocks0, rocks1;
     static Material matA, matB, matAsh;
@@ -601,9 +563,7 @@ public static class R9World
         return n;
     }
 
-    // ================================================================================================================
     // #33 the registration board
-    // ================================================================================================================
     static void Registration()
     {
         int n = 0;

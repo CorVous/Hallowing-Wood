@@ -1,13 +1,8 @@
 using UdonSharp;
 using UnityEngine;
 
-// The lid of a buried metal box (DigSite). This object is the lid's hinge (its pivot on the back top edge) and carries
-// the lid's collider: Use/Interact on it once the box is dug out opens it (DigSite.OpenBox, synced, stays open). The lid
-// swings back over half a second; a late joiner sees it open at once. No Update: a delayed-frame loop runs while it
-// moves.
-// r34 (Cor 12-04 "make the iron boxes pick-up-able with the contents inside them"): `carry` (DigBoxCarry, on the
-// MetalBox, set by R9BoxCarry) hears when the box is dug out (it becomes a pickup) and when it is opened (its contents
-// stop riding along in the box's hierarchy). Null on a box R9BoxCarry did not touch: nothing changes there.
+// The lid hinge of a buried metal box (DigSite): Interact once the box is dug out opens it (DigSite.OpenBox, synced).
+// `carry` (optional) is told when the box is dug out and when it opens.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class DigBox : UdonSharpBehaviour
 {
@@ -16,7 +11,7 @@ public class DigBox : UdonSharpBehaviour
     public float openAngle = -108f;      // about the hinge's local x
     public AudioSource sound;
     public AudioClip openClip;
-    public DigBoxCarry carry;            // r34: the box as a pickup (null: a fixed box, as before)
+    public DigBoxCarry carry;            // the box as a pickup (null: a fixed box)
 
     bool open, moving, ready;
     float startTime;

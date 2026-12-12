@@ -6,12 +6,8 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-// Cor 12-03: "i moved some tables around, but i don't know if they have the proper collider for objects and not players".
-// The walk-in camp's picnic tables (ForestFloor/wooden_picnic_table and Cor's copies "(1)".."(n)") are bare meshes on
-// Foliage; their collider was a separate root object, PicnicTableTop (Walkthrough layer 17: pickups land on it, players
-// walk through), left behind at the table's old spot. This gives every such table its own "TableCollider" child per mesh
-// (non-convex MeshCollider of that mesh, layer 17, static), and deletes the orphaned PicnicTableTop once no table stands
-// on it (references to it scrubbed first; arrays shrink, single fields null). Idempotent. Does not save.
+// Cor 12-03: "i moved some tables around, but i don't know if they have the proper collider for objects and not
+// players".
 public static class R9TableColliders
 {
     const int Walkthrough = 17;

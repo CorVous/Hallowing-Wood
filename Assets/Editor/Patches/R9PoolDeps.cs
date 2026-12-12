@@ -8,13 +8,7 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using Object = UnityEngine.Object;
 
-// Cor 12-04: "the items that aren't spawned shouldn't be able to do any network pull". Every item in the shack's pools
-// (Supply/Spawner) whose helpers live hidden under its pool (<pool>/hidden: whatever its behaviours point at there, and
-// what those point at in turn: a matchbox's matches, a kitchen roll's sheets, a food's cut pieces, a tin's sardines) gets a PoolDeps listing them,
-// and those helpers are switched off in the scene: they come on with their item and go off with it while stowed.
-// Also: a pool's own item that is missing from its VRCObjectPool.Pool list (12-04: R9OneBoard had cut the rice cooker
-// and rice spoon pools back to one, leaving 19 copies of each live and unpooled) is put back in the list.
-// Idempotent. Run after R9PoolCounts. Does not save.
+// Cor 12-04: "the items that aren't spawned shouldn't be able to do any network pull".
 public static class R9PoolDeps
 {
     public static string Apply()

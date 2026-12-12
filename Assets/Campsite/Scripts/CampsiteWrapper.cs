@@ -3,24 +3,10 @@ using UnityEngine;
 using VRC.SDKBase;
 using VRC.Udon;
 
-// "Lost in the woods" (Cor 12-02): walk out past the wrap line on any side and you come back in on the opposite side,
-// same facing and speed. Local only, nothing synced. The ground in the last 15 m of each side is a copy of the other
-// side's (CampsiteWrap, editor), the west band 17.1 m higher (the map's west-high tilt), so the jump also lifts or
-// drops the player by that much and nothing around them changes. Near the line the RED_SIM fog thickens for this
-// player only (visibility ~10 m at the line, back to the authored fog ~160 m in), so the terrain's end and anyone
-// popping in or out stay hidden.
-// Cost: one poll, 5 Hz within ~170 m of a line, 1 Hz further in, 0.5 Hz deep inside (camp; 2 Hz in Performance);
-// per-frame work only while a fog density eases to a new value.
-//
-// The white-out band (Cor 12-03: "make it so thick that I can't see anything at all ... can't even see a foot ahead"):
-// the density above is one number for the whole fog, so standing back from the line you could still see into the edge.
-// The RED_SIM fog resolve is patched (Tools/redsim_fog_edgefog.py) to add a band of its own along every line: its
-// extinction rises as u^2 over the last edgeRamp metres inside the line (u 0 -> 1) to edgeSigma per metre at the line
-// and stays there past it, in the fog's own colour. It is worked out in closed form along each view ray (four sides,
-// a few ALU in the fog pass that runs anyway: no extra pass, no extra texture). With the defaults the fog closes in
-// over ~15 m: ~9 m visibility 20 m from the line, ~1 m at 10 m, under 30 cm at the line, and from further in the band
-// is opaque ~8 m into it, so nothing past the line ever shows. This behaviour only hands the band its numbers
-// (shader globals, once at start; 0 = off, which is also what the shader sees if this never runs).
+// "Lost in the woods": walk out past the wrap line on any side and you come back in on the opposite side, same facing
+// and speed (local only). The last 15 m of each side copy the other side's ground, so nothing around the player changes.
+// Near the line the fog thickens for this player, and the patched RED_SIM resolve adds a white-out band along every
+// line from the shader globals set in _EdgeFog (0 = off, also what the shader sees if this never runs).
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class CampsiteWrapper : UdonSharpBehaviour
 {
@@ -46,24 +32,13 @@ public class CampsiteWrapper : UdonSharpBehaviour
     public Color edgeColor = new Color(0.35f, 0.37f, 0.35f, 1f); // linear; only when the fog has no medium (it uses the medium's own colour)
     public float edgeBright = 1f;      // the band's colour x this: raise it if the band reads darker than the lit fog in front of it
 
-    // 12-11 (Cor: "the flickering fog by the lake is really rough again"): the lake's east half lies inside the edge
-    // fade (|x| > 125). The poll used to write a new density every 0.2 s, so walking there the whole view's fog stepped
-    // 5 times a second, and CampLights' day / night fade (10 Hz, authored density) and this poll (raised density)
-    // overwrote each other in turn. Now the poll only sets a target, _Ease moves the density there frame by frame
-    // (time constant `ease`), and CampLights / CampGraphics call _Refog() right after they write a density, in the
-    // same frame, so the fog manager only ever sees the combined value.
+    // The poll only sets a target; _Ease moves the density there frame by frame (time constant `ease`), and CampLights /
+    // CampGraphics call _Refog() right after they write a density, so the fog manager only sees the combined value.
     public float ease = 0.35f;
 
-    // 12-11 (Cor: "the fog on performance needs to get thicker by the lake like normal as well as on the edges (super
-    // duper thick)"): Performance has no volumetric fog, only Unity's exponential fog: one density for the whole view.
-    // CampGraphics sets `performance` and this drives RenderSettings.fogDensity from the eye: perfBase up high,
-    // perfLake down in the lake's basin (the volumetric fog's own bottom / top layer split: BetweenHeight +
-    // BetweenFade, read from the fog manager), and near a wrap line at least the edge curve with perfNearVis metres
-    // seen at the line and perfBandVis fogBand metres in (the same 40 m as Full there, so the dock reads as in Full).
-    // Unity's fog never reaches the skybox, so the edge's share also goes to skyDome (Campsite/Sky Fog Dome, one
-    // draw, on only in Performance near a line) through the global _UdonCampSkyFog, and the sky fills with fog too.
-    // The fog colour follows the volumetric fog's bottom colour (day / night) on every poll.
-    // Cost: the poll (2 Hz, 5 Hz near a line) and a few writes per frame only while a density is easing.
+    // Performance (set by CampGraphics) has only Unity's exponential fog: this drives RenderSettings.fogDensity from the
+    // eye (perfBase above the lake basin's layer split, perfLake in it, at least the edge curve near a line). Unity's fog
+    // never reaches the skybox, so the edge's share also goes to skyDome through the global _UdonCampSkyFog.
     [Header("Performance fog (Unity exponential)")]
     public bool performance;
     public float perfBase = 0.06f, perfLake = 0.12f;

@@ -2,31 +2,20 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// 12-05 perf (editor profile: ClipperRegistry.Cull ~1.2 ms a frame, the shack board's scroll list of ~500 UI pieces
-// clipped every frame wherever you stood): a world-space board's Canvas only runs while the local player is within
-// `near` metres of it. Looks once a second (staggered), so it costs nothing per frame. Every client decides for itself.
+// A world-space board's Canvas only runs while the local player is within `near` metres of it. Looks once a second
+// (staggered); every client decides for itself.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class CanvasNear : UdonSharpBehaviour
 {
     public Canvas canvas;
     public float near = 20f;
-    // r10b (12-06 editor ablation: ClipperRegistry.Cull still ~1 ms with the canvas off): a disabled Canvas keeps its
-    // RectMask2D clipping its children every frame. Far away, the canvas's direct children are switched off too (what
-    // was on is remembered and put back), so the scroll lists' masks unregister.
+    // A disabled Canvas keeps its RectMask2D clipping children every frame, so beyond `partsNear` the canvas's direct
+    // children are switched off too (what was on is remembered and put back).
     public GameObject[] parts;
-    // 12-06 (Cor: "Can you handle ui clipping?"; the shack board's list, 479 clipped pieces, still cost 0.9 editor ms
-    // a frame from the camp 19 m away): the masked insides only run this close, the rest of the board up to `near`
     public float partsNear = 20f;
-    // 12-10 (Cor: "the map shows to everyone instead of just camp counselors now"): CampCounselor used to switch the
-    // counselor-only boards' Canvas off itself, and this script switched it back on within `near` a second later. Now
-    // CampCounselor sets `blocked` on those boards for everyone who is not a counselor, and this script keeps them off.
-    public bool blocked;   // set at runtime only
-    // 12-10 (Cor: "lots not visible on the boards, stuff disappears when toggles, and anything you scroll to isn't
-    // rendered"; local client + BoardProbe log): at world load the VRChat client gives every UI Graphic it has not drawn
-    // yet (switched off, or scrolled out of a list's mask) its own Supersampled UI material at queue 3000, while the
-    // board's drawn pieces keep `boardMat` at 3120 (R9BoardFog: after the fog). A canvas draws its batches in queue order,
-    // so those pieces, once shown, went under the board's own wood background. Once, a few seconds in (after the load
-    // swap), every Graphic under the board that should be on `boardMat` (R10CanvasNear sets it) gets it back.
+    public bool blocked;   // runtime only: set by CampCounselor for non-counselors on counselor-only boards
+    // At world load the VRChat client swaps undrawn UI Graphics to its own Supersampled UI material (queue 3000), which
+    // draws under the board's background (boardMat, queue 3120). A few seconds in, every Graphic gets boardMat back.
     public Material boardMat;
     bool[] wasOn; bool hidden;
 

@@ -2,23 +2,11 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// r36 marshmallows (Cor 12-04: "marshmallow bags that dispense marshmallows that you stick onto any stick, and even the
-// fire ones, and be able to roast them on the fire"). Not synced itself; it runs every timed look for the shared set of
-// marshmallows (Marshmallow, 40) so they need no Update of their own:
-//  - a tick, 4 times a second (10 while you hold a stick, a marshmallow or a bag, or any marshmallow rides a stick): your
-//    hands (GetPickupInHand), the marshmallows you own (roast from CookKitchen.HeatAt at their own position, catch fire,
-//    fall and come to rest, go stale), and the interactions done by the local player:
-//      a held marshmallow brought to a stick's tip goes onto it (Physics.OverlapSphere for sticks, then their tips),
-//      a held stick's tip poked into a loose marshmallow (lying, or floating at a bag's mouth) takes it onto the stick,
-//      a held marshmallow, or one on a stick you hold, at your mouth (VR, ~15 cm from the head) is eaten,
-//      VR: your free hand at the mouth of a bag you hold takes one out (it floats there to be grabbed).
-//  - a follow loop (MallowFollow's PostLateUpdate, switched on only while needed): marshmallows on a stick that moved
-//    take the stick's pose every frame, and non-owners' loose ones slide to the owner's pose.
-// Sticks: `sticks` is every FireManager fuel piece of kind 3 (the forest sticks and the split kindling: they still count
-// while burning in a fire) plus every shop roasting stick; two tips each (`tips`/`tipDirs`, local, the two ends of the
-// longest axis; a roasting stick has its fork end twice). Filled by the R9Mallow patch (re-run it after R9PoolCounts).
-// A stick that stops being one (burnt up: WoodPiece.isLive false; a pooled piece split; a roasting stick put back in its
-// pool: inactive) drops its marshmallows where they are (their owner does it within a tick).
+// Runs all timed work for the shared set of marshmallows (no sync of its own):
+//  - a tick (4 Hz, 10 Hz while a stick, marshmallow or bag is in hand or any marshmallow rides a stick): roasting and
+//    resting for the ones you own, and the local player's interactions (onto a stick, poke, eat, take from a bag);
+//  - a follow loop (MallowFollow, active only while needed) that keeps stuck ones on moving sticks and slides others.
+// Sticks have two tips each (tips / tipDirs, local). A stick that stops being live drops its marshmallows.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class MallowKit : UdonSharpBehaviour
 {

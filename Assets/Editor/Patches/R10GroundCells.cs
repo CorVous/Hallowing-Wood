@@ -5,17 +5,10 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Cor 12-05: "make the ground cover cheaper" (keep all of it). The profiler put ground cover at ~1 ms of CPU, spread
-// over ~6,200 LOD groups that are culled and LOD-picked one by one every frame. This merges them per 24 m cell and per
-// root (CarpetPatches, GroundCoverTall, ForestFloor's single plants): one LOD group per cell whose levels are the plants'
-// own renderers (shared, GPU-instanced meshes, no new geometry in the build). Switch distances are each cell's median of
-// its plants' own distances (so the look at every distance stays as it was). Colliders and everything else on the
-// plants stay. ForestFloor's existing FloorCells are left alone. Idempotent (runs only on plants that still have their
-// own LOD group).
+// Cor 12-05: "make the ground cover cheaper" (keep all of it).
 public static class R10GroundCells
 {
     const float C = 24f;
-    const string Dir = "Assets/Campsite/Generated/GroundCells/";
 
     public static string Apply()
     {

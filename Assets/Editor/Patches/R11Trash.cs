@@ -5,12 +5,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-// Less trash (Cor 12-04 event: too much of it; 12-11 plan: ~120 of the 220 pieces). Applied IN PLACE to the open scene;
-// does not save it. The pieces that go are taken out the way an emptied can takes them (LitterChunk state Gone, 200):
-// their synced `st` is Gone and the piece's GameObject is off, so nobody ever sees them (a late joiner applies Gone and
-// switches it off too). Which go: thinning, so clumps lose the most: pieces in a seeded random order, each one kept only
-// when no kept piece lies within `minGap` metres, the gap shrinking until `keep` are kept. Idempotent: pieces already
-// Gone count as gone.
+// Less trash (Cor 12-04 event: too much of it; 12-11 plan: ~120 of the 220 pieces).
 public static class R11Trash
 {
     [MenuItem("Campsite/No admin/Thin the trash (open scene)")]

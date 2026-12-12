@@ -1,18 +1,10 @@
 using UdonSharp;
 using UnityEngine;
 
-// Sauce drizzles (Cor 12-03 round 23: condiment bottles put sauce on food, "make it like, squiggly pattern"). One of these
-// in the scene (under the kitchen, "R23SauceBook") holds the shared look: a set of pre-made squiggle ribbon meshes
-// (made by the R9Sauce patch: a glossy bead of sauce wiggling along local +X, lying on local y = 0, in `lens.Length`
-// lengths x `amps.Length` widths x 2 phases), one Campsite/Prop Fade material, and a colour per sauce kind.
-// Food (CookFood) and dishes (CookVessel) keep their sauce as one synced long: up to 3 drizzles of 21 bits each,
-// oldest first (bits 0-20, 21-41, 42-62). One drizzle (made by CondimentBottle from the way the bottle moved):
-//   bits 0-2 kind (0 none, 1 ketchup, 2 mustard, 3 BBQ, 4 mayo, 5 hot sauce, 6 Tobasko), bit 3 phase,
-//   bits 4-8 its direction over the top (0..31 = 0..180 degrees from the top's long axis),
-//   bits 9-12 its length ((n + 1) / 16 of the top's longer size), bits 13-16 / 17-20 its middle across the top's
-//   long / short half size (0..15 = -1..1).
-// They call Draw with their sauce root (a child with 3 MeshFilter + MeshRenderer children) and where the top is; every
-// client draws the same thing from the same long. No sync of its own.
+// Shared look of sauce drizzles: squiggle ribbon meshes (along local +X, on y = 0; lens x amps x 2 phases) and a colour
+// per kind. Food and dishes keep up to 3 drizzles in one synced long, 21 bits each, oldest first:
+//   bits 0-2 kind (0 none), bit 3 phase, 4-8 direction (0..31 = 0..180 deg from the top's long axis),
+//   9-12 length ((n + 1) / 16 of the top's longer size), 13-16 / 17-20 middle on the long / short half size (0..15 = -1..1).
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class SauceBook : UdonSharpBehaviour
 {
@@ -100,7 +92,7 @@ public class SauceBook : UdonSharpBehaviour
             // later drizzles a hair higher, so crossing ones never flicker
             d.localPosition = c + top * new Vector3(mu * hl, 0.0002f + 0.0006f * i, mv * hs);
             d.localScale = new Vector3(s, s, s);
-            // cooked: a little darker, then browned (Cor: "sauce darkens a little when cooked is fine")
+            // cooked: a little darker, then browned
             Color col = colors[kind];
             float dk = Mathf.Clamp01((cook - 0.6f) / 1.4f) * 0.5f;
             col = Color.Lerp(col, new Color(col.r * 0.45f, col.g * 0.38f, col.b * 0.32f, 1f), dk);

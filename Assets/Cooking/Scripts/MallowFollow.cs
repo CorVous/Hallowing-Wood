@@ -1,9 +1,8 @@
 using UdonSharp;
 using UnityEngine;
 
-// r36: MallowKit's per-frame follow (marshmallows riding a stick that moves, non-owners' loose ones sliding to the
-// owner's pose). Its GameObject is switched on only while that is needed (MallowKit.Wake), so nothing runs per frame
-// while the marshmallows are still. After every pickup and stick has moved this frame (PostLateUpdate).
+// MallowKit's per-frame follow, run after pickups and sticks have moved. Its GameObject is active only while
+// something has to follow (MallowKit.Wake).
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class MallowFollow : UdonSharpBehaviour
 {

@@ -2,14 +2,11 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// The synced state of up to 16 items (ItemSync) in arrays, so a few dozen chunks carry what ~1,500 VRCObjectSyncs did
-// (12-06 perf: every live synced object costs ~0.7-0.9 us a frame in VRChat, idle or not; a chunk sends only when one of
-// its items changes). An item that changes calls Put(slot): the chunk takes VRChat ownership and sends every slot. Each
-// slot has a sequence number that moves on every change; a client applies a slot only when its number is newer than
-// the last it saw, so a chunk sent by someone whose copy of another slot is older can't undo that slot. Before sending,
-// the sender refreshes every slot whose item is live here from the item itself (which holds the newest state this client
-// knows). A switched-off item's data waits in the arrays until it comes on (Pull). A player who leaves: the items they
-// drove go back to the master (ItemSync._Left).
+// The synced state of up to 16 items (ItemSync) in arrays. An item that changes calls Put(slot): the chunk takes VRChat
+// ownership, refreshes every slot whose item is live here, and sends. Each slot has a sequence number bumped on every
+// change; a client applies a slot only when its number is newer than the last it saw, so a sender's stale copy of
+// another slot can't undo it. A switched-off item's data waits in the arrays until it comes on (Pull). Items a leaving
+// player drove go back to the master (ItemSync._Left).
 [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
 public class ItemChunk : UdonSharpBehaviour
 {

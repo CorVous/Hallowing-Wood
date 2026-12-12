@@ -8,20 +8,7 @@ using UnityEngine;
 using Object = UnityEngine.Object;
 
 // Round 31 (Cor's VR test 12-03: "The matchbox still does not have a red tip when it should have a red tip, and then
-// turn black when it's used up"). Edits the open scene (Assets/Campsite/TestForestVRC.unity) and two material assets in
-// place; idempotent; does not save the scene.
-// Why the heads looked black: R6Fire (#32) made the red head material cf_k_match_head_red.mat by copying the strike
-// strip's albedo onto it, and that albedo is rock035_albedo.jpg, a near-black rock scan (its average is about
-// RGB 16, 26, 29 of 255). The shader (Campsite/Prop Fade) multiplies albedo by _Color, so red x near-black came out
-// black; FireMatch's colour block (MaterialPropertyBlock _Color) had the same texture under it. The renderers, the
-// colour values and the drawer matches' slots were all right.
-// What it does:
-//   cf_k_match_head_red.mat    no texture (plain white albedo under the red _Color), red 0.78 / 0.10 / 0.07, smoothness 0.3
-//   cf_k_match_head_spent.mat  new: the same shader, charred black 0.05 / 0.045 / 0.04, smoothness 0.1
-//   every FireMatch            (all of them, the hidden pool's copies and the dig boxes' too) head renderer -> red, and
-//                              freshMat / spentMat set, so FireMatch swaps the shared material (fresh red, lit or spent
-//                              black) instead of a colour block
-//   every FireMatchbox.inBox   the drawer's drawn matches: their head slot (submesh 1) -> red
+// turn black when it's used up").
 public static class R9MatchHeads
 {
     const string Gen = "Assets/CampfireTent/Generated/";

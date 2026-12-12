@@ -32,7 +32,6 @@ public static class CampsiteAmbience
     const float BirdMin = 10f, BirdMax = 90f;
     const int BedPriority = 200, WaterPriority = 190, BirdPriority = 210;   // campfire kit uses 100 (loops) / 128 (one-shots)
 
-    // ---------------------------------------------------------------------------------------------------------------
     // import rules, shared with the AssetPostprocessor below: beds stereo, everything 3D mono, all Vorbis compressed in memory
 
     public static bool ApplyImport(AudioImporter a, string path)
@@ -74,7 +73,6 @@ public static class CampsiteAmbience
             .Select(p => Clip(System.IO.Path.GetFileNameWithoutExtension(p)))
             .Where(c => c != null).ToArray();
 
-    // ---------------------------------------------------------------------------------------------------------------
 
     public static void ProgramAssets()
     {
@@ -130,7 +128,6 @@ public static class CampsiteAmbience
         return a;
     }
 
-    // ---------------------------------------------------------------------------------------------------------------
 
     [MenuItem("Campsite/Ambience/Set up in open scene")]
     public static void Setup()

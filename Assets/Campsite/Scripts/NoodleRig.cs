@@ -3,18 +3,9 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// The pool noodle's floppy rigs (Cor 12-04: "give it a bunch of bones so that the phys bones work on it, and weight
-// paint it so that it's floppy"). On the noodle's root (the pickup: Rigidbody + VRCObjectSync + VRCPickup + CampFloat).
-// R9NoodleRig builds four skinned copies of one 22-ring noodle mesh under the root's "noodle" child, each with its own
-// chain of 11 bones and its own VRCPhysBone; exactly one is active:
-//   rigRest   not held (lying, floating): rooted at the middle, both halves swing, little sag at rest
-//   rigMid    held near the middle: rooted at the middle, both ends droop and swing
-//   rigLeft   held near the -x end: rooted at that end, the rest of the noodle droops away from the hand
-//   rigRight  held near the +x end
-// (one rig can only be rooted one way, so the end in your hand stays put only if the chain starts there.)
-// The holder picks the rig on OnPickup from where the hand is along the noodle. Others see it within half a second:
-// while someone else owns a spawned noodle a slow check (1 s, 0.5 s while held) looks at its holder's hands. Nothing is
-// synced and nothing runs per frame; a noodle in the pool (inactive) does nothing.
+// The pool noodle's floppy rigs: four skinned copies under "noodle", each with its own bone chain and PhysBone, exactly
+// one active: rigRest (not held), rigMid (held near the middle), rigLeft / rigRight (held near the -x / +x end, rooted
+// there). The holder picks on OnPickup; others follow the holder's grip through ItemSync, or by a slow check without it.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class NoodleRig : UdonSharpBehaviour
 {
@@ -44,7 +35,7 @@ public class NoodleRig : UdonSharpBehaviour
     public override void OnDrop() { Set(0); }
     public override void OnOwnershipTransferred(VRCPlayerApi player) { Init(); Watch(); }
 
-    // 12-06 ItemSync: someone else's grip arrives with the item's state (no polling)
+    // ItemSync: someone else's grip arrives with the item's state (no polling)
     ItemSync sync;
     public void _ItemNet()
     {

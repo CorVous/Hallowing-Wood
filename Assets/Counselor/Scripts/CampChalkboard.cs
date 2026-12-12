@@ -3,16 +3,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using VRC.SDKBase;
 
-// The camp chalkboard (r31, Cor: "the camp counselor should be able to click on the chalkboard so that they can write
-// text on it"). Each face of the board carries a world-space canvas with one uGUI InputField over the slate, in white
-// chalk-ish letters. A counselor points the laser at the board and clicks: VRChat opens its keyboard on the field, and
-// when the typing ends (Enter, or the keyboard closes) the field's onEndEdit calls _EndEdit here (a persistent
-// listener set by the patch, R9Chalkboard). Only counselors can write: the faces' laser colliders are CampCounselor
-// staff colliders (off on everyone else's client), and _EndEdit checks again and puts the board's text back if someone
-// else got a field to change. Nothing runs per frame.
-// r35 (Cor 12-04: "make both sides independently editable"): each face has its own synced text (message for face 0,
-// message1 for face 1; Manual sync, at most `maxLength` letters each), so the two sides can say different things.
-// 12-11 (Cor: no admin panels): anyone can write; the faces' laser colliders are no longer staff colliders.
+// The camp chalkboard: each face has a world-space uGUI InputField whose onEndEdit calls _EndEdit; the edited face's
+// text is synced (message = face 0, message1 = face 1, at most maxLength letters). Anyone can write.
 [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
 public class CampChalkboard : UdonSharpBehaviour
 {

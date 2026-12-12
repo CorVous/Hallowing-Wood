@@ -1,7 +1,6 @@
 using UdonSharp;
 
-// ItemTick plus PostLateUpdate (_LateTick), for items that follow something after every pickup and animation moved
-// (food riding a dish). See ItemTick.
+// ItemTick plus PostLateUpdate (_LateTick), for items that follow something after pickups and animation moved. See ItemTick.
 [UdonBehaviourSyncMode(BehaviourSyncMode.NoVariableSync)]
 public class ItemTickLate : UdonSharpBehaviour
 {

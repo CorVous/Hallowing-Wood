@@ -12,32 +12,10 @@ using UnityEngine.UI;
 using VRC.SDK3.Components;
 using Object = UnityEngine.Object;
 
-// Two more cassette tapes (Cor 12-04: "find some music of the kind that I've already asked you in the past ... have two more,
-// one cassette for each cabin"): tape 25 "Let Me Call You Sweetheart" (Columbia Quartette, 1911) and tape 26 "My Wild Irish
-// Rose" (Harry Macdonough & Haydn Quartet, 1909), public-domain Library of Congress National Jukebox recordings
-// (Assets/Cassettes/Tools~/tapes.csv; R8Cassettes.Tapes[24], [25]). Edits the open scene (Assets/Campsite/TestForestVRC.unity)
-// in place; idempotent; does not save. R8Cassettes is NOT re-run: its helpers (PrepareTapes / BuildTape / CreditsInPlace)
-// make each tape exactly as it makes the others.
-//  Shack    a VRCObjectPool each, BuildingsKit/Woodshed/Supply/Tapes/Tape_25 and Tape_26, one original each (Tape_NN_0, parked
-//           at y -50 like the others; R9PoolCounts' "Tape_" prefix makes them 20 each when it is run next), appended to the
-//           shack's ShackSpawner (pools, spots, spread copied from Tape_24's entry, counts). Their spots spot_tape_25 / _26 go
-//           on the tape shelf (Supply/Tapes/Shelf) after spot_tape_24; the shelf's spots are spaced evenly again over the same
-//           length so all 24 fit.
-//  Board    a row each on the one supply board (Supply/Board, list content "Item_Tape_25" / "Item_Tape_26", laid out as
-//           R9OneBoard's tape rows: title, label strip, performer and year, "n left", Take), then R9TentPicker.Apply() re-lays
-//           the list so they sit at the end of the "Music" group.
-//  Cabins   one loose copy each: 25 in BuildingsKit/TrailCaretaker_1, 26 in BuildingsKit/TrailMossHut_1 (<hut>/R31Tape/Cassette),
-//           lying label up on the table top (else a bookshelf shelf within reach), at a spot found by rays against the piece's
-//           own collider: level under all four corners, clear of every collider and every small colliderless prop, its top
-//           edge away from the door; kinematic and held there by DigLoot until first picked up and dropped (as the dig boxes'
-//           tapes), HeldGhost, on PickupGroundWatch's list.
-//  Hub      CassetteHub.tapes gets the four new tapes appended (id = index; tapes already listed keep their index).
-//  Credits  the credits board's music paragraph is rewritten from R8Cassettes.Tapes (now all 26).
-// Every step goes to the log file given to Apply(logPath).
+// Two more cassette tapes (Cor 12-04: "find some music of the kind that I've already asked you in the past ...
 public static class R9MoreTapes
 {
     public const string DefaultLog = "D:/VRChat Worlds/Campsite/mech/r31tapes/R9MoreTapes_log.txt";
-    const int PickupLayer = 13;
     const float TX = 0.05025f, TY = 0.00355f, TZ = 0.03236f;   // the tape's half sizes (R8Cassettes)
     // the new songs (index into R8Cassettes.Tapes) and the cabin each one goes in
     static readonly (int song, string hut)[] New = { (24, "TrailCaretaker_1"), (25, "OldHut") };   // r31: 26 moved to the old hut (R9TapeToOldHut)
@@ -106,7 +84,6 @@ public static class R9MoreTapes
         Push(loot);
     }
 
-    // ================================================================================================================ shack
     static void Shack(CassetteHub hub, List<CassetteTape> made)
     {
         var supply = GameObject.Find("BuildingsKit/Woodshed/Supply")?.transform;
@@ -237,7 +214,6 @@ public static class R9MoreTapes
         log.Add("R9TentPicker: " + tp.Replace("\n  ", "; "));
     }
 
-    // ================================================================================================================ cabins
     class Cand { public Vector3 p; public Quaternion r; public float score; public string where; }
 
     static CassetteTape Cabin(string hutName, int song, CassetteHub hub)
@@ -347,7 +323,6 @@ public static class R9MoreTapes
         return true;
     }
 
-    // ================================================================================================================ hub
     static void Hub(CassetteHub hub, List<CassetteTape> made)
     {
         Pull(hub);

@@ -3,16 +3,9 @@ using UnityEngine;
 using VRC.SDKBase;
 using VRC.Udon.Common.Interfaces;
 
-// Litter: a few hundred bits of trash on the forest floor, picked up by hand and dropped into trash cans.
-// Free-form and physical: nothing snaps, there is no text and no score.
-// Cheap on purpose: the trash pieces carry no Udon of their own. They are plain colliders with a kinematic rigidbody
-// (no physics cost while they lie still), grouped 32 to a LitterChunk that syncs their state only when one changes.
-// Hands: every piece is an ordinary VRChat pickup (LitterPiece passes its pickup and drop on). Other clients see a held
-// piece ride on the holder's hand bone (the chunk syncs the pose in the hand), so pieces need no object sync.
-// This manager keeps the local bookkeeping: what this player holds, where held pieces ride, and the few pieces this
-// client is letting fall (it reports where each one comes to rest).
-// r31: trash dropped in a can stays in it, packed (LitterChunk shows it inside the can); a camp counselor empties the
-// cans from the counselor board (_EmptyCans).
+// Litter: a few hundred bits of trash, picked up by hand and dropped into trash cans. Pieces carry no Udon sync of their
+// own: LitterChunks sync their state, other clients see held pieces ride the holder's hand bone. This manager keeps the
+// local bookkeeping: what this player holds, where held pieces ride, and the pieces this client is letting fall.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class LitterManager : UdonSharpBehaviour
 {
@@ -90,7 +83,7 @@ public class LitterManager : UdonSharpBehaviour
         if (pk != null && pk.IsHeld) pk.Drop();   // its OnDrop finds nothing held and reports nothing
     }
 
-    // ---- hands ----------------------------------------------------------------------------------------------------
+    // hands
     int Holding(int hand) { return hand == HeldL ? holdL : hand == HeldR ? holdR : holdD; }
     void SetHolding(int hand, int id) { if (hand == HeldL) holdL = id; else if (hand == HeldR) holdR = id; else holdD = id; }
 
@@ -202,7 +195,7 @@ public class LitterManager : UdonSharpBehaviour
         }
     }
 
-    // ---- falling pieces ---------------------------------------------------------------------------------------
+    // falling pieces
     int FallIndex(int id) { for (int k = 0; k < fallN; k++) if (fallId[k] == id) return k; return -1; }
 
     // this client lets the piece fall. report: this client decides where it ends up and tells everyone
@@ -259,7 +252,7 @@ public class LitterManager : UdonSharpBehaviour
         if (fallN > 0) { ticking = true; SendCustomEventDelayedSeconds(nameof(FallTick), 0.25f); }
     }
 
-    // ---- trash cans ----------------------------------------------------------------------------------------------
+    // trash cans
     // a piece this client let fall touched a can's mouth
     public void MouthTouched(LitterBag bag, Collider c)
     {
@@ -298,8 +291,7 @@ public class LitterManager : UdonSharpBehaviour
         return n;
     }
 
-    // a camp counselor emptied the cans (CampCounselor checks who may): every chunk with canned trash is asked to put it
-    // back where it lay at the start. One event per such chunk, to its owner, who syncs the whole chunk once.
+    // every chunk with canned trash is asked (its owner) to put it back where it lay at the start
     public void _EmptyCans()
     {
         if (heldBy == null) Init();
@@ -313,8 +305,7 @@ public class LitterManager : UdonSharpBehaviour
         Debug.Log("[Litter] emptying the trash cans: " + InCans() + " piece(s) in " + sent + " chunk(s)");
     }
 
-    // r33 #7: one can's trash is taken away for good (CampCounselor checks who may). Each chunk holding some of it is
-    // asked (its owner) to remove those pieces; the count shows how many there were as this client sees it.
+    // one can's trash is taken away for good: each chunk holding some is asked (its owner); returns the local count
     public int _EmptyCan(int b)
     {
         if (heldBy == null) Init();
@@ -330,7 +321,7 @@ public class LitterManager : UdonSharpBehaviour
         return n;
     }
 
-    // r33: what this client counts in can b
+    // what this client counts in can b
     public int CountIn(int b)
     {
         if (heldBy == null) Init();

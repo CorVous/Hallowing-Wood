@@ -2,11 +2,8 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// The big dumpster (Cor 12-11: "put a big garbage bin somewhere for people to dump trash cans"). Hold a trash can over its
-// open top and tip it upside down: everything in the can goes, for good, for everyone (LitterManager._EmptyCan, the
-// same as the counselor board's old trash row). The trigger box over the opening sees the can; only the player holding
-// it acts, so one dump sends once. A metal clang plays where the can is, for everyone (the chunk owners' sync hides the
-// trash; the sound is a network event).
+// The big dumpster: hold a trash can over its open top and tip it upside down to empty it for everyone
+// (LitterManager._EmptyCan). Only the holder's client acts, so one dump sends once; the clang is a network event.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class Dumpster : UdonSharpBehaviour
 {

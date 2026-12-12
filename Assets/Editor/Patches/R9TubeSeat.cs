@@ -3,11 +3,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Cor 12-04 (20:12 video 1:00): "I can sit in the tube. I can't grab the tube anymore, and plus the hitbox is still a
-// square instead of an inner tube shape." The seat's Interact ("Sit in the tube") used a box over the whole tube, so
-// the hand and the pointer hit the seat instead of the rim's grab capsules (a ring of 12, already tube-shaped). The
-// seat's box shrinks to the hole in the middle (a trigger, so it never pushes anything): point at the hole to sit,
-// grab the rim to carry. Idempotent. Does not save.
+// Cor 12-04 (20:12 video 1:00): "I can sit in the tube.
 public static class R9TubeSeat
 {
     public static string Apply()

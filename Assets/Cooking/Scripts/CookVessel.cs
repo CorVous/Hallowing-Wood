@@ -5,44 +5,11 @@ using VRC.SDK3.UdonNetworkCalling;
 using VRC.SDKBase;
 using VRC.Udon.Common.Interfaces;
 
-// Skillet (kind 0), bowl (1), plate or tray (2), cutting board (3), egg carton (4) or cup of instant noodles (5): a
-// pickup that food sits in. Syncs its own pose and how much cooked rice is in it; food that sits in it follows it on
-// every client. Dropping the skillet onto a bowl or plate, or tipping the board over one, slides its food in. A carton
-// holds its eggs in fixed cups (`slots`, local points) and takes nothing but `only` food (Cor 12-02 #12: the eggs sit
-// in its cups).
-// Rice (Cor 12-02 #13): the rice spoon serves scoops from the rice cooker; each AddRice (sent to the owner) is one more
-// scoop, shown as the `riceMound` dome growing; turning the dish upside down empties it.
-//
-// Round 9 (Cor's 12-03 VR notes):
-//  #17 cup noodles: Use while holding a cup peels its lid off (or puts it back). With the lid off, bits and slices let
-//      go over it drop into the broth and fan out in it (they "mix in"). Tip the open cup over a bowl and the ramen
-//      pours in: the broth and noodles (`ramenShow`, synced `ramen`) and everything in it go into the bowl, and the cup
-//      is empty. Tipped right over anywhere else it spills (the broth is gone, the bits fall out). A bowl with ramen in
-//      it shows it, and food put in it floats at the broth (`ramenLift`); turning the bowl over empties it, like rice.
-//  Ramen round 2 (Cor 12-03: "the ramen needs boiling water poured in it to cook it, or else it doesn't pour out or
-//      anything or look cooked"): a cup's `ramen` is now 2 dry (a dry noodle brick), 4 cold water on it (nothing
-//      happens), 3 soaking in boiling water (steam; the brick softens and the noodles and broth come up over
-//      `soakSeconds`), 1 ready ramen (pours into a bowl, takes bits as soup), 0 empty. Only a ready cup takes food or
-//      pours. The water comes from the cooking pot (`holdsWater`): dip it in the lake (FireManager.InWater) or pour a
-//      bucket of water into it (a FireBucket pouring water over it), set it on the fire, and after `boilSeconds` of
-//      full heat it boils (bubbles, steam; synced `water`: 0 none, 1 water, 2 boiling, it cools back off the fire).
-//      Tip the held pot over an open dry cup and it fills it (boiling: it cooks, cold: it doesn't); tipped right over
-//      anywhere else the water is gone. One int per pot and per cup; the soak and the heat are timed on each client.
-//  #27 the skillet is only grabbed by its handle: its pickup box is the handle, and in VR (where the pickup laser
-//      reaches as far as `proximity`, so a hand at the pan pointing at the handle took it from there) its proximity is
-//      `vrProximity`, so the hand has to be at the handle itself.
-//
-// Round 23 (Cor 12-03, condiment bottles): a bowl or plate squirted into with nothing on it under the nozzle takes the
-// drizzle itself (network event NetSauce to the owner, up to 3 in the synced long `sauce`, drawn by SauceBook on its
-// floor, over any rice); turning it over empties it, like rice.
-//
-// r31b (Cor 12-04: "Should probably optimize the food in general"): a dish that is just standing there sleeps, like
-// food (CookFood). Awake (the old per-frame work) while held, for a second after anything happens to it (picked up, let
-// go, synced in with a new pose, rice / ramen / sauce / water / lid), while it moves (a fall, the owner's pose sliding in
-// on other clients), while a cup soaks and always for the water pot. Asleep it takes a look every ~0.5 s (moved by
-// something else? then it wakes). `movedAt` says when its pose last changed: the food in it follows only then. The
-// skillet's sizzle / steam / smoke goes quiet (no per-frame work) while there is nothing to hear or see, and only looks
-// for food in the pan while the pan is near a lit fire.
+// A dish food sits in: skillet (kind 0), bowl (1), plate or tray (2), cutting board (3), egg carton (4), noodle cup (5).
+// Syncs its pose, rice, ramen, lid, pot water and sauce; food in it follows it on every client.
+// Noodle cup `ramen`: 0 empty, 1 ready, 2 dry, 3 soaking in boiling water, 4 cold water. Pot `water`: 0 none, 1, 2 boiling.
+// Sleeps like CookFood: per-frame work only while held, moving, soaking, a pot or a pan, or for a second after a change;
+// asleep it polls every ~0.5 s. `movedAt` is when its pose last changed (food in it follows only then).
 [UdonBehaviourSyncMode(BehaviourSyncMode.Continuous)]
 public class CookVessel : UdonSharpBehaviour
 {
@@ -53,23 +20,22 @@ public class CookVessel : UdonSharpBehaviour
     public string only = "";            // food kind this holder takes ("" = any)
     public Transform riceMound;         // bowls, plates, skillet: the cooked-rice dome (mesh 0.05 m radius, 0.025 m high)
     public int riceMax = 4;
-    public AudioSource sizzle;          // skillet only: louder the hotter it is while food is in it (Cor 12-02 round 3)
+    public AudioSource sizzle;          // skillet only: louder the hotter it is while food is in it
     public float sizzleVolume = 0.55f;
-    public float volGain = 1f;          // the player's Camp volume (set by CampVolume): times the sizzle's target, so it fades to it
+    public float volGain = 1f;          // the player's Camp volume (set by CampVolume)
     public Vector2 halfSize;            // cutting board: half its top's size (local x, z); food lies anywhere on it
-    // skillet (Cor 12-02 round 6 #21 "visual feedback while cooking"): steam rises while food in it is heating, more the
-    // hotter it is, and smoke once something in it is burning. Every client works it out (no sync).
+    // skillet: steam while food in it heats, smoke once something burns (worked out on every client, no sync)
     public ParticleSystem steam, smoke;
     public float steamRate = 14f, smokeRate = 8f;
     float sizzleT, sizzleTarget, steamTarget, smokeTarget, steamNow, smokeNow;
 
-    [Header("Ramen (#17)")]
+    [Header("Ramen")]
     public GameObject ramenShow;        // the broth and noodles in a cup or a bowl
     public float ramenLift = 0.012f;    // how far over surfaceY food floats while there is ramen in it
     public GameObject lidClosed, lidOpen;   // a cup's lid, on / peeled back
     public float mouthY = 0.09f;        // a cup: the height of its rim (local), where it pours from
 
-    [Header("Water and dry noodles (ramen round 2)")]
+    [Header("Water and dry noodles")]
     public bool holdsWater;             // the cooking pot
     public GameObject waterShow;        // the pot's water / the water in a cup
     public ParticleSystem bubbles;      // the pot boiling
@@ -79,23 +45,21 @@ public class CookVessel : UdonSharpBehaviour
     public FireManager fireManager;     // the lake / water sources (InWater)
     public FireBucket[] buckets;        // buckets that can pour water into the pot
 
-    [Header("Grab (#27)")]
+    [Header("Grab")]
     public float vrProximity;           // > 0: the pickup's reach for players in VR
 
     [UdonSynced] Vector3 syncPos;
     [UdonSynced] Quaternion syncRot = Quaternion.identity;
-    // r10 (Cor 12-05: held items must follow other players' hands smoothly): while held, which of the owner's hands
-    // (0 left, 1 right, -1 none) and the pose in that hand bone. Others put the dish on that bone every frame through
-    // rideTick (an ItemTickLate, on only while someone else holds it), instead of easing to the synced pose.
+    // held: the owner's hand (0 left, 1 right, -1 none) and the pose in that hand bone; others follow it in _LateTick
     [UdonSynced] sbyte ride = -1; [UdonSynced] Vector3 rOff; [UdonSynced] Quaternion rRot = Quaternion.identity;
     [HideInInspector] public ItemTickLate rideTick;
     [UdonSynced] public int rice;
     [UdonSynced] public int ramen;
     [UdonSynced] public bool lidOff;
     [UdonSynced] public int water;      // the pot: 0 none, 1 water, 2 boiling
-    [UdonSynced] public long sauce;     // round 23: up to 3 drizzles, 21 bits each (SauceBook)
+    [UdonSynced] public long sauce;     // up to 3 drizzles, 21 bits each (SauceBook)
 
-    [Header("Sauce (round 23)")]
+    [Header("Sauce")]
     public SauceBook sauceBook;
     public Transform sauceRoot;         // bowls and plates: the 3 drizzle renderers
     long shownSauce; float shownSauceLift = -1f;
@@ -105,10 +69,9 @@ public class CookVessel : UdonSharpBehaviour
     int shownRice = -1, shownRamen = -1; int shownLid = -1;
     bool held;
     [HideInInspector] public bool pendingRamen;   // ramen on its way in (the pour sets it while the food lands)
-    [HideInInspector] public int pendingRice;     // r25b: scoops on their way in (MoveContents sets it while the food lands)
+    [HideInInspector] public int pendingRice;     // scoops on their way in (MoveContents sets it while the food lands)
 
-    // r31: this dish's index in kitchen.vessels (looked up once), and the kitchen's list of dishes that are on
-    // (`kitchenIdx` is written by the R9KitchenIdx patch, so a world load does not search 1,500 entries 1,500 times)
+    // index in kitchen.vessels, prefilled by an editor patch so a world load does not search for it
     public int kitchenIdx = -1;
     int myIdx = -2;
     public int MyIdx()
@@ -122,9 +85,8 @@ public class CookVessel : UdonSharpBehaviour
     void OnEnable() { if (kitchen != null) kitchen._VesselOn(MyIdx()); Wake(); }
     void OnDisable() { if (kitchen != null) kitchen._VesselOff(MyIdx()); }
 
-    // ---- r31b sleep ---------------------------------------------------------------------------------------------------
     [HideInInspector] public float movedAt = -99f;   // last time its pose changed (food in it follows for half a second after)
-    float wakeUntil, nextTick;
+    float wakeUntil;
     bool hasSizzle, hasRice, hasRamen, hasSauce, quiet;   // null checks are Udon calls: done once
 
     public void Wake()
@@ -134,8 +96,7 @@ public class CookVessel : UdonSharpBehaviour
         if (rideTick != null && !rideTick.enabled) rideTick.enabled = true;
     }
 
-    // r10 (12-05 perf): no Update of its own. rideTick (ItemTickLate) runs _Tick while it is awake, held or in someone
-    // else's hand; asleep it is switched off and _Poll looks every ~0.5 s (what the old asleep Update did).
+    // No Update: rideTick (ItemTickLate) runs _Tick / _LateTick while awake; asleep it is off and _Poll looks every ~0.5 s.
     bool polling;
     void Poll()
     {
@@ -152,7 +113,7 @@ public class CookVessel : UdonSharpBehaviour
         Poll();
     }
 
-    // the cheap "show what the synced state says" part of the old Update (all compare-and-skip)
+    // show what the synced state says (all compare-and-skip)
     void Looks()
     {
         if (hasRice && rice != shownRice) ShowRice();
@@ -189,7 +150,7 @@ public class CookVessel : UdonSharpBehaviour
         syncPos = transform.position; syncRot = transform.rotation; lastP = syncPos; lastQ = syncRot;
         hasSizzle = sizzle != null; hasRice = riceMound != null; hasRamen = ramenShow != null; hasSauce = sauceRoot != null;
         Wake();
-        nextTick = Time.time + (MyIdx() % 23) * 0.02f;
+        // the skillet is grabbed only by its handle: in VR the pickup reach is shortened to `vrProximity`
         if (vrProximity > 0f)
         {
             VRCPlayerApi me = Networking.LocalPlayer;
@@ -198,14 +159,11 @@ public class CookVessel : UdonSharpBehaviour
         }
     }
 
-    // was Update (r10: called by rideTick while awake)
     public void _Tick()
     {
         if (hasSizzle) Sizzle();
         float now = Time.time;
-        // r31b: the water pot (fills, heats, pours every frame) and a soaking cup (its soak is timed every frame on every
-        // client) never sleep. r10: nor a pan that can sizzle (its sound follows the food's heat); a dish in someone
-        // else's hand stays awake for _LateTick
+        // never asleep: the water pot, a pan that can sizzle, a soaking cup, a dish in someone else's hand
         if (!held && ride < 0 && now >= wakeUntil && !holdsWater && !hasSizzle && !(kind == 5 && ramen == 3))
         {
             Looks();
@@ -233,12 +191,12 @@ public class CookVessel : UdonSharpBehaviour
             if (holdsWater) PotTick();
             return;
         }
-        // r10: in someone else's hand: _LateTick puts it there
+        // in someone else's hand: _LateTick puts it there
         if (ride >= 0) { float w0 = now + 0.5f; if (w0 > wakeUntil) wakeUntil = w0; return; }
-        // r25b #13: not ours (it may have been handed over mid-fall): no physics here, the owner's pose leads
+        // not ours (maybe handed over mid-fall): no physics here, the owner's pose leads
         if (!rbLooked) { rbLooked = true; bodyRb = GetComponent<Rigidbody>(); }
         if (bodyRb != null && !bodyRb.isKinematic) bodyRb.isKinematic = true;
-        // r31b: slide to the owner's pose until it is there (0.1 mm, ~0.03 degrees), then snap and stop
+        // slide to the owner's pose until it is there (0.1 mm, ~0.03 degrees), then snap and stop
         Vector3 cp = transform.position; Quaternion cr = transform.rotation;
         if ((cp - syncPos).sqrMagnitude < 0.00000001f && Mathf.Abs(Quaternion.Dot(cr, syncRot)) > 0.9999999f)
         {
@@ -253,7 +211,7 @@ public class CookVessel : UdonSharpBehaviour
 
     Rigidbody bodyRb; bool rbLooked;
 
-    // r25b #14: the pot's heat is this client's own: taking it (back) over, start from what the synced water says
+    // the pot's heat is local to the owner: a new owner starts from what the synced water says
     public override void OnOwnershipTransferred(VRCPlayerApi player) { tempInit = false; Wake(); }
 
     // every client works it out for itself: heat at the pan and whether any food sits in it (or on bread in it)
@@ -266,9 +224,8 @@ public class CookVessel : UdonSharpBehaviour
             if (kitchen == null || kitchen.foods == null) return;
             int idx = MyIdx(); bool food = false; float burnt = 0f;
             int nf = kitchen.foods.Length;
-            int[] live = kitchen.live; int ln = kitchen.liveN;   // r31: only the foods that are out
-            // r31b: the heat first (no lit fire anywhere: none, without asking every campfire); off the heat nothing in
-            // the pan matters (every target below is heat times something), so the foods are not looked through
+            int[] live = kitchen.live; int ln = kitchen.liveN;
+            // heat first: off the heat every target below is zero, so the foods are not looked through
             float h = kitchen.anyHeat ? kitchen.HeatAt(transform.position) : 0f;
             if (h <= 0f) ln = 0;
             for (int j = 0; j < ln; j++)
@@ -291,7 +248,7 @@ public class CookVessel : UdonSharpBehaviour
             }
             if (sizzleTarget > 0f || steamTarget > 0f || smokeTarget > 0f) quiet = false;
         }
-        // r31b: silent, no steam, no smoke, and nothing coming: nothing to do until the next look
+        // silent, no steam, no smoke, and nothing coming: nothing to do until the next look
         if (quiet) return;
         float v = Mathf.MoveTowards(sizzle.volume, sizzleTarget * volGain, Time.deltaTime * 0.8f);
         if (v != sizzle.volume) sizzle.volume = v;
@@ -324,13 +281,11 @@ public class CookVessel : UdonSharpBehaviour
     // food let go over it may go in (a closed noodle cup takes nothing)
     public bool Accepts() { return kind != 5 || (lidOff && ramen == 1); }
 
-    // ---- rice -------------------------------------------------------------------------------------------------------
     // one more scoop; the spoon sends it to whoever owns this dish (no ownership grab, so nobody's held bowl is pulled away)
     public void AddRice() { if (riceMound != null && rice < riceMax) rice++; Wake(); }
 
     public bool TakesRice() { return riceMound != null; }
 
-    // ---- round 23 sauce ---------------------------------------------------------------------------------------------
     public bool TakesSauce() { return sauceBook != null && sauceRoot != null && (kind == 1 || kind == 2); }
 
     public Vector3 SauceTopWorld() { return transform.TransformPoint(new Vector3(0f, surfaceY + RiceLift(), 0f)); }
@@ -347,7 +302,7 @@ public class CookVessel : UdonSharpBehaviour
         sC = new Vector3(0f, surfaceY + RiceLift() + 0.001f, 0f);
         sHL = halfSize.x > 0f ? halfSize.x * 0.75f : innerRadius * 0.6f;
         sHS = halfSize.x > 0f ? halfSize.y * 0.75f : innerRadius * 0.6f;
-        // r33: over a rice ball, the drizzle stays on its top
+        // over a rice ball, the drizzle stays on its top
         float rr = RiceBallRadius();
         if (rr > 0f) { sHL = Mathf.Min(sHL, rr * 0.5f); sHS = Mathf.Min(sHS, rr * 0.5f); }
     }
@@ -371,12 +326,8 @@ public class CookVessel : UdonSharpBehaviour
         Debug.Log("[Cook] sauce " + (drizzle & 7) + " into " + name + " (" + sauceBook.Count(sauce) + ")");
     }
 
-    // ---- r33 (Cor 12-04 VOD 7:35-9:17, 24:21): rice is a rounded ball, food sits on it and on the dish's real floor ----
-    // Scoop k is a ball of rice (the rice_mound dome, made upright and 0.1 m across x 0.025 m high by the R9RiceShapes
-    // patch) 3 cm in radius, growing 7 mm a scoop, 0.8 as high as it is wide; in a curved bowl its base sits where the
-    // bowl's wall is that wide, so it fills the bottom and domes up out of it. `floorProfile` (R9RiceShapes, measured
-    // from each dish's mesh) is the height of the dish's inside over surfaceY at innerRadius * i / (n - 1): food is laid
-    // on that curve, not on a flat floor that cut through a bowl's wall.
+    // Rice: scoop k is a dome 3 cm in radius growing 7 mm a scoop, 0.8 as high as wide, its base where the bowl is that
+    // wide. floorProfile: the dish's inside height over surfaceY at innerRadius * i / (n - 1) (measured from the mesh).
     public float[] floorProfile;
 
     float RiceRadius(int k) { return Mathf.Min(innerRadius * 0.85f, 0.03f + 0.007f * (k - 1)); }
@@ -394,7 +345,7 @@ public class CookVessel : UdonSharpBehaviour
         return Mathf.Lerp(floorProfile[i], floorProfile[i + 1], x - i);
     }
 
-    int RiceNow() { return riceMound == null ? 0 : Mathf.Min(riceMax, rice + pendingRice); }   // r25b: rice on its way in counts
+    int RiceNow() { return riceMound == null ? 0 : Mathf.Min(riceMax, rice + pendingRice); }   // rice on its way in counts
     public float RiceBallRadius() { int rc = RiceNow(); return rc > 0 ? RiceRadius(rc) : 0f; }
 
     // where food lies at distance d from the middle, over surfaceY: the dish's floor, the rice ball over it, the broth
@@ -424,7 +375,7 @@ public class CookVessel : UdonSharpBehaviour
         return d < RiceRadius(rc) + 0.015f && lp.y < surfaceY + SurfaceAt(d) + 0.025f && lp.y > RiceBase(rc) - 0.03f;
     }
 
-    // r33: an eating spoon ate a scoop's worth (sent to whoever owns this dish)
+    // an eating spoon ate a scoop's worth (sent to whoever owns this dish)
     public void RemoveRice() { if (rice > 0) rice--; Wake(); }
 
     void ShowRice()
@@ -437,7 +388,6 @@ public class CookVessel : UdonSharpBehaviour
         riceMound.localScale = new Vector3(r, RiceHeight(rice) / 0.025f, r);
     }
 
-    // ---- ramen (#17) ------------------------------------------------------------------------------------------------
     public bool TakesRamen() { return ramenShow != null && kind == 1; }
 
     // food in it floats in broth (no piling up into a tower)
@@ -480,7 +430,6 @@ public class CookVessel : UdonSharpBehaviour
         }
     }
 
-    // ---- water and dry noodles (ramen round 2) ------------------------------------------------------------------------
     // the pot's owner: fill it (dipped in the lake, or a bucket of water poured over it), heat it, pour it
     void PotTick()
     {
@@ -564,11 +513,10 @@ public class CookVessel : UdonSharpBehaviour
         Own(); lidOff = !lidOff; Wake();
     }
 
-    // while you hold a dish its colliders are off for you, so your other hand grabs the food in it instead of the dish
-    // again (Cor 12-02 round 3); others still see and grab nothing different (their copy is untouched)
+    // while you hold a dish its colliders are off for you, so your other hand grabs the food in it, not the dish
     public override void OnPickup() { Own(); held = true; ride = -1; SetGrabbable(false); Wake(); movedAt = Time.time; SendCustomEventDelayedFrames(nameof(_CaptureRide), 2); }
 
-    // r10: the owner notes the dish's pose in the holding hand once (others then follow that hand)
+    // the owner notes the dish's pose in the holding hand once (others then follow that hand)
     public void _CaptureRide()
     {
         if (!held || !Networking.IsOwner(gameObject)) return;
@@ -613,15 +561,14 @@ public class CookVessel : UdonSharpBehaviour
         held = false; Wake(); movedAt = Time.time;
         if (Networking.IsOwner(gameObject)) ride = -1;
         SetGrabbable(true);
-        // r25b #15: taken out of our hand by someone else (they own it now): their client decides where it goes
+        // taken out of our hand by someone else (they own it now): their client decides where it goes
         if (!Networking.IsOwner(gameObject))
         {
             Rigidbody orb = GetComponent<Rigidbody>();
             if (orb != null) orb.isKinematic = true;
             return;
         }
-        // the skillet let go over a bowl or plate, or the board tipped over one: the food slides in (r25b: only when
-        // there is something in it; an empty pan let go near a bowl stays where it was let go)
+        // the skillet let go over a bowl or plate, or the board tipped over one: its contents slide in
         if (kitchen != null && (kind == 0 || (kind == 3 && transform.up.y < 0.6f)))
         {
             CookVessel to = kitchen.VesselNear(transform.position, this, 0.12f);
@@ -632,12 +579,10 @@ public class CookVessel : UdonSharpBehaviour
                 Settle();   // tipped out over a bowl: set it down beside it
             }
         }
-        // r25b: the colliders were off while held, so a HeldGhost that ran its drop before this found nothing to lift
-        // out of the ground; settle again now they are on (a no-op when nothing sank)
+        // the colliders were off while held, so a HeldGhost that ran its drop first found nothing to lift: settle again
         HeldGhost hg = GetComponent<HeldGhost>();
         if (hg != null) hg.SettleSelf();
-        // the pan has no physics: it stays exactly where it's let go, at any angle (Cor 12-02 round 3: "so that people can
-        // just set it wherever"); bowls and plates fall and land with normal physics
+        // the pan stays exactly where it's let go, at any angle; bowls and plates fall with normal physics
         Rigidbody rb = GetComponent<Rigidbody>();
         if (kind == 0 || rb == null)
         {
@@ -670,7 +615,7 @@ public class CookVessel : UdonSharpBehaviour
         SendCustomEventDelayedSeconds(nameof(FallTick), 0.2f);
     }
 
-    // rest on whatever is below, upright (scripted demo)
+    // rest on whatever is below, upright
     public void Settle()
     {
         RaycastHit hit;

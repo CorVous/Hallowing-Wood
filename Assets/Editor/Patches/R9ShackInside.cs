@@ -5,13 +5,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Cor 12-04 (20:12 video 3:30): "Everything should just spawn inside the shack. It is a bit weird to click a button and
-// then it's not inside the shack." The camp kit's spots (Supply/CampKit/KitSpots, outside on and by the kit counter)
-// and the rice cooker / spoon spots (OneBoardSpots, at the picnic table) move onto the shack's floor: a 0.33 m grid over
-// the deck (R6Deck), keeping only cells with nothing in them up to 1 m (furnishings, shelves, the bag pile, other
-// spots' items) and clear of the doorway (1 m from R6Door), nearest the middle first. Each pool's four spawn places
-// step 9 cm sideways so two quick presses don't land inside each other. The tents stay outside (a kit is bigger than
-// the shack). Idempotent (the spots are re-laid every run). Does not save.
+// Cor 12-04 (20:12 video 3:30): "Everything should just spawn inside the shack.
 public static class R9ShackInside
 {
     public static string Apply()

@@ -3,9 +3,8 @@ using UnityEngine;
 using VRC.SDKBase;
 using VRC.SDK3.Rendering;
 
-// Test only (export flag -fogAvatarTest): flips the fog's depth guard (global _UdonFogNoDepthGuard, see
-// Tools/redsim_fog_depthguard.py) off and on every `period` seconds so one recording shows avatars and an unlit cube
-// (missing from the depth texture) in the RED_SIM fog with and without it. Logs each phase for lining up the video.
+// Test only (export flag -fogAvatarTest): flips the fog's depth guard (_UdonFogNoDepthGuard) every `period` seconds
+// and logs each phase for lining up a recording.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class FogDepthTest : UdonSharpBehaviour
 {

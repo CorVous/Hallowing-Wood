@@ -8,23 +8,8 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using VRC.SDK3.Components;
 
-// Round 23 sauce drizzles (Cor 12-03: "do the condiments put condiments on food?" -> "yes to sauce drizzling, and make it
-// like, squiggly pattern"), applied IN PLACE to the open scene (Assets/Campsite/TestForestVRC.unity). Idempotent: run it
-// twice and nothing doubles. It does not save the scene. Run it after R9Condiments (the bottles) and the cooking patches.
-//   Assets   Assets/Cooking/Models/sauce/sauce_squiggles.asset: the squiggle ribbons (a glossy half-round bead wiggling
-//            along +X on y = 0, `Lens` x `Amps` x 2 phases) and a small drop mesh for the stream; Campsite/Prop Fade
-//            materials Sauce.mat (white: the colour per drizzle comes from SauceBook) and Sauce_drops_<kind>.mat.
-//   Book     one SauceBook ("R23SauceBook", under the kitchen): the meshes, their sizes, a colour per kind.
-//   Food     every CookFood in the scene (table, huts' R15Stock, pools, hidden pieces): a "Sauce" child with three drizzle
-//            renderers (off until sauced), and per form where its top is (sauceTop / sauceSpan, from its mesh vertices:
-//            the part of the top within a few mm of its highest point, so a drizzle on a round potato or egg stays on
-//            its crown).
-//   Dishes   every bowl and plate (CookVessel kind 1, 2): a "Sauce" child the same way.
-//   Bottles  every condiment bottle pickup (PH_<name>, "R15 bottle <n> <name>", copies "... (1)", anything already
-//            carrying a CondimentBottle): a CondimentBottle with its sauce kind, a "SauceNozzle" at the top of the
-//            bottle with the stream particles, a "SauceAudio" source with the squirt clips; the pickup's Use is
-//            "Squeeze" (auto hold, so the trigger is Use in VR).
-// WireAll() is the reusable setup: call it again after copying bottles, food or dishes and the new ones get wired.
+// Round 23 sauce drizzles (Cor 12-03: "do the condiments put condiments on food?" -> "yes to sauce drizzling, and make
+// it like, squiggly pattern"), applied IN PLACE to the open scene (Assets/Campsite/TestForestVRC.unity).
 public static class R9Sauce
 {
     const string FadeShader = "Campsite/Prop Fade";
@@ -104,7 +89,6 @@ public static class R9Sauce
     static int SyncedBehaviours() =>
         Object.FindObjectsOfType<VRC.Udon.UdonBehaviour>(true).Count(u => u.SyncMethod == VRC.SDKBase.Networking.SyncType.Continuous || u.SyncMethod == VRC.SDKBase.Networking.SyncType.Manual);
 
-    // ================================================================================================================= bottles
     static int KindOf(GameObject g)
     {
         var cb = g.GetComponent<CondimentBottle>();
@@ -195,7 +179,6 @@ public static class R9Sauce
         return list.ToArray();
     }
 
-    // ================================================================================================================= food
     // returns true when its sauce holder is new
     static bool Food(CookFood f, SauceBook book, Material mat)
     {
@@ -306,7 +289,6 @@ public static class R9Sauce
         return b;
     }
 
-    // ================================================================================================================= book
     static SauceBook Book(CookKitchen kitchen, Mesh[] meshes)
     {
         var t = kitchen.transform.Find("R23SauceBook");
@@ -335,7 +317,6 @@ public static class R9Sauce
         return m;
     }
 
-    // ================================================================================================================= meshes
     static void Folder(string path)
     {
         if (AssetDatabase.IsValidFolder(path)) return;

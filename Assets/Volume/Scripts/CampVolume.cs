@@ -4,27 +4,11 @@ using VRC.SDK3.Persistence;
 using VRC.SDKBase;
 using VRC.Udon;
 
-// Each player's own sound levels (Cor 12-03 r31, "a board by the bus with volume sliders"). One in the scene
-// (VolumeKit/CampVolume, made by R9Volume). Five rows: Master, Music, Nature, Camp, Footsteps. A row's level is
-// 0..1 and the sound it lets through is Curve(level), times the Master's. r33 (Cor 12-04, 1:41: "make it so that
-// everything is around 50% ... don't actually change the value, but make it so that people can make it louder or
-// quieter from this default"): a row starts at 0.5, which lets the sounds through exactly as mixed (gain 1). Below the
-// middle the gain is (level / 0.5) squared (half way down is about half as loud to the ear, the quiet end has room);
-// above it the gain climbs straight to 2 at the top. An AudioSource can't play louder than volume 1, so a sound
-// already mixed at full volume stops getting louder there; the quieter-mixed ones (most of them) can double. Local only: nothing is synced, every
-// player hears their own mix. Saved in PlayerData ("camp.volume": one byte per row, the level in percent, +128 when
-// muted) and put back when the player's data comes in on join (OnPlayerRestored), so it is the same next visit.
-// r33: saved under "camp.volume2" (the old key held levels where 100% was the mix; read with that meaning they would
-// all play twice as loud), so everyone starts at the middle once.
-// How the levels reach the sounds, three ways (wired by R9Volume, nothing to do per frame):
-//  - scripts that set their sources' volume themselves (AmbiencePlayer, Campfire, FireManager, CookVessel,
-//    FootstepPlayer, SwimPlayer) have a float `volGain`; it is pushed into them on a change and they multiply by it
-//    (their fades and loops take the new level on their next tick),
-//  - every other source in the world (boomboxes, sauce bottles, the knife, dig boxes, the cabin lock) only has
-//    PlayOneShot or Play called on it, never its volume set: here its volume = its scene volume x its row's gain,
-//  - the rain (RED_SIM GPU Rain, paid package, by UdonBehaviour so this compiles without it): its SoundVolume =
-//    its scene value x the Nature gain.
-// Other scripts can also read Gain(row) or the four public gains, and watch `version` (it goes up on every change).
+// Each player's own sound levels (Master, Music, Nature, Camp, Footsteps), local only, saved in PlayerData and restored on
+// join. A row's level is 0..1; 0.5 plays sounds as mixed, below that the gain is (level / 0.5)^2, above it climbs to 2.
+// The gains reach the sounds three ways: scripts with a `volGain` field get it pushed (pushTo), other sources get
+// volume = scene volume x gain (sources), and the RED_SIM rain's SoundVolume = scene value x Nature (by UdonBehaviour, so
+// this compiles without that package). Others may read Gain(row) or the public gains and watch `version`.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class CampVolume : UdonSharpBehaviour
 {

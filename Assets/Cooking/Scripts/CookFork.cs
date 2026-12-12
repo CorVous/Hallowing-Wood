@@ -3,11 +3,8 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// 12-08 (Cor's queue: "fork picks up food", the eating spoon already works). The fork spears a piece of food: in VR when
-// its tines touch one, on desktop with Use near one. The food rides the tines (CookFood.Spear: the holder takes it over
-// and everyone sees it on that hand). Bring it to your mouth and it is eaten (desktop: Use again); let go of the fork and
-// the food drops. Only the holder looks, every other frame while it is in their hand; nothing runs otherwise.
-// A slice of bread carrying food is not speared (it would take the sandwich apart).
+// Fork: spears food its tines touch (VR) or Use near one (desktop); the food rides the tines (CookFood.Spear) and is
+// eaten at the mouth (desktop: Use again). Only the holder looks, every other frame. Bread carrying food is not speared.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class CookFork : UdonSharpBehaviour
 {

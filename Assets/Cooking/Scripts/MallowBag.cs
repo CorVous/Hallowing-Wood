@@ -1,10 +1,8 @@
 using UdonSharp;
 using UnityEngine;
 
-// r36: a bag of marshmallows from the supply shack (pool of 20). Use while holding it (desktop and VR) takes one out: it
-// floats just above the bag's mouth to be grabbed, or poked with a stick's tip (MallowKit.Dispense). VR: reaching into
-// the mouth with your free hand does the same (MallowKit's tick). The marshmallows are one shared set of 40, not the
-// bag's own, so a bag put back with "Put everything back" takes nothing with it. Synced by its VRCObjectSync only.
+// A bag of marshmallows: Use while holding it takes one out of MallowKit's shared set (it floats at the mouth).
+// Synced by its VRCObjectSync only.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class MallowBag : UdonSharpBehaviour
 {

@@ -3,39 +3,15 @@ using UnityEngine;
 using VRC.SDKBase;
 using VRC.Udon.Common;
 
-// Swimming in the lake (Cor 12-02), local to each player: nothing is synced. Built by CampsiteSwim.Setup()
-// (Assets/Swim/Editor), which bakes the lake's water depth on a grid so a lookup is one bilinear sample.
-//
-// Where the water is deeper than swimDepth (the 15 cm wading trail never is), and the player's feet are under the
-// surface, gravity goes off and the player floats:
-//  - the move stick swims along the head's direction (look down and push forward to dive), floaty, with drag;
-//  - holding jump swims forward along the head's direction at jumpSwimSpeed (desktop and lazy-VR swimmers keep up);
-//  - a tap of jump (released within tapSeconds) with the head near the surface hops out: up and a little forward,
-//    just enough for the feet to clear the surface by hopClear (dock, bank); gravity comes back until the player is in the water again;
-//  - with no input the head drifts up to the surface and bobs there; the player can't rise out of the water by swimming.
-// Leaving deep water (wading out at the shore, a teleport, a respawn) gives the normal walk back.
-//
-// The river too (Cor 12-03: "Can we get the underwater effect for the river as well? And the swimming?"). Its surface
-// slopes downstream, so it has its own bake (R9RiverSwim, from the river ribbon in the scene and the terrain): the centre
-// line with the water height at each point, and the depth on a strip along it (1.5 m along, 1 m across). A lookup finds
-// the nearest stretch of the centre line through a coarse map (24 m cells: -1 away from the river, so almost every
-// lookup off the river is one array read), then one bilinear sample of the strip. The river's channel is only ~1.2 m
-// deep in the middle, so it swims a little shallower (riverSwimDepth); the shallow sides stay wading.
-//
-// While the head is under the surface: the underwater screen effect (Mochie Underwater Visuals: tint, fog, blur,
-// caustics) follows the head, an underwater loop plays, and the global _UdonCampUnderwater = 1 turns off the RED_SIM
-// fog (patched in place by Tools/redsim_fog_underwater.py). Splashes play going in and coming out, for everyone:
-// each client watches the other players' positions 4 times a second, so nothing goes over the network.
-// Under the water the world's non-water sounds are low-passed and quieter (filters added to their sources by
-// CampsiteSwim.Muffle, off above water), and voices are muffled: everyone's while your head is under, and a player's
-// own while their head is under (each client checks the heads itself).
-//
-// Sprint on land (Cor 12-04: "if you double tap your walk button, it makes you go at 2x speed"). Udon can't read a
-// walk button, so it watches the move stick (W/A/S/D on desktop): a short push past sprintPush, back to rest (under
-// sprintRest), and a second push within sprintGap turns sprint on: walk, run and strafe speeds x sprintMult. It stays on
-// while the stick is off rest and ends after sprintRestOff seconds at rest. It lives here because this script already
-// owns the speeds while swimming: sprint never starts in the water, and going in ends it first, so StartSwim saves (and
-// StopSwim restores) the normal speeds, never the doubled ones. Sprint saves what it found and puts exactly that back.
+// Swimming in the lake and the river, local to each player (nothing synced). Depth comes from baked grids: the lake's
+// on a regular grid, the river's on a strip along its centre line (found through a coarse hint map).
+// In deep enough water with the feet under the surface, gravity goes off: the stick swims along the head's direction,
+// holding jump swims forward, a tap of jump near the surface hops out, and with no input the head drifts up and bobs.
+// With the head under: the underwater effect follows the head, a loop plays, _UdonCampUnderwater = 1 turns off the
+// RED_SIM fog, world sounds are muffled and voices muffled (yours or theirs under). Everyone's splashes are worked out
+// locally from player positions, 4 times a second.
+// Also sprint on land: Udon can't read a walk button, so a double tap of the move stick multiplies the speeds until the
+// stick rests. It lives here because swimming also owns the speeds: going in ends sprint first.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class SwimPlayer : UdonSharpBehaviour
 {
@@ -90,7 +66,7 @@ public class SwimPlayer : UdonSharpBehaviour
     public float volGain = 1f;          // the player's Nature volume (set by CampVolume): times the loops and the splashes
     public float pollSeconds = 0.25f;   // other players' splashes and voices
 
-    [Header("Muffle under water (Cor 12-02): the world's non-water sounds, and voices")]
+    [Header("Muffle under water: the world's non-water sounds, and voices")]
     public AudioLowPassFilter[] muffleLowPass;   // one per muffled source, disabled above water (no DSP cost)
     public AudioReverbFilter[] muffleDuck;       // the same sources: room/reverb off, only the dry level, i.e. a gain
     public float muffleCutoff = 650f;            // Hz
@@ -100,10 +76,10 @@ public class SwimPlayer : UdonSharpBehaviour
                                                  // over this range, so a short range muffles nearby voices too
     public float voiceGainDefault = 15f, voiceFarDefault = 25f, voiceNearDefault = 0f;
 
-    [Header("Sprint on land (Cor 12-04): double tap the move stick / W")]
+    [Header("Sprint on land: double tap the move stick / W")]
     public bool sprintEnabled = true;
     public float sprintMult = 2f;       // times the walk, run and strafe speeds found when sprint starts
-    public float sprintPush = 0.9f;   // r35: 0.7 caught ordinary VR stick nudges     // stick past this is a push
+    public float sprintPush = 0.9f;     // stick past this is a push
     public float sprintRest = 0.3f;     // stick under this is at rest
     public float sprintTapMax = 0.25f;   // the first push must be shorter than this (a tap, not a walk)
     public float sprintGap = 0.25f;     // and the second push must come within this of letting go
@@ -297,9 +273,8 @@ public class SwimPlayer : UdonSharpBehaviour
 
     void Swim(float dt, Vector3 head, Vector3 feet, Quaternion look)
     {
-        // r25b: a short avatar (or a player lying down) has its feet near its head: floating the head up to the surface
-        // lifted the feet past the leave line (feetUnder * 0.4), swimming stopped, gravity pulled it under and it
-        // started again (a splash loop). The swimmer's feet now also stay under feetCap, a little below that line.
+        // the feet also stay under feetCap (below the leave line), or a short avatar floating up would leave and re-enter
+        // the water in a loop
         float feetCap = level - feetUnder * 0.5f;
         Vector3 wish = look * new Vector3(moveH, 0f, moveV);
         if (wish.sqrMagnitude > 1f) wish.Normalize();

@@ -3,32 +3,11 @@ using UnityEngine;
 using VRC.SDKBase;
 
 // A loose pickup on the forest floor: a piece of firewood, a stick or a pine cone.
-// Firewood can be split with the axe wherever it lies (not while held), but only standing on end (Cor 12-03 r31: "the wood
-// kind of has to be sitting vertically"): Axe asks Tilt(), the angle of the piece's length axis (`lengthAxis`, local) from
-// straight up or down. Every split makes exactly two pieces (Cor 12-03 r31: "just make it so that it just splits into
-// two"): a round into two halves, a half into two quarters, a quarter into two eighths, an eighth into two sixteenths.
-// Only the sixteenths are kindling (Cor 12-03 r31: "only kindling once you've split it into sixteenths"): they burn like
-// the forest sticks and catch from a match or the lighter; eighths burn like quarter logs and need a fire to catch.
-// Rounds, halves and quarters are pre-placed (inactive) siblings (`splitInto`); they appear where this piece is and get
-// pushed apart across the split. Eighths and sixteenths are not pre-placed per quarter (that would be hundreds more
-// pickups): they come from two shared pools of inactive pieces. A quarter's `kindling` array is the eighths' pool, an
-// eighth's is the sixteenths' pool (the field keeps its old name so the scene's wiring survives). A piece with a pool
-// takes the first two free ones (not live, not shown) and puts them where its two wedges were (restOffset /
-// restRotation hold the two wedges' poses). Until round 31 a quarter made three kindling sticks at once, because it had
-// three wedge poses: that was the "three pieces all at once". Not enough free pieces in the pool: the piece doesn't
-// split (the axe sticks). A pooled piece (`pooled`) that splits goes back to its pool, and so does burnt-up wood
-// (FireManager Consume: isLive false). A pooled piece that comes back calls FireManager.Fresh (`fire`) so it shows no
-// char from its last time on a fire. Sticks, cones and sixteenths (no splitInto, no pool) don't split.
-// Ground (round 6 #1): a dropped piece that ends up under the ground (pushed in while held, or thrown into it) is lifted
-// onto the surface: on drop by this pickup's HeldGhost (and again here, whatever order the two drop events run in), and
-// once more when it comes to rest if its middle is still under the terrain.
-// 12-06 (Cor: "One item sync script, with each type of item getting their own script for other aspects"): the pose,
-// the holder and the hand-follow are the piece's ItemSync, like every other item; this script keeps only what is wood:
-// splitting, pools, burning, and isLive / isSplit, which ride in ItemSync.s0 (bit 1 live, bit 2 split). "Owner" below
-// means ItemSync's driver (Mine / TakeOwn), not VRChat object ownership. Free-form: no snapping.
-// Round 33 (hand cart cargo): a piece lying in a cart's bed when someone starts pulling it is carried (CartHold: the
-// puller drives it, kinematic, ItemSync.Carry sends its pose while it rides) until the cart settles (CartRelease:
-// physics back on, followed to rest as after a drop).
+// Firewood splits (axe, standing on end: Tilt) into exactly two: rounds, halves and quarters into pre-placed inactive
+// siblings (`splitInto`); quarters and eighths into two free pieces of a shared pool (`kindling`, restOffset/restRotation
+// hold the two wedge poses). A pooled piece that splits or burns goes back to its pool. Pose, holder and hand-follow are
+// the piece's ItemSync; isLive / isSplit ride in ItemSync.s0 (bit 1 live, bit 2 split). "Owner" means ItemSync's driver.
+// A piece that ends up under the terrain is lifted back on drop and once more at rest.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class WoodPiece : UdonSharpBehaviour
 {
@@ -37,16 +16,16 @@ public class WoodPiece : UdonSharpBehaviour
     public Vector3[] restOffset;           // each split piece's position in this piece's local space
     public Quaternion[] restRotation;      // ... and rotation
     public Vector3 splitNormal = Vector3.right;   // local axis the halves separate along
-    public WoodPiece[] kindling;           // the shared pool this piece splits into (quarters: the eighths, eighths: the sixteenths); splitInto empty, restOffset/restRotation per piece
+    public WoodPiece[] kindling;           // the shared pool this piece splits into (quarters: the eighths, eighths: the sixteenths)
     public bool pooled;                    // an eighth or a sixteenth: splitting it (or burning it) puts it back in its pool
     public Vector3 lengthAxis = Vector3.forward;   // local axis along the grain (the log's length): it must stand near vertical to split
     public FireManager fire;               // pooled kindling: told when the piece comes back fresh
     public bool isSplit;
     public bool isLive = true;       // false for pieces that have not been split out yet
-    [HideInInspector] public ItemSync sync;   // set by R10WoodItemSync
+    [HideInInspector] public ItemSync sync;
 
     [HideInInspector] public Axe stuckAxe;
-    [HideInInspector] public bool carried;  // r33: riding in a hand cart's bed (CampCart moves it; this client owns it)
+    [HideInInspector] public bool carried;  // riding in a hand cart's bed (CampCart moves it; this client owns it)
     Rigidbody rb; HeldGhost ghost; bool restChecked, restLoop;
     int shownActive = -1;
 
@@ -70,11 +49,8 @@ public class WoodPiece : UdonSharpBehaviour
 
     void Start() { rb = GetComponent<Rigidbody>(); ghost = GetComponent<HeldGhost>(); if (sync == null) sync = GetComponent<ItemSync>(); ApplyActive(); Wake(splitInto); Wake(kindling); }
 
-    // Pieces not split out yet start as inactive objects in the scene, and an inactive object neither sends nor receives
-    // its sync: a remote player's split would never show here. So every client switches them on at load (hidden: no mesh,
-    // no collider, not pickupable, kinematic; ApplyActive) and they follow their synced isLive / isSplit from then on.
-    // Rounds wake their halves, halves their quarters, quarters the shared kindling pool (8 sets, 60 kindling: ~120 idle
-    // objects with no per-frame code).
+    // An inactive object neither sends nor receives its sync, so every client switches the not-yet-split pieces on at
+    // load (hidden by ApplyActive) and they follow their synced isLive / isSplit from then on.
     void Wake(WoodPiece[] ps)
     {
         if (ps == null) return;
@@ -200,7 +176,7 @@ public class WoodPiece : UdonSharpBehaviour
         StartRest();
     }
 
-    // r33: a hand cart's puller carries this piece in the bed (CampCart moves it every frame while it is carried)
+    // a hand cart's puller carries this piece in the bed (CampCart moves it every frame while it is carried)
     public void CartHold()
     {
         carried = true;
@@ -214,7 +190,7 @@ public class WoodPiece : UdonSharpBehaviour
         if (sync != null) sync.Carry(true);
     }
 
-    // r33: the cart settled: physics back on, sent and followed to rest (not when someone holds it now)
+    // the cart settled: physics back on, sent and followed to rest (not when someone holds it now)
     public void CartRelease()
     {
         if (!carried) return;
@@ -230,11 +206,10 @@ public class WoodPiece : UdonSharpBehaviour
     public void Split(Vector3 worldHitDir)
     {
         if (!CanSplit) return;
-        var me = Networking.LocalPlayer;
         TakeOwn();
         var n = transform.TransformDirection(splitNormal);
         Vector3 v = rb != null ? rb.velocity : Vector3.zero;
-        if (splitInto == null || splitInto.Length == 0) { SplitKindling(me, v); return; }
+        if (splitInto == null || splitInto.Length == 0) { SplitKindling(v); return; }
         for (int i = 0; i < splitInto.Length; i++)
         {
             var p = splitInto[i];
@@ -250,7 +225,7 @@ public class WoodPiece : UdonSharpBehaviour
 
     // a quarter into two eighths, an eighth into two sixteenths: two pieces from the pool, each where its wedge was,
     // pushed apart (each away from the other) and a little outward. Takes both or none: CanSplit checked the pool has two.
-    void SplitKindling(VRCPlayerApi me, Vector3 v)
+    void SplitKindling(Vector3 v)
     {
         int n = restRotation.Length;
         if (FreeCount() < n) return;
@@ -294,7 +269,7 @@ public class WoodPiece : UdonSharpBehaviour
     // a freshly split piece flying off: send where it starts, then follow it until it rests
     public void Pushed(Vector3 velocity, Vector3 spin)
     {
-        TakeOwn();   // r10: whoever pushes it drives it
+        TakeOwn();   // whoever pushes it drives it
         if (rb == null) rb = GetComponent<Rigidbody>();
         if (rb != null) { rb.isKinematic = false; rb.velocity = velocity; rb.angularVelocity = spin; }
         if (sync != null) { sync.s0 = (isLive ? 1 : 0) | (isSplit ? 2 : 0); sync.FlagDiscontinuity(); }

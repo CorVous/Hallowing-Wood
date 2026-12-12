@@ -1,10 +1,7 @@
 using UdonSharp;
 using UnityEngine;
 
-// Legacy: the fairy ring is a DigSite since R7Dig (Cor 12-03: load inside the ring, dump outside it, four times; the
-// key lies at the bottom of the pit). R7Dig removes this behaviour from LoreKit/FairyRing. The class and its fields stay
-// only so R7Lore (which still adds and wires it) compiles; it does nothing. If R7Lore is ever run again, run R7Dig after
-// it.
+// Legacy: the fairy ring is a DigSite now. Kept only so the R7Lore editor patch (which adds and wires it) compiles.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class FairyDig : UdonSharpBehaviour
 {

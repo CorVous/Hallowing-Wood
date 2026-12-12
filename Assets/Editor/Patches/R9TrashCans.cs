@@ -10,24 +10,7 @@ using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
 // Round 31 (Cor's VR test 12-03, 25:38): "the trash can should show the individual pieces of trash in them, and kind of
-// be, like, you can't take the trash out, and it's just packed in with all the rest of the trash. And then the camp
-// counselor should be able to empty it." Edits the open scene (Assets/Campsite/TestForestVRC.unity) in place;
-// idempotent; does not save the scene. Needs the r31 LitterBag / LitterChunk / LitterManager / CampCounselor compiled.
-//   Cans      every can in LitterManager.bags (the pool's copies too) gets an empty child "Packed" at its origin: the
-//             pieces put in it ride there (LitterBag.packRoot). The old heap mesh (LitterBag.body) is switched off and
-//             stays off (heap = false), and upside down no longer shakes trash out (spill = false). The packing's floor
-//             (floorY) is measured from the can's own model: its lowest point + 6.5 cm.
-//   Home      every LitterChunk gets homePos / homeRot: where each piece lies in the scene now. Emptied cans send their
-//             pieces back there (not synced: the same on every client).
-//   Board     the counselor board (CampCounselor's board canvas, the shed's right wall by the door) grows 15 cm downward
-//             (its top stays put) and its counselor card gets a third row, "Empty the trash cans" (CounselorButton ->
-//             CampCounselor._EmptyTrash -> LitterManager._EmptyCans). CampCounselor.litter / trashSub / trashGo wired.
-// r33 #7 (Cor 12-04, 4:17: delete the trash, and one specific can): the row is now one can at a time: "Can near the bus
-//             stop" (the nearest named place: every teleport spot, R9TeleportMap's cabins included), "n pieces in it",
-//             < and > plates to go through the cans that have trash, and Empty (asks twice) -> CampCounselor._EmptyTrash
-//             -> LitterManager._EmptyCan(can): that can's pieces leave the world for good. CampCounselor.trashLabel /
-//             trashPrev / trashNext / places / placeNames wired. Needs the r33 CampCounselor / LitterManager /
-//             LitterChunk compiled. Run R9TeleportMap first (its cabin spots become places), R9BoardTheme after.
+// be, like, you can't take the trash out, and it's just packed in with all the rest of the trash.
 public static class R9TrashCans
 {
     const float RowY = 482f, RowH = 140f, BoardH = 650f;

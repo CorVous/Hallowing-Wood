@@ -11,26 +11,6 @@ using Object = UnityEngine.Object;
 
 // Cor 12-04: "redesign all the Unity UI boards to fit the theme of the map." The boards were a flat dark app look
 // (near-black cards, blue pills, white Lato); they become routed cedar park signs (CampUI's header has the look).
-// Dress(canvas) restyles one built board IN PLACE: nothing is rebuilt, moved, renamed or rewired, so every button,
-// Text reference, slider, ring, dot and count the runtime scripts hold stays the object it was. Apply() dresses every
-// CampUI board in the open scene (supply shack, counselor, camp options, teleport boards and their maps, volume,
-// credits, and any other canvas with a "bg" from CampUI); the chalkboard is left alone (it keeps its chalk and Lato).
-//  Colours  every Image / Text / Button tint that still has a colour of the old flat palette gets its role's colour in
-//           CampUI (table Was below; a retuned colour: add the retired value to Was and run again).
-//  Type     Lato Bold -> National Park SemiBold, Lato Regular -> National Park Medium, a board's "title" -> Bold;
-//           group headings ("Heading_*", credits "head") in sign yellow. A one-line label the new face makes too wide
-//           for its box gets best fit (never under 3/4 size). Wrapped blocks stand about a tenth taller (the face's
-//           lines are 1.33 em apart, Lato's 1.2); every box on the boards has the room.
-//  Shapes   rows -> planks (radius 10), cards -> routed-out fields (12), Take / Go / Teleport / Return / Mute and the
-//           switches -> enamel plates (10; switch 16 with an 11 knob), colour dots and slider knobs keep their circle
-//           but get the plate's rim. Dividers 2 -> 3 mm.
-//  Face     under a board's "bg": the wood tile (th_wood), the cream routed border line (th_border), and a fir beside
-//           each "title" (th_mark; the title moves right by the mark's width once). Everything this patch adds is
-//           named th_*, is not a raycast target and is rebuilt on every run.
-//  Scripts  CampVolumeRow's six colours (mute pill, fill) are set from CampUI, so muting still reads.
-//  Credits  the font line names National Park.
-// Idempotent. Run it again after any patch that rebuilds or adds to a board (the builders make their rows from CampUI,
-// so they come out in the palette and type; this adds the shapes and the face). Does not save the scene.
 public static class R9BoardTheme
 {
     public const string DefaultLog = "D:/VRChat Worlds/Campsite/mech/r31ui/R9BoardTheme_log.txt";
@@ -95,9 +75,7 @@ public static class R9BoardTheme
 
     static bool IsShape(Sprite s) => s != null && (s == CampUI.Round() || s == CampUI.Plank() || s == CampUI.Recess() || s == CampUI.Plate());
 
-    // ================================================================================================================
     // one board
-    // ================================================================================================================
     public static string Dress(RectTransform ui)
     {
         int colours = 0, fonts = 0, shapes = 0, fitted = 0, marks = 0;
@@ -283,9 +261,7 @@ public static class R9BoardTheme
         return false;
     }
 
-    // ================================================================================================================
     // the credits board's font line
-    // ================================================================================================================
     static void Credits()
     {
         var root = Object.FindObjectsOfType<Transform>(true).FirstOrDefault(t => t.parent == null && t.name == CampCreditsBoard.Name);

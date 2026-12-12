@@ -5,17 +5,9 @@ using VRC.SDK3.Rendering;
 using VRC.SDKBase;
 using VRC.Udon;
 
-// Profiling walkthrough (Cor 12-05: "a much more methodical profiler"). Test builds only (PerfProbe -perfMode profile).
-// At each spot: settle, measure the baseline, then switch each system off in turn (or on, for systems that are extra
-// load such as the stand-in avatars), measure, switch it back. The frame-time change is that system's cost there.
-// Log lines (parsed by Campsite/tools/prof_report.py):
-//   [Prof] begin spots=N systems=a,b,c
-//   [Prof] spot i name
-//   [Prof] m spot=i sys=<name|base> state=off|on ms=avg worst=max frames=n t=<Time.realtimeSinceStartup>
-//   [Prof] done
-// Systems are lists of GameObjects to SetActive and UdonBehaviours to enable/disable, flattened with start indices.
-// sysKind: 0 = switch off to measure (cost = base - off), 1 = switch on to measure (cost = on - base), 2 = camera
-// depth texture (VRChat screen camera) off.
+// Test only (PerfProbe -perfMode profile): at each spot, measures a baseline, then switches each system off (sysKind 0),
+// on (1, extra load such as stand-in avatars) or the camera depth texture off (2), and logs the frame time as
+// "[Prof] m spot=i sys=name state=off|on ms=avg worst=max frames=n t=..." (parsed by tools/prof_report.py).
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class PerfProfiler : UdonSharpBehaviour
 {
@@ -32,7 +24,6 @@ public class PerfProfiler : UdonSharpBehaviour
     public Behaviour[] behs;
     public int[] rendStart; public Renderer[] rends;     // renderers to switch (Renderer is not a Behaviour)
     public int[] colStart; public Collider[] cols;       // colliders to switch
-    // (LODGroup is not exposed to Udon at all: no LOD group switches)
     public int[] rbStart; public Rigidbody[] rbs;        // rigidbodies: "off" = kinematic (no physics), "on" = as they were
     public float startDelay = 20f, settle = 3f, measure = 3f, switchSettle = 1.2f;
 
@@ -156,7 +147,6 @@ public class PerfProfiler : UdonSharpBehaviour
         if (behStart != null) for (int i = behStart[s]; i < behStart[s + 1]; i++) if (behs[i] != null) { if (!on) { wasBeh[i] = behs[i].enabled; behs[i].enabled = false; } else if (wasBeh[i]) behs[i].enabled = true; }
         if (rendStart != null) for (int i = rendStart[s]; i < rendStart[s + 1]; i++) if (rends[i] != null) { if (!on) { wasRend[i] = rends[i].enabled; rends[i].enabled = false; } else if (wasRend[i]) rends[i].enabled = true; }
         if (colStart != null) for (int i = colStart[s]; i < colStart[s + 1]; i++) if (cols[i] != null) { if (!on) { wasCol[i] = cols[i].enabled; cols[i].enabled = false; } else if (wasCol[i]) cols[i].enabled = true; }
-        // (LODGroup.enabled is not exposed to Udon: LOD groups cannot be switched from here)
         if (rbStart != null) for (int i = rbStart[s]; i < rbStart[s + 1]; i++) if (rbs[i] != null) { if (!on) { wasDyn[i] = !rbs[i].isKinematic; wasDetect[i] = rbs[i].detectCollisions; wasInterp[i] = rbs[i].interpolation != RigidbodyInterpolation.None; rbs[i].isKinematic = true; rbs[i].detectCollisions = false; rbs[i].interpolation = RigidbodyInterpolation.None; } else { if (wasInterp[i]) rbs[i].interpolation = RigidbodyInterpolation.Interpolate; rbs[i].detectCollisions = wasDetect[i]; if (wasDyn[i]) rbs[i].isKinematic = false; } }
     }
 

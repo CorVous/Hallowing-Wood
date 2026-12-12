@@ -11,29 +11,6 @@ using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
 // Teleport boards as a clickable map.
-// r31 (Cor 12-04, 20:12 video 10:57): an overhead map beside each teleport board's list.
-// r33 #19 (Cor 12-04, 13:06-13:56): "get rid of the teleport panel and make it so you can click on different spots on the
-// map", "the lake seems to not be the right size in the map", "let me teleport to any cabin as well".
-//  Map      Assets/Campsite/Generated/teleport_map.png (1024 px, x and z -300..300, +z up): the r31 top-down render with
-//           the water redone. The r31 recolour had painted everything the RED_SIM fog washed out east of the fog line
-//           blue, so the lake read about three times too big; now the lake is exactly CampsiteLayout.LakeDist < 0 (the
-//           outline the scene's lake was built from) and the washed-out land is forest floor (mech/r33ui/remap.py).
-//  Cabins   a teleport spot outside the door of every cabin that has none: Old hut, Ranger cabin, Mossy hut, Pier cabin
-//           (the trail cabin and the supply shack had theirs). Each lands 1.8 m out from its door (further or a little
-//           round if something stands there), on the ground, facing the door. Made once: a later run keeps the spot
-//           where it is (move it by hand if you like).
-//  Board    every TeleportBoard (each spot but the supply shack, whose camp options board has the teleports) is ONE
-//           canvas now: "Teleport", a line saying to point at a place, and the map. Every other place on the map is a
-//           plank with a dot and its name: point at it and click to go there (CampUIButton, as the old Go rows); its
-//           dot on the map clicks too. This spot's own place is a yellow dot in a ring, "You are here", not a button.
-//           Labels that would overlap move up or down a line. The list panel and the old side map are gone.
-//           Pose: an old board (list + side map) is moved right so the new one sits where the pair was (same middle,
-//           0.70 m wide instead of 1.13); a new spot's board gets a free place in sight of the landing, as R9Counsel did.
-//  Who      counselors only (Cor: "that map should not be there if you're not a camp counselor"): every canvas and laser
-//           collider of these boards goes on CampCounselor.staffCanvases / staffColliders (the r31 side maps never were,
-//           so everyone saw them); entries of removed boards are dropped.
-//  Walk     the boards' laser colliders on layer 17 Walkthrough (as R9TeleportWalk).
-// Run R9BoardTheme after it (shapes, wood, border), then R9BoardFog. Idempotent. Does not save.
 public static class R9TeleportMap
 {
     const string MapPath = "Assets/Campsite/Generated/teleport_map.png";
@@ -125,7 +102,6 @@ public static class R9TeleportMap
         return t;
     }
 
-    // ================================================================================================================ spots
     static void CabinSpot(Transform root, string name, string buildingPath, string doorName)
     {
         if (root.Find(name) != null) { log.Add($"spot {name}: there already, kept at {root.Find(name).position:F1}"); return; }

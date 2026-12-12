@@ -6,13 +6,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-// Round 31 edge white-out (Cor 12-03: "The fog gets decently dense at the edge, but I can still see past it. Could you
-// make it so thick that I can't see anything at all? Like, can't even see a foot ahead."), edited in place on the open
-// scene. Needs the round 31 CampsiteWrapper.cs compiled first (its edge fields) and Tools/redsim_fog_edgefog.py run on
-// the RED_SIM resolve shader (the band itself is drawn there; see that script). Idempotent; does not save the scene.
-//  - CampsiteWrapper: the band on, its numbers kept if already set (ramp 24 m, 12 /m at the line, brightness 1), and its
-//    fallback colour (used only if the fog has no medium) = the fog's Bottom colour in linear.
-//  - Checks the shader patch is in and says so.
+// Round 31 edge white-out (Cor 12-03: "The fog gets decently dense at the edge, but I can still see past it.
 public static class R9EdgeFog
 {
     const string Resolve = "Assets/RED_SIM/VRCLV Fog/Shaders/Froxel/VRCLVFogFroxelResolve.shader";

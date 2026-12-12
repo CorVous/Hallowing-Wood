@@ -8,31 +8,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
 
-// Round 32 beds (Cor 12-04: "Can you also vary the beds in the cabins?" ... "Keep the pier bed though"). Applied IN
-// PLACE to the open scene (Assets/Campsite/TestForestVRC.unity); does not save it. Idempotent.
-// Five cabins lose R6Shack's Poly Haven day bed (BuildingsKit/<cabin>/R6Furnishings/bed) for a bed of their own;
-// BuildingsKit/PierCabin keeps its day bed untouched:
-//   MaintenanceShed   bed_iron    rusty iron bedstead (Poly Haven "Old Bed Frame", CC0), ticking mattress, grey army blanket
-//   RangerCabin       bed_bunk    stained-pine bunk bed, end ladder, red check + olive fleece blankets
-//   OldHut            bed_pallet  low weathered plank platform, hessian straw-tick mattress, crumpled brown tartan blanket
-//   TrailCaretaker_1  bed_log     peeled-log bed, teal plaid wool blanket, cream sheet
-//   TrailMossHut_1    bed_cot     folding camp cot, olive canvas, folded green windowpane blanket
-// Furniture only: no station, no lie-down, no script. Per cabin:
-//   - the old bed's pose (position, rotation, layer, static flags) is kept; anything that references the old bed
-//     (U# fields, serialized MonoBehaviour fields) is nulled first, then the old bed GameObject (renderer + collider)
-//     goes. A new "bed" (same name, same parent) takes its pose, seated at the old bed's bottom (the floor + 3 mm).
-//   - Assets/Buildings/Furniture/<key>/<key>.fbx (one mesh, one Campsite/Prop Fade material: _albedo, _normal (set
-//     to NormalMap here), _ms (R metal, G occlusion, A smoothness); 1024, crunched q50). Its col_<n> boxes become
-//     BoxColliders on the bed (the old bed's layer); its mark_front marker must sit at the front (+Z): if the import
-//     put it behind, the bed is turned 180 degrees about its middle so its open side still faces the room.
-//   - LODGroup as the old furniture (one LOD, 1.2 % of the screen, no cross-fade).
-//   - Overlap check (Physics.OverlapBox per box, 1 cm in, back faces on): walls, furniture, the deck = WARNING (the
-//     bed is nudged up to 8 cm toward the room to clear them, else left and reported). Loose things in the way (the
-//     hut's supplies R15Stock, tapes, lore, axes, cans, anything with a Rigidbody) are lifted out as clusters (a
-//     tin with its fish, a matchbox with its matches, a potato with its pieces: everything of the same container
-//     within 12 cm) and set down on the floor in front of the bed, on free floor inside the room.
-//   - The floor under the four corners is measured and logged (WARNING over 3 cm).
-// The log goes to the path Apply takes (default mech/r32beds/R9Beds_log.txt).
+// Round 32 beds (Cor 12-04: "Can you also vary the beds in the cabins?" ...
 public static class R9Beds
 {
     const string FurnDir = "Assets/Buildings/Furniture/";
@@ -103,7 +79,6 @@ public static class R9Beds
         return null;
     }
 
-    // =================================================================================================================
     class Model { public Mesh mesh; public List<Bounds> cols = new List<Bounds>(), chks = new List<Bounds>(); public Bounds? front; public float unit = 1f; public Material mat; public float frontSign = 1f; }
 
     static void Cabin(Transform hut, string key)

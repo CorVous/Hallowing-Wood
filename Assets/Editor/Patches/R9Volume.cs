@@ -12,31 +12,7 @@ using UnityEngine.Rendering;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
-// r31 (Cor 12-03): "a board by the bus with volume sliders". Each player's own levels for five rows: Master, Music
-// (boomboxes / cassettes), Nature (ambience, rain, lake, river, swimming, splashes, underwater), Camp (cooking, fire,
-// tools, dig boxes, cabin lock, tent stakes, lanterns) and Footsteps (yours and everyone's). Avatars and voices are not
-// touched. Edits the open scene (Assets/Campsite/TestForestVRC.unity) in place; idempotent; does not save.
-//  CampVolume  VolumeKit/CampVolume (U# CampVolume, one in the scene). Wired here, each run from scratch:
-//       pushTo   every U# behaviour whose class has a public float `volGain` (AmbiencePlayer, SwimPlayer: Nature;
-//                Campfire, FireManager, CookVessel with a sizzle: Camp; FootstepPlayer: Footsteps). Those scripts set
-//                their own sources' volume, times volGain; every AudioSource they hold is theirs, left alone below.
-//       sources  every other AudioSource in the scene (boomboxes, sauce bottles, the knives, dig boxes, the cabin lock,
-//                the swim splashes are SwimPlayer's): only Play / PlayOneShot is called on them, so CampVolume sets
-//                their volume = the scene's volume (sourceBase, read now) x the row's gain. The row comes from the U#
-//                class that holds the source (Boombox: Music; CondimentBottle, CookKnife, SardineTin, CabinLock, DigBox:
-//                Camp), else from its path (Ambience / Swim / Lake / River: Nature, Boombox / Cassette: Music, else
-//                Camp, listed as guessed in the log).
-//       rain     RED_SIM GPU Rain's managers (by type name: paid package, not in git): SoundVolume = its scene value
-//                (rainBase) x Nature. Their own sources are left to them.
-//  Board   VolumeKit/VolumeBoard, beside the credits board by the bus (CampCreditsBoard), on the side nearer the bus stop
-//          teleport spot, turned toward the bus stop (at most 25 degrees off the credits board), clear of solid things
-//          and off the footpath. A run after the first keeps the board's pose (move it by hand if you like) and rebuilds
-//          its face: two wooden posts and a backing board (road_wood.mat, as the credits board), and a 1.0 x 0.8 m dark
-//          canvas (CampUI): "Volume", a line saying it is just for you, and one row per group: the name, a slider (drag
-//          it with the laser), the percent, and a Mute pill. Slider On Value Changed -> CampVolumeRow._Changed, Mute On
-//          Click -> CampVolumeRow._Mute (SendCustomEvent).
-// Run it after the other r31 patches, so sources they add are picked up (run it again after any later patch that adds
-// sounds). Every step goes to the log file.
+// r31 (Cor 12-03): "a board by the bus with volume sliders".
 public static class R9Volume
 {
     public const string DefaultLog = "D:/VRChat Worlds/Campsite/mech/r31vol/R9Volume_log.txt";
@@ -110,7 +86,6 @@ public static class R9Volume
         return t;
     }
 
-    // ================================================================================================================ wiring
     static void Wire(CampVolume cv, CampVolumeRow[] rows, Transform kit)
     {
         const BindingFlags F = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
@@ -203,7 +178,6 @@ public static class R9Volume
         log.Add($"rain managers: {rain.Count}, their {rainSources.Count} sources left to them");
     }
 
-    // ================================================================================================================ board
     static CampVolumeRow[] Board(Transform kit, CampVolume cv)
     {
         var root = kit.Find("VolumeBoard");

@@ -14,8 +14,6 @@ public static class CampsiteGround
     const string Ground = Dir + "Ground/";
     const float Size = 600, Bottom = -25, Height = 50;
 
-    static float Clearing(float x, float z) => Mathf.Sqrt(x * x + z * z);
-
     // ---- terrain ---------------------------------------------------------------------------------
     static TerrainLayer Layer(string name, float tile)
     {

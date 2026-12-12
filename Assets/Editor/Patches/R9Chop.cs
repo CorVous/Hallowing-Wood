@@ -9,21 +9,6 @@ using UnityEngine.Rendering;
 using VRC.SDK3.Components;
 
 // Round 31 wood and grip notes (Cor's VR playtest 12-03), applied in place to the open scene TestForestVRC.unity.
-// Idempotent: run it again and it finds what it made and only fixes up fields and sizes. It does not save the scene.
-//   Two-way splits, kindling only at a sixteenth: a quarter used to take three 30 degree kindling wedges from the
-//       shared pool at once. Now a quarter splits into two eighths (45 degree wedges, a new pool of EighthPool pieces
-//       under Woodcutting/Eighths, burn as quarter logs: fuel kind 4) and an eighth into two sixteenths (22.5 degree
-//       wedges: the old kindling pool Woodcutting/Kindling, re-meshed and grown to SixteenthPool pieces, fuel kind 3,
-//       catch from a match or the lighter). Meshes made here: Assets/Campsite/Wood/wedges.asset (eighth_0..2, sixteenth_0..2).
-//   Upright: every pre-placed firewood piece (round, halves, quarters) gets its grain axis (WoodPiece.lengthAxis, in its
-//       own space) from the round's mesh; pooled wedges keep local z (their meshes run along z). Axe checks the tilt.
-//   Axe: on every Axe in the scene (the CampKit pool copies, the loose ones), the loose box (an old world-space bounding
-//       box) becomes a capsule along the handle plus a box round the head, both measured from the axe's own mesh; the
-//       pickup holds it in Grip orientation at a child "Grip" on the handle near its end (VRChat Grip rule: the grip's
-//       +X faces forward, +Z up, then pitched forward 30 degrees: so +Z runs up the handle to the head, +X toward the edge).
-//   Lighter: on every FireLighter, the box becomes one or two boxes fitted to its mesh (the open lid sticks out to one
-//       side of the body, so one box round both was mostly air).
-// HeldGhost.solid on each axe and lighter is set to its new colliders (they turn into triggers while held).
 public static class R9Chop
 {
     const string WedgePath = "Assets/Campsite/Wood/wedges.asset";
@@ -66,7 +51,6 @@ public static class R9Chop
         return mf.sharedMesh.vertices.Select(p => toRoot.MultiplyPoint3x4(p)).ToArray();
     }
 
-    // ================================================================================================ wood
     static void Wood()
     {
         var mgr = Object.FindObjectOfType<FireManager>(true);
@@ -389,7 +373,6 @@ public static class R9Chop
         }
     }
 
-    // ================================================================================================ axe
     // Measured in the axe's own space from its largest mesh (LOD0): the long axis, the head end (the end whose vertices
     // spread widest across it), the handle's centre line and thickness (the butt-side 60%), and where the head starts
     // (the first vertex, from the butt, more than 2.5 handle radii off the centre line, past a third of the length).
@@ -474,7 +457,6 @@ public static class R9Chop
         log.Add($"axes: {done} of {axes.Length} fitted" + (first != null ? " (" + first + ")" : ""));
     }
 
-    // ================================================================================================ lighter
     // One or two boxes from its mesh (not the flame): the best cut across the long axis, if two boxes hold it in under
     // 85% of one box's volume (the open lid beside the body), else one tight box.
     static void Lighters()

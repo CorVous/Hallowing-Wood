@@ -12,15 +12,6 @@ using Object = UnityEngine.Object;
 
 // Colour rows on the supply board (ShackPicker): one row, a dot per colour (a Button each that only picks; a ring marks
 // the chosen one), the "n left" and Take.
-//  Cor 12-04: "Can you make it have a color selection instead of separate colors for each?" (the tents) and "sleeping
-//  bags should also get color selection."
-//  Sleeping bag  the six Bags_<colour> rows become "Item_Bags": Take spawns the chosen colour's pool, each colour keeps
-//                its own "n left" (only the chosen one shows).
-//  Tent          "Item_Tent", right after the bags. With the twenty kits (pools Tent_01..Tent_20) it is a group row:
-//                Take spawns the first free kit and paints it the chosen colour, one "n left" for all twenty. Before
-//                that (pools Tent_<Colour>) it works like the bag row.
-// The rows after them move up to close the gaps and the list gets shorter. Idempotent (both rows are rebuilt in place);
-// R9Tents runs it after its own rows. Does not save.
 public static class R9TentPicker
 {
     static readonly (string name, int hex)[] BagColours = {

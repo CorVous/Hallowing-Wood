@@ -8,11 +8,6 @@ using UnityEngine;
 using Object = UnityEngine.Object;
 
 // Cor 12-03: "remove the notes as well, i think we may have just enough world building to not need blunt notes".
-// Deletes the blank folded "Note" pickups in every dig box (LoreKit/DigSites/*/MetalBox/Contents/Note) and the green
-// light box on the pier (CassettesKit/GreenLightBox/MetalBox/Contents/Note). Before deleting, every serialized object
-// reference in the scene's MonoBehaviours that points at a note (its GameObject or any of its components) is removed:
-// array elements are dropped (Udon arrays must hold no nulls), single fields set to null; U# proxies copied to Udon.
-// Idempotent (nothing left to find the second time). Does not save.
 public static class R9NoNotes
 {
     public static string Apply()

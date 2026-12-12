@@ -8,27 +8,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using VRC.SDK3.Components;
 
-// Round 15 condiments and hut supplies (Cor 12-03), applied IN PLACE to the open scene (Assets/Campsite/TestForestVRC.unity).
-// Idempotent: run it twice and nothing doubles; nothing already placed moves again. It does not save the scene.
-// Run it after R9Pantry, R9Ramen and R9Swap (it copies what they built).
-//   Bottles  six Blend Swap bottles made game props (Models/_src~/make_r15_condiments.py + make_r15_labels.py; the brand
-//            names on the labels swapped for parodies): food/condiments/condiment_<name>.fbx + _albedo / _mg maps,
-//            Campsite/Prop Fade materials "Condiment_<name>" (Light Volumes aware, glossy glass or plastic).
-//            TableFood/PH_sriracha keeps its object, pickup, sync and HeldGhost; its bottle becomes the hot sauce
-//            ("Hot Like Mocha", label toward the nearer bench). Five new table pickups copied from PH_bbq_sauce (VRCPickup,
-//            VRCObjectSync, Rigidbody, HeldGhost on PickupGroundWatch.all), each at the free table spot nearest the
-//            sauces: PH_tobasko, PH_flinchs_mustard, PH_squeeze_ketchup, PH_squeeze_mustard, PH_heinous_ketchup.
-//            The BBQ sauce and the mayo are not touched.
-//   Huts     PierCabin, OldHut, TrailCaretaker_1, TrailMossHut_1 (Cor: "put a few sardine cans in each hut that has
-//            buckets", "distribute the condiment bottles that are shelf stable as well", "tuck them in random spots",
-//            "potato and matches too"): under <hut>/R15Stock, full working copies of the live table objects (the
-//            references among a copied group re-pointed at the copies): sardine tins with their three hidden fish,
-//            shelf-stable bottles (no mayo), cup noodles (dry), loose potatoes with their hidden cut pieces, one
-//            matchbox with its matches. Each stands on a real surface found by rays (the floor, a table, a bookshelf
-//            top, the log pile), in a tucked spot (walls and furniture close around it) picked with a seed per hut,
-//            clear of every collider and small prop, away from the door, with room above for a hand.
-//            Vessels and foods go into the kitchen's arrays, every pickup onto PickupGroundWatch.all.
-//   Credits  the two CC BY 4.0 models appended to the credits board's models card.
+// Round 15 condiments and hut supplies (Cor 12-03), applied IN PLACE to the open scene
+// (Assets/Campsite/TestForestVRC.unity).
 public static class R9Condiments
 {
     const string Dir = "Assets/Cooking/Models/food/condiments/", MatDir = "Assets/Cooking/Materials/", FadeShader = "Campsite/Prop Fade";
@@ -115,7 +96,6 @@ public static class R9Condiments
     static int SyncedBehaviours() =>
         Object.FindObjectsOfType<VRC.Udon.UdonBehaviour>(true).Count(u => u.SyncMethod == VRC.SDKBase.Networking.SyncType.Continuous || u.SyncMethod == VRC.SDKBase.Networking.SyncType.Manual);
 
-    // ================================================================================================================= assets
     static Texture2D Tex(string path, bool linear, int max)
     {
         var ti = AssetImporter.GetAtPath(path) as TextureImporter;
@@ -225,7 +205,6 @@ public static class R9Condiments
         EditorUtility.SetDirty(g);
     }
 
-    // ================================================================================================================= table
     static Transform TableTop() { var t = GameObject.Find("PicnicTableTop"); return t != null ? t.transform : null; }
 
     // label toward the nearer bench: out from the table's middle along its short side
@@ -333,7 +312,6 @@ public static class R9Condiments
         }
     }
 
-    // ================================================================================================================= copies
     // copies of a group of scene objects (each with its children) under `parent`, in place; returns original -> copy for
     // every GameObject and component in the group
     static Dictionary<Object, Object> CloneSet(GameObject[] srcs, Transform parent, string[] names, out GameObject[] clones)
@@ -376,7 +354,6 @@ public static class R9Condiments
             }
     }
 
-    // ================================================================================================================= huts
     static void StockHuts(Transform table, CookKitchen kitchen)
     {
         // what is copied: the live table objects (R9Swap's re-meshed fish, R9Ramen's dry cups)
@@ -614,7 +591,6 @@ public static class R9Condiments
         }
     }
 
-    // ================================================================================================================= credits
     static void Credits()
     {
         var board = Object.FindObjectsOfType<Transform>(true).FirstOrDefault(t => t.parent == null && t.name == CampCreditsBoard.Name);

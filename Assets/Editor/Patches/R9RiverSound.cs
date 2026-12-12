@@ -5,11 +5,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 
 // Cor 12-04: "get the river sounds to sound a bit more realistic? It feels like I'm hearing it from a single point when
-// I'm next to it". The river had three sources (the nearest river point and 28 m up and down). Now five: the nearest
-// point, 10 m up and down, 28 m up and down, so standing beside it the water is heard along its length; each copy
-// starts at its own random point of the clip (AmbiencePlayer.StartLoop), and AmbiencePlayer widens and partly
-// unpositions them close up. Copies of Ambience/River/River_near; CampVolume's Nature row reaches them through
-// AmbiencePlayer.volGain. Idempotent. Does not save.
+// I'm next to it".
 public static class R9RiverSound
 {
     public static string Apply()

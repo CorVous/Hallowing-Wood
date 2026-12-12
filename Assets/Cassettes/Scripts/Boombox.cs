@@ -2,14 +2,9 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// A boombox (Poly Haven "Boombox", CC0) that plays cassette tapes (Cor 12-03). Press a tape you are holding into its tape
-// deck and it is taken from your hand and goes in (CassetteTape's hold check; letting go of it at the deck works too);
-// it plays at once from the boombox's own 3D sound (full within ~10 m, fading out to ~60 m); one tape at a time. Use
-// while holding the boombox, or its Eject button while it stands somewhere, pops the tape out in front of the deck and
-// stops the song. At the end of the song it stops; the tape stays in until ejected. Which tape is in and when its song
-// started are synced on BoomboxState (a child with Manual sync), so a late joiner hears the same moment. Behind a padlock
-// (lockedBy, the lake cabin's) it cannot be picked up or used until the lock is open (CabinLock.unlocks).
-// Sits beside its VRC Pickup and VRCObjectSync, holds no synced values itself (sync mode None). Nothing per frame.
+// A boombox that plays cassette tapes from its own 3D sound, one at a time. Use (held) or its eject button pops the tape
+// out. Which tape is in and when its song started are synced on BoomboxState, so late joiners hear the same moment.
+// Behind a padlock (lockedBy) it can't be picked up or used until the lock opens.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class Boombox : UdonSharpBehaviour
 {

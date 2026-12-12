@@ -2,11 +2,8 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// The padlock on the lake cabin's door (Cor 12-03: "put a padlock on that lakeside cabin, with a key"; the key is dug
-// up in the fairy ring by the big tree). While it is locked the door (CabinDoor.lockedBy) only rattles. The key
-// (LoreKey) held to the padlock, or Used near it, unlocks it for everyone: the shackle springs up and turns open, the
-// padlock drops onto the deck and the door then works as usual. Synced once per instance; late joiners see it lying
-// open. No Update: a short delayed-frame loop runs only while it moves.
+// The padlock on the lake cabin's door. While locked the door only rattles; the key (LoreKey) unlocks it for everyone
+// (synced): the shackle springs open and the padlock drops onto the deck. A delayed-frame loop runs only while it moves.
 [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
 public class CabinLock : UdonSharpBehaviour
 {
@@ -20,7 +17,7 @@ public class CabinLock : UdonSharpBehaviour
     public AudioSource sound;
     public AudioClip rattleClip, openClip;
     public string doorText = "Door";
-    public UdonSharpBehaviour[] unlocks;   // things inside usable only once this is open (R8Cassettes: a tape, a boombox): _Unlocked
+    public UdonSharpBehaviour[] unlocks;   // things inside usable only once this is open: sent _Unlocked
     [UdonSynced] bool unlocked;
 
     bool shown, moving, ready;

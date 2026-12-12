@@ -3,19 +3,13 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// Kitchen roll: a synced pickup holding a finite number of paper towel sheets. Use while holding the roll (trigger in
-// VR, click on desktop) tears a sheet off in front of you. The sheets are a pool of FireTinder pickups (kind 2) stowed
-// inside the roll; burnt sheets are gone for good.
-// Round 6 #27: the loose end's flap (the odd rectangle on the roll's side) and its pull-to-tear grab point are gone:
-// the patch turns them off and clears endGrab / endFlap / endSheet; everything here that used them skips them.
+// Kitchen roll: Use while holding it tears the next paper towel sheet (a stowed FireTinder) off in front of you.
+// The loose-end grab point (endGrab / endFlap / endSheet) is optional; when unset it is skipped.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class FireTowelRoll : UdonSharpBehaviour
 {
-
-    // 12-06 ItemSync (Cor: one item sync script, a type script for the rest): driver checks go through the item's ItemSync
     ItemSync isync; bool isyncSought;
     ItemSync ISync() { if (!isyncSought) { isyncSought = true; isync = GetComponent<ItemSync>(); } return isync; }
-    bool IOwn() { ItemSync s = ISync(); return s != null ? s.Mine() : Networking.IsOwner(gameObject); }
     void ITake() { ItemSync s = ISync(); if (s != null) s.TakeOwn(); else if (!Networking.IsOwner(gameObject)) Networking.SetOwner(Networking.LocalPlayer, gameObject); }
     public FireManager manager;
     public FireTinder[] sheets;           // the pool, torn in order
@@ -25,7 +19,7 @@ public class FireTowelRoll : UdonSharpBehaviour
     public VRCPickup endGrab;             // the loose end (kinematic local pickup, no sync)
     public GameObject endFlap, endSheet;  // on the loose end: the flap at rest, a whole sheet after a tear
     public float tearDistance = 0.2f;
-    public int left = 20;                 // synced through ItemSync.s0 (12-06)
+    public int left = 20;                 // ItemSync s0
 
     VRCPickup pickup; int shownLeft = -1; bool carrying; int carried = -1;
 
@@ -94,10 +88,9 @@ public class FireTowelRoll : UdonSharpBehaviour
         carrying = false; carried = -1;
     }
 
-    // scripted tear (the -fireDemo): releases a sheet at p and returns it
+    // scripted tear (-fireDemo): releases a sheet at p and returns it
     public FireTinder DemoTear(Vector3 p)
     {
-        int n = Next();
         FireTinder t = TakeSheet();
         if (t != null) t.Release(p, Quaternion.identity, Vector3.zero);
         return t;
@@ -108,7 +101,6 @@ public class FireTowelRoll : UdonSharpBehaviour
         Show();
         if (endGrab == null || endFlap == null || endSheet == null) return;
         bool mine = endGrab.IsHeld && endGrab.currentPlayer == Networking.LocalPlayer;
-        bool show = left > 0 || (mine && carrying);
         if (endGrab.pickupable != (left > 0) && !mine) endGrab.pickupable = left > 0;
         if (endFlap.activeSelf != (left > 0 && !carrying)) endFlap.SetActive(left > 0 && !carrying);
         if (endSheet.activeSelf != carrying) endSheet.SetActive(carrying);

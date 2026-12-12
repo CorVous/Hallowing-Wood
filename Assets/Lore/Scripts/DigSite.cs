@@ -2,19 +2,9 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// A place to dig with the shovel (Cor 12-03: a mound of dirt under each hanging bucket, shovel it away and a metal box
-// turns up; the fairy ring's key the same way, without a mound). One rule for all of them: the shovel loads its blade
-// inside the site's zone (FireShovel.sites: it remembers where the load came from) and dumping that load OUTSIDE the
-// zone is one scoop. After scoopsNeeded scoops the site is dug out. Synced (manual, owner = the last digger): the scoop
-// count and whether the box was opened; a late joiner sees the final state at once. No Update: it only reacts to the
-// shovel, to Interact on the box lid (DigBox) and to deserialization.
-//  shrink[]: shown while not dug out, scale from shrinkFrom to shrinkTo by scoops/needed (the mound sinks each scoop)
-//  grow[]:   shown from the first scoop, scale from growFrom to growTo by (scoops-1)/(needed-1) (the pit/hole, the spoil)
-//  reveal[]: shown once dug out (the key; the box's solid walls)
-//  hideWhenDone[]: shown with grow[] while digging, gone once dug out (r33 R9DigDirt, Cor 12-04: the dark soil patch
-//            round a mound's box goes once the mound is gone)
-//  box:      the metal box's lid (DigBox): Use opens it (once, synced, stays open) and shows `contents` (the note and
-//            the cassette slot)
+// A place to dig with the shovel: a load taken inside the zone and dumped outside is one scoop; after scoopsNeeded the
+// site is dug out (shrink[] mound sinks, grow[] pit grows, reveal[] shows, hideWhenDone[] goes) and the box lid (DigBox)
+// can be opened. Synced (manual, owner = last digger): scoops and opened; a late joiner sees the final state at once.
 [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
 public class DigSite : UdonSharpBehaviour
 {
@@ -64,8 +54,7 @@ public class DigSite : UdonSharpBehaviour
         Show(true);
     }
 
-    // a late joiner's first state is not a live scoop: no dirt puff, dig sound or lid swing for sites dug before they
-    // came (r25b: Gemini's 2.5 s window was too short for a join into this busy scene; 15 s)
+    // a late joiner's first state (within 15 s of start) is not live: no dirt puff, dig sound or lid swing
     public override void OnDeserialization()
     {
         bool initial = !synced && (!started || Time.time - startedAt < 15f);
@@ -77,7 +66,7 @@ public class DigSite : UdonSharpBehaviour
     {
         int need = Mathf.Max(1, scoopsNeeded);
         int s = Mathf.Clamp(scoops, 0, need);
-        bool done = scoopsNeeded <= 0 || s >= need;   // 0: nothing to dig (the box at the green light, R8Cassettes)
+        bool done = scoopsNeeded <= 0 || s >= need;   // 0: nothing to dig
         if (s != shownScoops)
         {
             bool more = shownScoops >= 0 && s > shownScoops;

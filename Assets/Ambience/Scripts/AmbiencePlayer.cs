@@ -3,21 +3,11 @@ using UnityEngine;
 using VRC.SDKBase;
 using VRC.Udon;
 
-// Nature ambience for the campsite world, local to each player (nothing synced). Built by CampsiteAmbience.Setup()
-// (Assets/Ambience/Editor). No Update: it polls the listener's head 4 times a second and
-//  - fades the forest beds (2D loops): the day bed (wind and small birds) by day when dry, the wind bed (no birds) at
-//    night and in the rain, by CampLights.level (0 day .. 1 night) and CampLights.rainLevel (0 dry .. 1 rain),
-//  - slides the river sources to the river point nearest the listener (plus two more up and down the river),
-//  - glides the lake lapping (and the night frogs) towards the nearest shore point (Cor 12-02 21:32 #5, "it kind of
-//    randomly switches from my left to my right": the source used to jump to whichever shore point was nearest the
-//    4 m grid cell, so standing by the water it hopped from one side of the head to the other. Now a new shore point
-//    is only taken when it is clearly nearer than the current one, the source never comes closer than lakeMinDist
-//    (a small step can't swing it across the head), it glides there over a couple of seconds, and the scene gives it
-//    a wide volumetric radius so near the water it is a broad sound, not a point),
-//  - every 20-60 s plays one bird call at a random spot 12-40 m away, up in the trees: songbirds only by day and when
-//    it is not raining (Cor 12-02 round 3 #15), an owl at night (less often), rain or not.
-// River and shore points and their nearest-point grids are baked by the editor setup, so a poll is a grid lookup and
-// a 13-point refine. Sources out of reach are paused, so they cost nothing in the mixer.
+// Nature ambience, local to each player. No Update: polls the head 4 times a second and fades the forest beds by
+// CampLights' day/night and rain levels, slides the river sources to the nearest river point, glides the lake lapping
+// (and night frogs) toward the nearest shore point with hysteresis and a minimum distance (so it never swings across
+// the head), and now and then plays a bird call in the trees. Nearest-point grids are baked by the editor setup.
+// Silent sources are paused, so they cost nothing in the mixer.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class AmbiencePlayer : UdonSharpBehaviour
 {
@@ -162,9 +152,8 @@ public class AmbiencePlayer : UdonSharpBehaviour
             if (!near) { SetLoop(a, 0f); continue; }
             int j = Mathf.Clamp(i + riverOffsets[s], 0, riverPts.Length - 1);
             a.transform.position = riverPts[j];
-            // r31 (Cor 12-04: "it feels like I'm hearing it from a single point when I'm next to it"): close to the water
-            // each source spreads wide and is partly unpositioned, so the river surrounds you along its length instead of
-            // sitting in one spot; farther off it narrows back to a placed sound
+            // close to the water each source spreads wide and is partly unpositioned, so the river surrounds you;
+            // farther off it narrows back to a placed sound
             float ddx = riverPts[j].x - head.x, ddz = riverPts[j].z - head.z;
             float dist = Mathf.Sqrt(ddx * ddx + ddz * ddz);
             a.spread = Mathf.Lerp(220f, 70f, Mathf.Clamp01((dist - 4f) / 24f));

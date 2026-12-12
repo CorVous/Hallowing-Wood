@@ -15,36 +15,9 @@ using VRC.SDK3.Components;
 using VRCLightVolumes;
 using Object = UnityEngine.Object;
 
-// Round 20 (Cor 12-03): "start clearing out the camping area for actual staging, just keep the hut, a few tables,
-// [a display tent] with white coverings"; "nothing" else stays at the walk-in camp, "everything we need should be
-// spawnable", "3 tables, one table under tent, tent next to supply shack". Edits the open scene
-// (Assets/Campsite/TestForestVRC.unity) in place; idempotent; does not save. Run it AFTER R9Boxes (and every other patch).
-// Only the walk-in camp is touched (CampC, CampR); LoreKit is never touched.
-//  Kept   the supply shack (BuildingsKit/Woodshed, all of it), the three picnic tables: ForestFloor/wooden_picnic_table
-//         (+ PicnicTableTop, its colliders), CookingKit/Table, and a copy of it StageCamp/StageTable under the tent spot.
-//         CookingKit/Kitchen (CookKitchen) stays: every food and dish in the world uses it. The fire pool
-//         (CampfireKit/Campfire_*, FireManager), LitterManager, CampLights, the kindling pool and the natural ground cover stay.
-//  Spawnable  the camp kit's live objects (not copies, so every manager's arrays stay valid) move into VRCObjectPools under
-//         BuildingsKit/Woodshed/Supply/CampKit, parked out of sight, with a "Camp kit" board on the shack's outside wall and
-//         a plank counter under it; a second ShackSpawner hands them out (Take / Put the kit back). Counselors only, like
-//         the shack's other boards. Fire starters, matchbox, lighter, flint, fire steel, kitchen roll, bucket, fire ring
-//         rocks, axe, skillet, cooking pot, bowls, knife, cutting board, plate, chicken tray, cup noodles, potatoes,
-//         tomatoes, corn, mushrooms, lettuce, bread, burger patties, eggs, chicken, sardine tins, sauce bottles, trash bags.
-//  Removed  tarp shelter, water barrel, stone fire pit, cook fire marker, the tent kit (TentKit, all), camp woodpile and
-//         its firewood sets, sticks and cones in camp, stools, barrels, wooden bucket and crate, table lanterns, the
-//         chalkboard, rice cooker and rice spoon, the cleanup spot, the camp teleport spots (Campfire, Cooking table,
-//         Cleanup spot) and their rows on every teleport board. Litter lying in camp is moved out into the forest
-//         (its chunk's synced pose too), never deleted (litter ids are fixed).
-//  Moved  the wagon (PH_wagon + PH_wagon_handle) and the two floats to the camp's edge, same way round.
-//  References  before anything is destroyed: FireManager's parallel fuel arrays are filtered together, its stone pit is
-//         switched off (pitRadius 0); CampLights' lights / baseIntensity / alwaysOn together; CookKitchen.fire -> the
-//         kitchen itself (campfires drive the heat); then EVERY MonoBehaviour in the scene is swept: array entries that
-//         point at a removed object are taken out (never left null), single references are cleared and logged, list
-//         elements holding one (the scene descriptor's NetworkIDs) are removed. Light Volumes registry order resynced.
-//  StageTentSpot  StageCamp/StageTentSpot: an empty at the display tent's footprint centre beside the shack (on the side
-//         away from the door), +Z = the tent's open front, pointing away from the shack; footprint 4.6 x 3.1 m clear of
-//         the shack (measured from the shed's meshes, roof overhang included).
-// Every deleted path and every rewired reference goes to the log file given to Apply(logPath).
+// Round 20 (Cor 12-03): "start clearing out the camping area for actual staging, just keep the hut, a few tables, [a
+// display tent] with white coverings"; "nothing" else stays at the walk-in camp, "everything we need should be
+// spawnable", "3 tables, one table under tent, tent next to supply shack".
 public static class R9Stage
 {
     public const string DefaultLog = "D:/VRChat Worlds/Campsite/mech/r20stage/R9Stage_log.txt";
@@ -130,7 +103,6 @@ public static class R9Stage
         catch (System.Exception e) { log.Add(what + ": FAILED " + e.Message); Debug.LogException(e); return default; }
     }
 
-    // ================================================================================================================ helpers
     static string PathOf(Transform t) { var s = t.name; for (var p = t.parent; p != null; p = p.parent) s = p.name + "/" + s; return s; }
     static string Kids(GameObject g) { int n = g.GetComponentsInChildren<Transform>(true).Length - 1; return n > 0 ? $" (+{n} children)" : ""; }
     static GameObject Root(string name) => EditorSceneManager.GetActiveScene().GetRootGameObjects().FirstOrDefault(r => r.name == name);
@@ -162,7 +134,6 @@ public static class R9Stage
     static void Pull(UdonSharpBehaviour b) { if (b != null) UdonSharpEditorUtility.CopyUdonToProxy(b); }
     static void Push(UdonSharpBehaviour b) { if (b == null) return; UdonSharpEditorUtility.CopyProxyToUdon(b); EditorUtility.SetDirty(b); }
 
-    // ================================================================================================================ pools
     class Row { public string label; public VRCObjectPool pool; public bool big; }
 
     // name, board label, ground spot (big), the objects pooled, the dependents that move along (hidden pieces, matches...)
@@ -269,7 +240,6 @@ public static class R9Stage
         return rows;
     }
 
-    // ================================================================================================================ doomed
     static List<GameObject> Doomed()
     {
         var d = new List<Transform>();
@@ -305,7 +275,6 @@ public static class R9Stage
 
     static bool Dead(Object o) => o != null && (dead.Contains(o) || (o is Component c && dead.Contains(c.gameObject)));
 
-    // ================================================================================================================ references
     // teleport rows for the removed spots (the camp options board in the shed, the floating board at each spot); the rows
     // below move up into the gap
     static void TeleportRows()
@@ -515,7 +484,6 @@ public static class R9Stage
         }
     }
 
-    // ================================================================================================================ moves
     // litter in camp: out into the forest round it (18-30 m from the middle), the chunk's synced pose with it
     static void Litter()
     {
@@ -587,7 +555,6 @@ public static class R9Stage
         }
     }
 
-    // ================================================================================================================ tent spot
     // the shed's own meshes as temporary colliders: rays find its walls and roof overhang (its walls have no colliders)
     static List<Collider> ShedColliders(Transform shed, List<Collider> temp)
     {
@@ -715,7 +682,6 @@ public static class R9Stage
         return n;
     }
 
-    // ================================================================================================================ kit board
     static float Lift(VRCObjectPool p)
     {
         var g = p.Pool != null ? p.Pool.FirstOrDefault(x => x != null) : null; if (g == null) return 0.05f;

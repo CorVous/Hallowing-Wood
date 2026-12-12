@@ -4,29 +4,10 @@ using VRC.SDK3.Components;
 using VRC.SDKBase;
 using VRC.Udon.Common;
 
-// Things that float on the lake (Cor 12-03: "make the pool noodle and innertube float on water? as well as have the
-// innertube be able to be sat in"). On the root of a synced pickup (Rigidbody + VRCObjectSync + VRCPickup + HeldGhost):
-// Placeholders/PH_innertube and Placeholders/PH_pool_noodle. Placed and wired by R9Float (editor).
-//
-// Only the owner simulates (VRCObjectSync shows everyone else the pose). Not held and in the lake (SwimPlayer's depth
-// grid says there is water under it, and it is down at the surface), physics gets, as accelerations:
-//  - buoyancy: gravity cancelled at the float height (waterLevel + ride * halfThick), a spring around it (period ~1.2 s)
-//    with damping, fading out over `band` above the surface (so a throw splashes in and bobs up), plus a slow bob;
-//  - drag in the water, a very slow drift (Perlin direction, a few cm/s), a slow yaw spin;
-//  - righting: the tube's local up (either way up: a donut has no top) toward a gently tilting vertical, the noodle's
-//    length toward level; the other two axes damped;
-//  - the shore: in water shallower than keepDepth it is pushed toward deeper water (along the depth grid's slope), so
-//    it doesn't beach itself; a paddling rider can still bring it in.
-// On land (no water under it, or resting on something above the surface: the dock) it is a plain pickup.
-// Cost: a 4 Hz tick near the lake (1 Hz away from it: one grid lookup) and a FixedUpdate that returns at once unless
-// this client owns it, it is in the water and nobody holds it. Two of these in the world.
-//
-// The tube's seat (CampFloatSeat, a VRCStation on a child): Interact "Sit in the tube". The rider takes ownership, so
-// their client drives the tube; the station rides with it. On the water the rider paddles slowly with the move stick
-// (along the head's look, flattened; paddleSpeed top speed) and the tube sits a little deeper and stops spinning; on
-// land it is stood upright on the ground and just stays put. While someone sits in it nobody can grab it. Getting out
-// (jump): on the water they drop into the hole, a little under the surface, and SwimPlayer takes them (swimming); in
-// water too shallow to swim they stand on the bottom; on land they step out over the front rim.
+// Things that float on the lake (inner tubes, pool noodles). Only the driver simulates: in the water and not held it
+// gets buoyancy with a spring and slow bob, drag, a slow Perlin drift and yaw spin, righting (tube up / noodle level) and
+// a push away from the shore; on land it is a plain pickup. The tube's rider (CampFloatSeat) takes ownership, paddles
+// with the move stick, and is let out into the water (SwimPlayer takes over) or over the front rim on land.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class CampFloat : UdonSharpBehaviour
 {
@@ -63,7 +44,7 @@ public class CampFloat : UdonSharpBehaviour
     VRCPickup pickup;
     ItemSync sync;
     float waterLevel;
-    bool ready, held, owner, near, wet, occupied, riderLocal;
+    bool ready, held, owner, near, occupied, riderLocal;
     float depth;
     Vector3 shore;
     float seed, phase, spinSign;
@@ -101,15 +82,14 @@ public class CampFloat : UdonSharpBehaviour
         {
             Vector3 c = Refresh();
             if (near) next = 0.25f;
-            // 12-06 ItemSync: a float on the water never comes to rest: the driver keeps its pose going out
+            // a float on the water never comes to rest: the driver keeps its pose going out
             if (near && owner && !held && sync != null) sync.Follow();
             if (riderLocal) { next = 0.25f; PlaceExit(c); }
         }
         SendCustomEventDelayedSeconds(nameof(_Tick), next);
     }
 
-    // near the water? who owns it, which way is deeper. Also run at once on a drop, a seat change and an ownership
-    // change (r25b #12: carried from land onto the lake, the 1 s tick left `near` false and it sank for up to a second)
+    // near the water? who owns it, which way is deeper. Also run at once on a drop, a seat change and an ownership change
     Vector3 Refresh()
     {
         Vector3 c = transform.TransformPoint(floatCenter);
@@ -129,14 +109,12 @@ public class CampFloat : UdonSharpBehaviour
                 if (g.sqrMagnitude > 1e-6f) shore = g.normalized * (shorePush * (1f - depth / keepDepth));
             }
         }
-        else wet = false;
         TickSet();
         return c;
     }
 
     // ---- the owner's water physics -----------------------------------------------------------------------------------------
-    // 12-06 perf: no FixedUpdate of its own; ItemFixedTick calls this only while the float is near the water and this
-    // client drives it (Refresh switches it), so floats on land cost nothing per physics step
+    // ItemFixedTick calls this only while the float is near the water and this client drives it (TickSet switches it)
     [HideInInspector] public ItemFixedTick fixedTick;
     void TickSet() { if (fixedTick == null) return; bool want = near && owner && !held; if (fixedTick.enabled != want) fixedTick.enabled = want; }
     public void _FixedTick()
@@ -147,8 +125,7 @@ public class CampFloat : UdonSharpBehaviour
         float bob = bobAmp * Mathf.Sin(t * 6.2832f / bobPeriod + phase) * (occupied ? 0.6f : 1f);
         float target = waterLevel + halfThick * (occupied ? rideSeated : rideFree) + bob;
         float e = target - c.y;
-        if (e < -band) { wet = false; return; }   // above the water: still falling in, or resting on the dock
-        wet = true;
+        if (e < -band) return;   // above the water: still falling in, or resting on the dock
 
         Vector3 v = rb.velocity;
         float g = -Physics.gravity.y;
@@ -199,14 +176,14 @@ public class CampFloat : UdonSharpBehaviour
     }
 
     // ---- pickup / ownership ------------------------------------------------------------------------------------------------
-    public override void OnPickup() { held = true; wet = false; TickSet(); }
+    public override void OnPickup() { held = true; TickSet(); }
     public override void OnDrop() { Init(); held = false; Refresh(); }
     // ItemSync: the driver changed
     public void _ItemOwner()
     {
         Init();
         Refresh();
-        // r25b: the rider drives the tube; if anyone else ended up owning it while we sit in it, take it back
+        // the rider drives the tube; if anyone else ended up owning it while we sit in it, take it back
         if (riderLocal && !owner) { if (sync != null) sync.TakeOwn(); owner = true; }
     }
 
@@ -221,7 +198,7 @@ public class CampFloat : UdonSharpBehaviour
         occupied = sitting;
         if (pickup != null)
         {
-            // r25b: whoever holds it here lets go when someone sits in it (ownership may already have gone to the rider)
+            // whoever holds it here lets go when someone sits in it (ownership may already have gone to the rider)
             VRCPlayerApi holder = pickup.currentPlayer;
             if (sitting && pickup.IsHeld && Utilities.IsValid(holder) && holder.isLocal) { pickup.Drop(); held = false; }
             pickup.pickupable = !sitting;
@@ -241,7 +218,6 @@ public class CampFloat : UdonSharpBehaviour
         else if (swim != null && c.y < waterLevel + halfThick * 2f + 0.1f && swim.DepthAt(c) > 0.02f)
         {
             // let out into the water: the jump that got them out must not count as SwimPlayer's hop-out tap
-            // (SwimPlayer.noHopUntil, see R9Float's notes; a no-op if SwimPlayer has no such field)
             swim.SetProgramVariable("noHopUntil", Time.time + 0.8f);
         }
     }

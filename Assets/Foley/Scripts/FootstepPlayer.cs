@@ -2,18 +2,10 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// Footsteps for every player near you, local to each client (nothing synced). Built by CampsiteFoley.Setup()
-// (Assets/Foley/Editor). Ten times a second it measures how far each nearby player walked on the ground and plays
-// one step per stride from a small pool of 3D sources at their feet. The surface comes from what the step lands on:
-//  - the terrain: a baked 2 m surface map (forest floor, trail, gravel road, grass; no steps in the lake),
-//  - anything else (bridges, the pier, decks, cabin and bus floors): wood, or gravel where the map says road
-//    (the road meshes lie on road cells).
-// Sounds: Benjamin Kirk, Forest Floor Foley Vol. 1 (free to use, not redistributable: Assets/Foley/Audio is gitignored).
-// Cor 12-03 r31 ("double the sound of footsteps", "hear other people's footsteps as well", "trails a little too much"):
-// your own steps x2 (0.22 -> 0.44); other players' steps 0.5 -> 0.8 from sources whose full-volume radius grew from
-// 1.5 to 2.5 m and that fade out by 24 m (was 20; R9LightSound sets the pool's Near/Far), heard out to `reach` 24 m, so
-// someone walking a few metres away is about as loud as your own feet; the takes were cut round their impact with a
-// short fade (foley_fetch.py: at most ~0.3 s, was up to 0.9 s of rustle).
+// Footsteps for every player near you, local to each client. Ten times a second it measures how far each nearby player
+// walked and plays one step per stride from a pool of 3D sources at their feet. Surface: on the terrain, a baked 2 m
+// surface map; on anything else, wood (or gravel where the map says road).
+// Sounds: Benjamin Kirk, Forest Floor Foley Vol. 1 (not redistributable: Assets/Foley/Audio is gitignored).
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class FootstepPlayer : UdonSharpBehaviour
 {
@@ -23,7 +15,7 @@ public class FootstepPlayer : UdonSharpBehaviour
     public float reach = 24f;               // remote players farther than this are skipped (the sources' Far)
     public float groundRay = 0.45f;         // feet must be this close to a surface to count as walking
     public float strideMin = 0.62f, strideMax = 1.15f, stridePerSpeed = 0.11f;
-    public float localVolume = 0.44f, remoteVolume = 0.8f;   // r31: x2 / x1.6 (remote also got a wider full-volume radius)
+    public float localVolume = 0.44f, remoteVolume = 0.8f;
     public float pitchJitter = 0.07f;
     public float volGain = 1f;              // the player's Footsteps volume (set by CampVolume): yours and everyone else's
     [Range(0f, 1f)] public float pineconeChance = 0.06f;

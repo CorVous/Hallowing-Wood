@@ -14,26 +14,7 @@ using VRCLightVolumes;
 using Object = UnityEngine.Object;
 
 // Round 6 cabins and supply shack (Cor's VR test 12-02 21:32, notes #6 and #12), edited in place on the open scene
-// (Assets/Campsite/TestForestVRC.unity). Idempotent: a second run changes nothing that is already done (door surgery,
-// pools, clones are found and kept; the furnishings, the decks and the board are rebuilt the same way). Does not save.
-//  #6 every cabin, shed and hut of BuildingsKit (not the outhouse or the info kiosk) can be entered and is furnished:
-//     - a working door (CabinDoor, Interact, synced) on the ranger cabin, the maintenance shed and the woodshed (their
-//       modelled leaves on a hinge), the old hut and the caretaker shack (the door panel cut out of the wall mesh onto a
-//       hinge), the moss hut (its 0.56 x 1.04 m opening raised to a 1.8 m doorway, a plank leaf); the pier cabin and the
-//       outhouse already had theirs;
-//     - a plank deck over the ground in the two ground-floored ones (woodshed, caretaker shack), a step at the moss hut;
-//     - Poly Haven CC0 furniture (day bed, table, chairs, bookshelf, barrel stove) laid out per room, each checked against
-//       the walls and the other pieces (OverlapBox) and nudged toward the room's middle when it touches, dropped when it
-//       cannot fit; 3 split logs stacked in each (static copies of the firewood meshes: WoodPiece is the fire kit's);
-//     - the woodshed is 1.15x (its 1.66 m door opening becomes 1.9 m).
-//  #12 the woodshed by camp becomes the supply shack: its door opens; inside, a counter and a flat uGUI board (the camp
-//     options board's style, laser-clicked) whose rows take items out of VRCObjectPools (ShackSpawner/ShackButton):
-//     hurricane and wooden lanterns (the old crate pools, topped up to 8 each), flashlights (Poly Haven "Small Plastic
-//     Torch", a Light Volumes spot light toggled by Use, synced: ShackFlashlight), camp mugs (The Base Mesh mug, blue
-//     enamel) 8 each, and sleeping bags in six colours (the old pool's 12 bags split into one pool per colour, 4 each).
-//     The lantern crates and the bag pile at camp are removed.
-// Building geometry is given in each model's own Blender coordinates (Z up, from mech/r10shack/tools: measure, rooms,
-// openings, islands); Frame maps them into the scene by matching a known part of each model (see Calibrate).
+// (Assets/Campsite/TestForestVRC.unity).
 public static class R6Shack
 {
     const int PickupLayer = 13;
@@ -82,9 +63,7 @@ public static class R6Shack
     [MenuItem("Campsite/Patches/R6Shack (cabins + supply shack)")]
     static void Menu() { Apply(); }
 
-    // ================================================================================================================
     // building specs (Blender coordinates of each model: x, y on the ground, z up; see the tools' measure/rooms output)
-    // ================================================================================================================
     enum DoorKind { None, MoveParts, Extract, MossHut }
     class Item
     {
@@ -167,10 +146,8 @@ public static class R6Shack
         };
     }
 
-    // ================================================================================================================
     // Frame: model (Blender) coordinates -> the scene. Unity's FBX import turns Blender's axes; which way is found per
     // building by matching a part of the model (Calibrate). inst = the model's root under the building.
-    // ================================================================================================================
     class Frame
     {
         public Transform g, inst; public int ax; public float sx, sz;
@@ -225,7 +202,6 @@ public static class R6Shack
         return ok ? best : null;
     }
 
-    // ================================================================================================================
     static void Building(Transform g, Spec s)
     {
         var inst = g.childCount > 0 ? g.GetChild(0) : null;
@@ -878,9 +854,7 @@ public static class R6Shack
         log.Add($"{f.g.name}: head room {head}{door}; {free}/5 standing spots free{(inside.Count > 0 ? " (blocked by " + string.Join(", ", inside.Distinct().Take(4)) + ")" : "")}");
     }
 
-    // ================================================================================================================
     // the supply shack (the woodshed by camp)
-    // ================================================================================================================
     static bool Shack(Transform kit)
     {
         var shed = kit.Find("Woodshed");

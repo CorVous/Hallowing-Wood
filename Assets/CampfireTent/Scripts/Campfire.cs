@@ -3,31 +3,10 @@ using UnityEngine;
 using VRC.SDKBase;
 using VRCLightVolumes;
 
-// One fire site from the pool. A fire is whatever is burning in it: up to 16 pieces at once, each with its own time
-// left. One number, heat, decides what can catch: tinder catches from an igniter, sticks from burning tinder, split
-// logs only from a good stick fire. Heat chases the summed power of the burning pieces (plus coals, minus rain). Logs
-// leave coals, which keep some heat for cooking and for relighting sticks.
-// What counts as "in the fire" (Cor 12-02 #3: only one of a pile of sticks burned): a fire in the stone pit takes
-// everything lying inside the pit ring (FireManager.pitRadius round the pit's centre, not just round the spot the
-// tinder was lit); a fire on open ground takes Radius() round where it started. Anything touching a burning piece
-// (bounds within about 0.35 m) catches from it too, at a lower heat than the fire as a whole needs, so fire creeps
-// along a pile of sticks and out to a log poking over the ring.
-// Ash (Cor 12-02 #5): a bed of grey ash and a few charred bits grow slowly under a fire that has really burned, and
-// stay after it goes out; one synced byte. Round 6 #31 ("way too fast, it should only be complete after a full fire"):
-// nothing for the first 3 minutes, full only after about 35 minutes of a good fire (a normal fire: tinder, sticks, a
-// split round or two, fed for half an hour); a small fire counts for less.
-// Char and embers (round 6 #30): everything burning chars a little more each moment of its burn and glows (FireManager
-// SetBurn, drawn by the Fuel Char shader); out of the fire the glow dies and the char stays.
-// Rain (Cor 12-02 #5): an uncovered fire in the rain hisses now and then and puffs steam, more in heavier rain and
-// on a hotter fire (local to each client, nothing synced; the rain itself is FireManager.rain from the camp board).
-// The owner runs the rules twice a second and syncs once a second; everyone draws flames, smoke, glow, ash and char.
-// Firelight (Cor 12-03 r31, "do the campfires put out light? Because they should"): the old glow was a Unity point light
-// only. The world's ground, props and fog read VRC Light Volumes lights, and Unity lights never reach the fog, so it
-// barely showed. Now the fire's light is `fireLight`, a dynamic Light Volumes point light under vis (on only while the
-// fire burns, like a lantern's), warm, flickering with the flames and scaled by the fire's heat and coals; it lights the
-// ground, the people and props around the fire and the smoke and fog over it. Its intensity is re-sent 20 times a
-// second, not every frame (each change re-ranges the light). The Unity light `glow` stays, culled to the player layers,
-// for avatars whose shaders don't read Light Volumes.
+// One fire site from the pool: up to 16 burning pieces, each with its own time left. Heat (the summed power of the
+// pieces plus coals, minus rain) decides what catches; anything in the zone (the pit ring, or Radius() round the fire)
+// or touching a burning piece can catch. The owner runs the rules twice a second and syncs once a second; every client
+// draws flames, smoke, light, ash, char and rain steam/hiss locally.
 [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
 public class Campfire : UdonSharpBehaviour
 {
@@ -35,14 +14,14 @@ public class Campfire : UdonSharpBehaviour
     public int index;
     public GameObject vis;
     public ParticleSystem flame, smoke;
-    public Transform flameRoot, coalDisc, scorch;    // scorch: the old ground decal, no longer drawn (kept hidden, may be null)
+    public Transform flameRoot, coalDisc, scorch;    // scorch: unused decal, kept hidden (may be null)
     public Renderer coalRend;
-    public Light glow;                             // Unity light: avatars only (culling mask set by R9LightSound)
-    public float glowScale = 1.5f;                 // r31: the Unity glow's intensity x this
-    public PointLightVolumeInstance fireLight;     // r31: the firelight everything else sees (under vis)
-    public float fireLightFull = 50f;              // its Intensity on a full fire (heat 100); set by R9LightSound
+    public Light glow;                             // Unity light for avatars that don't read Light Volumes
+    public float glowScale = 1.5f;
+    public PointLightVolumeInstance fireLight;     // the Light Volumes firelight everything else sees (under vis)
+    public float fireLightFull = 50f;              // its Intensity at heat 100
     public AudioSource crackleSmall, crackleBig;   // looping, under vis (so they stop when the fire is out)
-    public float volGain = 1f;                     // the player's Camp volume (set by CampVolume): times the crackle
+    public float volGain = 1f;                     // set by CampVolume
     public float rainDrain = 8f, coalHeat = 22f, coalLife = 480f;
     // ash bed: outside vis, so it stays after the fire is out
     public Transform ashBed;                       // a low mound, diameter 1 and peak 1.5 in its mesh
@@ -69,7 +48,7 @@ public class Campfire : UdonSharpBehaviour
     float burnSec;                          // owner: seconds of real burning behind the ash level
     int shownAsh = -1; bool openSky; float coverT;
     Vector3[] bC; float[] bE;               // owner, per Sim tick: the burning pieces' bounds centres and half sizes
-    float lightT;                           // r31: time to the next firelight update
+    float lightT;                           // time to the next firelight update
 
     void Start() { Init(); TickOn(); }
 
@@ -302,8 +281,7 @@ public class Campfire : UdonSharpBehaviour
 
     public override void OnDeserialization() { Init(); if (lit) TickOn(); }
 
-    // r10 (12-06): per-frame work (flicker, heat) only while lit, through ItemTick; unlit, the ash looks run 5 times a
-    // second on a delayed event
+    // per-frame work only while lit (ItemTick); unlit, Slow runs 5 times a second on a delayed event
     [HideInInspector] public ItemTick tick;
     bool slowLoop;
     void TickOn() { if (tick != null && !tick.enabled) tick.enabled = true; }
@@ -315,7 +293,6 @@ public class Campfire : UdonSharpBehaviour
         SendCustomEventDelayedSeconds(nameof(_SlowLoop), 0.2f);
     }
 
-    // was Update (r10)
     public void _Tick()
     {
         if (!ready) Init();
@@ -342,7 +319,7 @@ public class Campfire : UdonSharpBehaviour
             // a small fire already lights the ground round it (square root of the heat), coals alone a dim glow
             float k = Mathf.Sqrt(Mathf.Clamp01(shownHeat / 100f + coals * 0.15f));
             float v = fireLightFull * k * flick;
-            // never 0 while lit (an Intensity of 0 takes the light out of the manager until it changes again)
+            // never 0 while lit: an Intensity of 0 drops the light from the Light Volumes manager
             if (v < 0.01f) v = 0.01f;
             if (fireLight.Intensity != v) fireLight.Intensity = v;
         }
@@ -408,7 +385,7 @@ public class Campfire : UdonSharpBehaviour
             float ember = Mathf.Clamp01(prog * 5f) * Mathf.Clamp(0.4f + h0 / 70f, 0.4f, 1f);
             if (manager.fuelTinder[i] != null)
             {
-                // a fire starter / paper towel blackens through its burn and shrinks a little at the end (Cor 12-02 #4)
+                // tinder blackens through its burn and shrinks a little at the end
                 manager.SetBurn(i, Mathf.Clamp01(0.15f + prog * 1.05f), ember);
                 manager.SetShrink(i, 1f - 0.4f * Mathf.SmoothStep(0f, 1f, (prog - 0.6f) / 0.4f));
             }
@@ -425,7 +402,7 @@ public class Campfire : UdonSharpBehaviour
         glow.range = 5f + h * 0.04f;
         ParticleSystem.EmissionModule se = smoke.emission;
         se.rateOverTimeMultiplier = (smolder ? 7f : 0f) + h * 0.05f + ((h < 3f && coals > 0.05f) ? 1.5f : 0f);
-        // the glowing coal bed shows only once there are coals (no dark disc under a fire-starter fire)
+        // the coal bed shows only once there are coals
         float r = Radius();
         bool showCoals = coals > 0.03f;
         if (coalDisc.gameObject.activeSelf != showCoals) coalDisc.gameObject.SetActive(showCoals);

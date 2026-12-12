@@ -8,22 +8,6 @@ using Object = UnityEngine.Object;
 
 // Cor 12-04 (VR playtest): "put an axe on the dock/pier", "two axes leaning up against the river bridge", "put some
 // shelf-stable supplies around the drive-in camp area", "put an axe and a shovel near the buildings by the road".
-// Full working copies (R9Place.Clone: references inside each copy point at the copy), registered wherever their
-// originals are (the tents' hammer lists for axes, the kitchen's vessels and foods for supplies, the ground watch...).
-//  Dock      one axe lying on its side on the green-light dock's planks, near an edge, the handle along the dock at a
-//            slant; seated by rays onto the pier sections' colliders, both ends resting on the boards.
-//  Bridge    two axes side by side leaning head up against the river bridge (the bridge nearest the "River bridge"
-//            teleport spot), feet on the bank: spots are found by rays from all round the bridge; feet on the terrain,
-//            out of the water, off the trail; each axe slides toward the bridge until it touches (in its upper half).
-//  Roadside  an axe and the lore shovel's copy leaning on the maintenance shed by the park road (the ranger cabin if
-//            the shed is missing), on the wall nearest the road that has room, away from the door.
-//  Supplies  sardine tins (with their hidden fish), shelf-stable sauce bottles (R15Stock's: no mayo) and dry cup noodles
-//            (the shack pool's) on five drive-in sites (Loop A): two on the picnic table, one on every other site's food
-//            locker; upright, a random turn, all four corners on the top, nothing in the way. The sites' picnic tables
-//            were bare meshes: each Loop A table gets a TableCollider (its LOD0 mesh, Walkthrough layer 17, as
-//            R9TableColliders) so what is put back on it stays on it.
-// Axes rest held still by Axe.stuck (Axe.cs, r31) until first grabbed; the shovel by DigLoot. Then R9KitchenIdx and
-// R9Sauce.WireAll. Idempotent: each holder under R31Placed is filled once. Does not save.
 public static class R9ToolsOut
 {
     const float AxeTilt = 16f, ShovelTilt = 17f;
@@ -62,7 +46,6 @@ public static class R9ToolsOut
         return (loose != null ? loose : axes[0]).gameObject;
     }
 
-    // ============================================================================================================ frames
     // the axe's handle (butt -> head) and edge directions in its own space, from R9Chop's Grip (+Z up the handle, +X the edge)
     static void AxeFrame(GameObject axe, out Vector3 ga, out Vector3 ge)
     {
@@ -83,7 +66,6 @@ public static class R9ToolsOut
         return N => Quaternion.LookRotation((-Vector3.up * c + N * s).normalized, N);
     }
 
-    // ============================================================================================================ helpers
     // lowers `root` onto `surf` (rays down from its vertices), then tips it about its first touch so its far end rests too
     static bool DropOnto(Transform root, List<Collider> surf)
     {
@@ -184,7 +166,6 @@ public static class R9ToolsOut
         var rb = g.GetComponent<Rigidbody>(); if (rb != null) { rb.position = g.transform.position; rb.rotation = g.transform.rotation; }
     }
 
-    // ============================================================================================================ dock
     static void Dock(GameObject axeSrc)
     {
         var log = R9Place.log;
@@ -253,7 +234,6 @@ public static class R9ToolsOut
         log.Add("dock: WARNING no free spot on the planks found: no axe");
     }
 
-    // ============================================================================================================ bridge
     static void BridgeAxes(GameObject axeSrc)
     {
         var log = R9Place.log;
@@ -299,7 +279,6 @@ public static class R9ToolsOut
         log.Add($"bridge: Axe_bridge_2 at {f2:F2}, {Flat(f2 - f1):F2} m from the first ({note2})");
     }
 
-    // ============================================================================================================ roadside
     static void Roadside(GameObject axeSrc, GameObject shovelSrc)
     {
         var log = R9Place.log;
@@ -342,7 +321,6 @@ public static class R9ToolsOut
         }
     }
 
-    // ============================================================================================================ supplies
     static bool InStock(Transform t) { for (var p = t; p != null; p = p.parent) if (p.name == "R15Stock") return true; return false; }
 
     static bool Supplies()

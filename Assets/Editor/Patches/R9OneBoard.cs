@@ -14,27 +14,7 @@ using VRC.SDK3.Components;
 using Object = UnityEngine.Object;
 
 // Round 26 (Cor 12-03): "yes put the rice cooker and spoon back on the board" and "also make all the items spawnable on
-// the same board, with a scroll bar that's possible to scroll by click and drag on the content area". Edits the open
-// scene (Assets/Campsite/TestForestVRC.unity) in place; idempotent; does not save. Run it after R9Stage (and Gemini's
-// 12-03 restore of TableFood/RiceCooker + TableFood/Rice spoon).
-//  Rice cooker  TableFood/RiceCooker becomes a pickup (Rigidbody, VRCPickup, VRCObjectSync, HeldGhost on the ground
-//         watch's list; its RiceCookerBox collider, fitted to the shell up to the rice by R9Swap, is the solid one and
-//         moves to the Pickup layer; a root BoxCollider from the body's bounds only if that box is missing). It and the
-//         Rice spoon each go into a one-item VRCObjectPool under BuildingsKit/Woodshed/Supply/CampKit (RiceCooker,
-//         RiceSpoon); their spots (CampKit/OneBoardSpots) are where they stand now: the cooker on its table, the spoon
-//         lying beside it toward the table's middle. CookSpoon.cooker (RiceTop) moves with the cooker.
-//  One board  every pool of the shack's ShackSpawner (Supply/Spawner: lanterns, flashlights, mugs, bags, tapes,
-//         boomboxes) and of the camp kit's (CampKit/KitSpawner: 29 rows) plus the two new pools go onto Supply/Spawner;
-//         the old spots are kept (items come out where they always did, the row says where). The shack board
-//         (Supply/Board, its pose on the back wall kept) is rebuilt as one 1.3 x 0.9 m board: a title, a scroll list of
-//         every row in two columns (drag the list itself or the scrollbar on the right with the laser; desktop mouse wheel
-//         too), and "Put everything back" under it. The tape board (Supply/TapeBoard; its shelf under Supply/Tapes stays),
-//         the kit board (CampKit/KitBoard) and CampKit/KitSpawner are removed; the kit counter and its spots stay.
-//  Who    all three old boards were counselor-only (R9Counsel Staff(), R9Stage), so the merged one is too: CampCounselor
-//         staffCanvases / staffColliders lose the removed boards' entries (no nulls) and get the new canvas + collider.
-//  Lanterns / flashlights in the pools get lit = false / on = false in the scene, so a late joiner never sees one
-//         come out lit before its first sync.
-// Every step goes to the log file given to Apply(logPath).
+// the same board, with a scroll bar that's possible to scroll by click and drag on the content area".
 public static class R9OneBoard
 {
     public const string DefaultLog = "D:/VRChat Worlds/Campsite/mech/r26board/R9OneBoard_log.txt";
@@ -107,7 +87,6 @@ public static class R9OneBoard
 
     class Entry { public VRCObjectPool pool; public Transform spot; public Vector3 spread; }
 
-    // ================================================================================================================ rice
     static List<Entry> Rice(Transform kitRoot)
     {
         var o = new List<Entry>();
@@ -268,7 +247,6 @@ public static class R9OneBoard
         log.Add($"HeldGhost: {added} added, ground watch list {before} -> {all.Count}");
     }
 
-    // ================================================================================================================ merge
     static List<Entry> Merge(Transform supply, Transform kitRoot, ShackSpawner spawner, List<Entry> extra)
     {
         var list = new List<Entry>();
@@ -308,7 +286,6 @@ public static class R9OneBoard
             if (t != null) { log.Add("deleted " + PathOf(t) + " (its rows are on the one board now)"); Object.DestroyImmediate(t.gameObject); }
     }
 
-    // ================================================================================================================ rows
     class RowInfo { public int index; public string label, sub; public int group, order; public Color? dot; public Texture2D strip; }
 
     static readonly string[] BagColours = { "green", "navy", "red", "mustard", "brown", "grey" };
@@ -368,7 +345,6 @@ public static class R9OneBoard
         return r;
     }
 
-    // ================================================================================================================ board
     static void Board(Transform board, ShackSpawner spawner, List<Entry> entries)
     {
         // the board keeps its pose (R9Counsel put it on the back wall's left half, clear of the post); its face is rebuilt
@@ -469,7 +445,6 @@ public static class R9OneBoard
                 + string.Join(", ", rows.GroupBy(r => r.group).Select(g => new[] { "shack", "bags", "boombox", "camp kit", "tapes", "other" }[Mathf.Min(g.Key, 5)] + " " + g.Count())));
     }
 
-    // ================================================================================================================ counselors
     static void Counselor(Transform board)
     {
         var cc = Object.FindObjectsOfType<CampCounselor>(true).FirstOrDefault();

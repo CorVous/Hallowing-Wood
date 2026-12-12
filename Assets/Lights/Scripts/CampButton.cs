@@ -2,10 +2,8 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// One button (a whole row) on the camp switch board. Either a switch: Interact sends `eventName` to the board's
-// CampLights (synced there, for everyone), and CampLights shows the state back here (`on`: the button's lamp
-// material and its interact text); or a teleport: Interact moves only the local player to `target` (position and
-// facing). Event-driven, nothing per frame.
+// One button on the camp switch board: a switch (sends `eventName` to CampLights, which shows the state back via `on`)
+// or a teleport (moves the local player to `target`).
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class CampButton : UdonSharpBehaviour
 {

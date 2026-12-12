@@ -2,9 +2,8 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// Test only (never in the upload scene): the sky seam hunt (12-11). Stands the local player at each `spots` entry and
-// turns them through 8 headings, `hold` seconds each, logging "[SkyProbe] <spot> <heading> t=..." so a window
-// recording can be matched to it. The desktop pitch is set by the test's mouse input, not here.
+// Test only: stands the local player at each `spots` entry and turns through 8 headings, logging "[SkyProbe] ..." so a
+// window recording can be matched to it; a second pass runs in Performance mode.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class SkyProbe : UdonSharpBehaviour
 {

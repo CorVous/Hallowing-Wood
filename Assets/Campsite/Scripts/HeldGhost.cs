@@ -3,26 +3,10 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// While someone holds this pickup, its solid colliders turn into triggers, so it doesn't drag on the ground, knock
-// things over or fight other colliders in your hand (Cor 12-01: "anything that's interactable should not be having
-// colliders"). Added to every pickup by CampsiteInteract.Apply (editor). Only the holder's client changes; others see
-// the synced pose anyway.
-//
-// Ground (Cor 12-02 #19 "if anything ends up in the ground, it just pops up back onto the ground", and his rule that a
-// held thing goes through the ground until it is let go): on drop, before the colliders turn solid again, anything
-// that sank into the ground (terrain, a rock, a road, a table) is lifted so its lowest point rests on the surface,
-// then physics settles it (no depenetration kick). A watchdog (one HeldGhost on the "PickupGroundWatch" object, with
-// `all` set) checks a few pickups a frame, round robin: one its client owns, not held, whose middle is more than
-// 0.3 m under the terrain (it fell through) is put back on the ground at its x, z. Owner only; a VRCObjectSync is
-// flagged discontinuous, a WoodPiece re-sends its pose (WoodPiece.Pushed), the cooking and fire kit pieces sync their
-// pose from the transform themselves. Litter has its own manager and no HeldGhost.
-// Other scripts (the tent parts) can call SettleOnGround(root, colliders) on any HeldGhost, e.g. the watch object.
-// Round 6 (Cor 12-02 21:32 #1, a stick left buried in the walk-in trail): the drop lift only looked for the ground
-// from each collider's own top, and a terrain ray that starts under the terrain finds nothing, so a stick held at a
-// slant kept its deep end (a capsule wholly under the trail) in the ground; only the shallow capsule was lifted. Each
-// collider's lowest point is now also checked against the terrain height straight above it (a ray from the sky), and
-// the watchdog also heals pieces at rest that are partly sunk (lowest point 6 cm or more under the terrain), not only
-// ones that fell right through.
+// While someone holds this pickup, its solid colliders turn into triggers (holder's client only). On drop, before they
+// turn solid again, anything sunk into the ground is lifted so its lowest point rests on the surface. A watchdog (the
+// HeldGhost on "PickupGroundWatch", with `all` set) checks a few owned, resting pickups a frame, round robin, and puts
+// back any that fell through or sank into the terrain. Other scripts may call SettleOnGround on any HeldGhost.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class HeldGhost : UdonSharpBehaviour
 {
@@ -62,8 +46,7 @@ public class HeldGhost : UdonSharpBehaviour
         if (all != null && all.Length > 0) SendCustomEventDelayedSeconds(nameof(_WatchTick), 5f);
     }
 
-    // r10 (12-06 perf): motion smoothing (rigidbody interpolation) only while the item flies after a drop: thousands of
-    // resting pickups with interpolation on cost the physics step every frame. The scene keeps it off (R10Interp).
+    // rigidbody interpolation only while held or flying after a drop: on thousands of resting pickups it costs every step
     bool restLoop; float dropAt;
     public override void OnPickup() { Set(true); Rigidbody rb0 = GetComponent<Rigidbody>(); if (rb0 != null) rb0.interpolation = RigidbodyInterpolation.Interpolate; }
     public void _Rest()
@@ -83,7 +66,7 @@ public class HeldGhost : UdonSharpBehaviour
         Set(false);
     }
 
-    // r25b: a held pickup switched off (pooled, put away) never gets OnDrop: turn its colliders solid again
+    // a held pickup switched off (pooled, put away) never gets OnDrop: turn its colliders solid again
     void OnDisable() { if (ghosted) Set(false); }
 
     void Set(bool ghost)
@@ -248,7 +231,7 @@ public class HeldGhost : UdonSharpBehaviour
         }
         VRCObjectSync os = (VRCObjectSync)root.GetComponent(typeof(VRCObjectSync));
         if (os != null) os.FlagDiscontinuity();
-        // 12-06: items on ItemSync send the jump (on a drop their own drop send a frame later carries it anyway)
+        // items on ItemSync send the jump (on a drop their own drop send a frame later carries it anyway)
         ItemSync isy = root.GetComponent<ItemSync>();
         if (isy != null && isy.Mine()) isy.FlagDiscontinuity();
         // firewood, sticks and cones send their own pose: on a drop their settle ticks pick the new one up; a rescued

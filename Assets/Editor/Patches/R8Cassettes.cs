@@ -13,20 +13,8 @@ using VRC.SDK3.Components;
 using Object = UnityEngine.Object;
 
 // Cassette tapes (Cor 12-03, the "cassette / lore tapes" stretch goal): 22 songs, one per public-domain recording
-// (Library of Congress National Jukebox / Internet Archive, Assets/Cassettes/Tools~/tapes.csv), each a synced pickup that
-// plays its song from the tape when Used (CassetteTape; one tape per player at a time, CassetteHub). Edited in place on
-// the open scene (Assets/Campsite/TestForestVRC.unity); idempotent; does not save.
-//  - the supply shack's catalog: one VRCObjectPool per song (PerTape copy) under BuildingsKit/Woodshed/Supply/Tapes,
-//    appended to the shack's ShackSpawner (so "Put everything back" covers them too), with their own board on the back
-//    wall right of the shack's board (two columns: label picture, title, performer and year, Take) and a plank shelf
-//    under it where each tape comes out, standing in a row side A out;
-//  - one tape in every CassetteSlot (LoreKit/DigSites/<site>/MetalBox/Contents/CassetteSlot, the dig boxes under the
-//    hanging buckets; Contents turn on when the box is opened), a child "Cassette" of the slot, one song per box,
-//    "Ain't We Got Fun" first; held still in the box by DigLoot (as the fairy ring's key) until first
-//    dropped, HeldGhost, on the ground watchdog's list (as R7Dig's Notes);
-//  - a credits paragraph on the credits board by the bus (its text edited in place) and Caveat in its font line.
-// The cassette is the tape from Poly Haven's "Cassette Player" (CC0, Model/, Tools~/prep_cassette.md) with our song's label
-// strip (Labels/tape_strip_NN.png, Tools~/make_labels.py) over its writing box on side A and a blank one on side B.
+// (Library of Congress National Jukebox / Internet Archive, Assets/Cassettes/Tools~/tapes.csv), each a synced pickup
+// that plays its song from the tape when Used (CassetteTape; one tape per player at a time, CassetteHub).
 public static class R8Cassettes
 {
     const string Dir = "Assets/Cassettes/", Gen = Dir + "Generated/";
@@ -162,9 +150,7 @@ public static class R8Cassettes
         return s;
     }
 
-    // ================================================================================================================
     // assets
-    // ================================================================================================================
     static bool ProgramAssetsReady()
     {
         bool ok = true;
@@ -307,9 +293,7 @@ public static class R8Cassettes
         EditorUtility.SetDirty(m); return m;
     }
 
-    // ================================================================================================================
     // one tape (made or brought up to date in place)
-    // ================================================================================================================
     static CassetteTape SetupTape(GameObject g, int i, Mesh mesh, Material shell, Material[] labels, AudioClip[] clips, CassetteHub hub, bool waits)
     {
         var t = Tapes[i];
@@ -356,9 +340,7 @@ public static class R8Cassettes
         return tape;
     }
 
-    // ================================================================================================================
     // the supply shack
-    // ================================================================================================================
     static bool Shack(Mesh mesh, Material shell, Material[] labels, AudioClip[] clips, CassetteHub hub, List<CassetteTape> all, List<GameObject> watched)
     {
         var supply = GameObject.Find("BuildingsKit/Woodshed/Supply")?.transform;
@@ -546,9 +528,7 @@ public static class R8Cassettes
         return counts;
     }
 
-    // ================================================================================================================
     // the buried boxes' slots
-    // ================================================================================================================
     static void Slots(Transform kit, Mesh mesh, Material shell, Material[] labels, AudioClip[] clips, CassetteHub hub, List<CassetteTape> all, List<GameObject> watched)
     {
         var oldFound = kit.Find("Found"); if (oldFound != null) Object.DestroyImmediate(oldFound.gameObject);   // an earlier layout
@@ -677,9 +657,7 @@ public static class R8Cassettes
         log.Add($"cabin: \"{Tapes[CabinSong].title}\" on the lake cabin's table at {best} ({Vector3.Distance(best, b.center):F2} m from its middle toward the green light), locked by {lk.name} (unlocked now: {lk.IsUnlocked()})");
     }
 
-    // ================================================================================================================
     // the boombox (Poly Haven "Boombox", CC0: Boombox/boombox.fbx, 1K maps; see Tools~/prep_boombox.md)
-    // ================================================================================================================
     const int BoomboxN = 3;
     // the model as imported: 0.724 wide, its body 0.264 high (the handle and antenna above), 0.186 deep; the tape deck's
     // window is 8.5 cm right of the middle (seen from the front) and 11.4 cm up; FrontSign: which local z its front faces
@@ -810,10 +788,8 @@ public static class R8Cassettes
         return box;
     }
 
-    // ================================================================================================================
     // Ain't We Got Fun: in a copy of a dig box's metal box, standing on the pier deck beside the green light's post
     // (not buried: a DigSite with nothing to dig, scoopsNeeded 0; the same synced lid, contents shown when opened)
-    // ================================================================================================================
     static void GreenLight(Transform kit, Mesh mesh, Material shell, Material[] labels, AudioClip[] clips, CassetteHub hub, List<CassetteTape> all, List<GameObject> watched)
     {
         var post = GameObject.Find("GreenLightPost")?.transform; var dock = GameObject.Find("GreenLightDock")?.transform;
@@ -926,9 +902,7 @@ public static class R8Cassettes
         log.Add($"HeldGhost: {added} added, ground watch list {before} -> {list.Count}");
     }
 
-    // ================================================================================================================
     // the credits board by the bus: text edited in place
-    // ================================================================================================================
     static void Credits()
     {
         var body = GameObject.Find(CampCreditsBoard.Name + "/UI/card_free/body")?.GetComponent<Text>();

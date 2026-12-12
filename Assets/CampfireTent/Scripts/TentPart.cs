@@ -3,19 +3,14 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// One hands-on part of the tent: the bag, a pole, a stake, the mallet, the lantern (these carry a VRCObjectSync), or
-// one of the local grab points drawn by the tent itself: the roll handle, the corner handle, the door zip (no rain fly,
-// fly tabs or pole-end handles since Cor's 12-02 round 6 notes #9 and #11). A part only reports grabs, drops and the Use key to the TentManager, which keeps all the
-// rules and all the synced state in one place.
-// While held, its solid colliders turn into triggers so it passes through the ground and everything else (Cor 12-02
-// VR note #6: "Tent poles should go through the ground until let go (along with any grabbable)"); let go, a free part
-// that ended up below the ground is lifted back onto it first, then it is solid again. The tent kit keeps this here,
-// not in HeldGhost (CampsiteInteract leaves tent parts alone).
+// One hands-on part of the tent (bag, pole, stake, mallet, lantern, or a local grab point: roll tab, corner handle,
+// door zip). It only reports grabs, drops and Use to the TentManager. While held its solid colliders are triggers so
+// it passes through everything; let go under the ground, it is lifted back onto it.
 [UdonBehaviourSyncMode(BehaviourSyncMode.NoVariableSync)]
 public class TentPart : UdonSharpBehaviour
 {
     public TentManager tent;
-    public int kind;                      // 0 bag, 1 roll pull tab, 2 corner handle, 3 pole, 4 stake, 5 mallet, 8 zip, 9 lantern (6 fly, 7 fly tab, 10 pole end: gone)
+    public int kind;                      // 0 bag, 1 roll pull tab, 2 corner handle, 3 pole, 4 stake, 5 mallet, 8 zip, 9 lantern
     public int index;                     // which pole, stake or tab
     public GameObject[] looks;            // alternative meshes (pole: folded, straight)
     public Transform head;                // mallet: the striking face
@@ -29,8 +24,7 @@ public class TentPart : UdonSharpBehaviour
     int shownLook = -2; bool shownHidden, glowShown;
     bool ready;
 
-    // the bag (kind 0) wakes and rests its tent (r30): the pool turns it on and off on every client, so the kit follows
-    // it locally. Start covers a first activation whose OnEnable came before the program was ready.
+    // the bag (kind 0) wakes and rests its tent as the pool toggles it; Start covers an OnEnable that came too early
     void Start()
     {
         Init();
@@ -69,8 +63,8 @@ public class TentPart : UdonSharpBehaviour
         for (int i = 0; i < solid.Length; i++) if (solid[i] != null) solid[i].isTrigger = on;
     }
 
-    // a free part let go partly under the ground: lift it so its lowest box corner sits on the ground (terrain). Box
-    // corners against the ground under each corner, so a pole lying along a slope is not lifted.
+    // a free part let go partly under the ground: lift it so its lowest box corner (against the ground under that
+    // corner) sits on the ground
     void PopUp()
     {
         if (sync == null || rb == null || tent == null) return;
@@ -126,7 +120,7 @@ public class TentPart : UdonSharpBehaviour
 
     public void Place(Vector3 p, Quaternion r)
     {
-        if (!ready) Init();   // r27: the shack's tents place parts that may not have run Start yet
+        if (!ready) Init();
         Take();
         if (rb != null)
         {

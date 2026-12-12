@@ -3,17 +3,9 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// A mushroom that grows on the ground (Cor 12-03: "scatter the mushrooms around the forest and also make the fairy
-// circle mushrooms pick-upable"). A plain pickup (VRCObjectSync, HeldGhost) that stands still where it grows
-// (kinematic, often a little sunk into the ground) until it is first let go; from then on it falls and rolls like any
-// pickup.
-// Forest mushrooms (`forage`) are food: let one go over a dish (the cutting board, the skillet, the pot, a bowl, a
-// plate) and it turns into a kitchen mushroom there: one of the kitchen's dormant CookFood mushrooms (`pool`, the
-// table mushrooms' copies, cut / cooked / synced like them) wakes in the dish, and this one is put away (parked off
-// the map, kinematic; VRCObjectSync carries that to everyone, late joiners too). A CookFood per forest mushroom would
-// be ~150 more per-frame Udon updates and synced foods; this keeps it to a small pool. When every pool mushroom is in
-// use the forest mushroom simply lies in the dish.
-// No Update, no synced fields of its own (a manual-sync behaviour can't sit beside VRCObjectSync).
+// A mushroom that grows on the ground: kinematic where it grows until first let go, then a normal physics pickup.
+// A forest mushroom (`forage`) let go over a dish wakes one of the kitchen's dormant CookFood mushrooms (`pool`) there
+// and is parked off the map; with every pool mushroom in use it simply lies in the dish.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class ForageShroom : UdonSharpBehaviour
 {
@@ -38,8 +30,7 @@ public class ForageShroom : UdonSharpBehaviour
     public override void OnDrop()
     {
         Init();
-        // r25b #15: taken out of our hand by someone else (they own it now): their drop decides, or the forest mushroom
-        // was both woken in the dish here and kept whole there
+        // taken out of our hand by someone else: their drop decides
         if (sync != null && !sync.Mine()) return;
         if (forage && !used && kitchen != null && pool != null && pool.Length > 0)
         {
@@ -100,7 +91,7 @@ public class ForageShroom : UdonSharpBehaviour
     {
         CookVessel[] vs = kitchen.vessels;
         if (vs == null || kitchen.vlive == null) return null;
-        int[] vlive = kitchen.vlive; int vn = kitchen.vliveN;   // r31: only the dishes that are out
+        int[] vlive = kitchen.vlive; int vn = kitchen.vliveN;   // only the dishes that are out
         CookVessel best = null; float bd = 999f;
         for (int j = 0; j < vn; j++)
         {

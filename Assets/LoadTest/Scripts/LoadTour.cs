@@ -3,10 +3,8 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using VRC.SDKBase;
 
-// Test only (export flag -avatarLoad, scene TestForestLoad.unity, never the upload scene): stands the local player at
-// the spawn pad, then at the camp, and at each spot steps through phases of 20 heavy dummy avatars (see
-// Assets/LoadTest/Editor/CampsiteAvatarLoad.cs): none, 10, 20, 20 without their shadows, 20 with animators off,
-// 20 with PhysBones off, none again. Logs the average and worst frame time of each phase after `settle` seconds.
+// Test only (TestForestLoad.unity): at the spawn pad and the camp, steps through phases of 20 dummy avatars (none, 10,
+// 20, without shadows, animators or PhysBones, none) and logs each phase's average and worst frame time.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class LoadTour : UdonSharpBehaviour
 {

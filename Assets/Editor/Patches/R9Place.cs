@@ -9,18 +9,8 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using Object = UnityEngine.Object;
 
-// Round 31 placements (Cor's VR playtest 12-04), edited in place on the open scene (Assets/Campsite/TestForestVRC.unity).
-// Apply() runs the four patches in order; each can also run on its own:
-//   R9BigTreeBark  the big tree's trunk and roots get a mesh collider (no branches)
-//   R9FireRocks    every fire ring rock (the pickups and the stone rings) one grey basalt look; 40 more loose in the forest
-//   R9ToolsOut     an axe on the dock, two axes leaning on the river bridge, an axe and a shovel at the roadside shed,
-//                  shelf-stable supplies on the drive-in sites' tables and food lockers
-//   R9ShackWood    a small stack of firewood rounds in a corner of the supply shack
-// This file also holds what they share: full working copies of scene objects (references inside a copied group
-// re-pointed at the copies, as R9PoolCounts does), the registration sweep (every list that holds an original gets its
-// copies: FireManager's parallel fuel arrays and rocks, the tents' hammer lists, the kitchen's vessels and foods, the
-// ground watch...), and ground / surface helpers. Idempotent: a holder that already has its objects is left alone.
-// Nothing is saved.
+// Round 31 placements (Cor's VR playtest 12-04), edited in place on the open scene
+// (Assets/Campsite/TestForestVRC.unity).
 public static class R9Place
 {
     public const int PickupLayer = 13, Walkthrough = 17, Foliage = 23, Environment = 11;
@@ -39,7 +29,6 @@ public static class R9Place
         return string.Join("\n", outs);
     }
 
-    // ============================================================================================================ log, run
     public static List<string> log = new List<string>();
     static Dictionary<Object, int> groupOf;
     static List<List<Dictionary<Object, Object>>> groupClones;
@@ -69,7 +58,6 @@ public static class R9Place
         catch (System.Exception e) { log.Add(what + ": FAILED " + e.Message); Debug.LogException(e); }
     }
 
-    // ============================================================================================================ scene
     public static string PathOf(Transform t) { var s = t.name; for (var p = t.parent; p != null; p = p.parent) s = p.name + "/" + s; return s; }
     public static GameObject Root(string name) => EditorSceneManager.GetActiveScene().GetRootGameObjects().FirstOrDefault(r => r.name == name);
     public static Transform Find(string path)
@@ -108,7 +96,6 @@ public static class R9Place
         return false;
     }
 
-    // ============================================================================================================ ground
     static Terrain terrain;
     public static Terrain Terr()
     {
@@ -176,7 +163,6 @@ public static class R9Place
         root.position -= Vector3.up * (lo + sink);
     }
 
-    // ============================================================================================================ copies
     static void AddGroup(GameObject root, int g)
     {
         foreach (var t in root.GetComponentsInChildren<Transform>(true))
@@ -285,7 +271,6 @@ public static class R9Place
         Push(axe);
     }
 
-    // ============================================================================================================ registration
     static Object Counter(Object o, Dictionary<Object, Object> m) => o != null && m.TryGetValue(o, out var c) ? c : null;
     static IEnumerable<Dictionary<Object, Object>> CopiesOf(Object o) =>
         o != null && groupOf.TryGetValue(o, out int g) ? groupClones[g] : Enumerable.Empty<Dictionary<Object, Object>>();
@@ -457,7 +442,6 @@ public static class R9Place
         log.Add($"PickupGroundWatch.all {before} -> {list.Count}");
     }
 
-    // ============================================================================================================ leaning
     // Leans `root` against `wall` (colliders) on the wall side `N` (horizontal, pointing out of the wall at `wallPoint`):
     // rotFor(N) gives its rotation (foot down, top tilted toward the wall). Its foot stands on the terrain and it slides
     // toward the wall until its first vertex is 4 mm off it (horizontal rays from every vertex), re-seated each step.
@@ -523,7 +507,6 @@ public static class R9Place
         return true;
     }
 
-    // ============================================================================================================ surfaces
     // Puts `item` (copy, already made) upright with a random turn on the flat top of `surface` (colliders), at a free
     // spot: all four corners of its footprint on that top within 1.2 cm, its box clear of everything else, `gap` metres
     // from `taken` spots. The top is the highest flat part found by rays (a table top, not its benches).

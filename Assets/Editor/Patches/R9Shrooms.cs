@@ -11,24 +11,12 @@ using VRC.SDK3.Components;
 using Object = UnityEngine.Object;
 
 // Round 16 mushrooms (Cor 12-03: "scatter the mushrooms around the forest and also make the fairy circle mushrooms
-// pick-upable"), edited IN PLACE on the open scene (Assets/Campsite/TestForestVRC.unity). Idempotent: run it twice and
-// nothing doubles. Does not save the scene.
-//  1 the fairy ring's 33 mushrooms (LoreKit/FairyRing/mushrooms, flipped and sunk by hand: their transforms are kept,
-//    and their glowing lore_mushroom material) become pickups: a box fitted to the part above the ground, a Rigidbody
-//    (kinematic where it grows, free after the first drop: ForageShroom), VRCPickup, VRCObjectSync, HeldGhost on the
-//    PickupGroundWatch list. Pickup layer, so the shovel's ground rays (FireManager.coverMask) and the dig zone ignore
-//    them. The ring's shared LOD group goes (a mushroom carried away would vanish with the ring); each gets its own.
-//  2 a pool of dormant kitchen mushrooms (ForestMushrooms/KitchenPool: copies of the picnic table's "Mushroom 1" and
-//    its pieces, CookFood, alive = false, on the kitchen's foods list after every existing food)
-//  3 ~46 clusters of 1-5 forest mushrooms (same KIRI A79 scan, a plain and a darker brown material, no glow) by tree
-//    bases (shade side), fallen logs and stumps, off the trail tread, not in water, camp, buildings or kits, on bare
-//    terrain (deterministic seed); pickups like the ring's, plus forageable: let go over a dish they wake a pool
-//    mushroom there (ForageShroom). Grass and ferns right round each cluster are cleared.
+// pick-upable"), edited IN PLACE on the open scene (Assets/Campsite/TestForestVRC.unity).
 public static class R9Shrooms
 {
     const int PickupLayer = 13, Seed = 16031, Clusters = 46, PoolSize = 12;
     const float Proximity = 2.5f, CullHeight = 0.002f;
-    const string Script = "Assets/Campsite/Scripts/ForageShroom.asset", HeldScript = "Assets/Campsite/Scripts/HeldGhost.asset";
+    const string Script = "Assets/Campsite/Scripts/ForageShroom.asset";
     const string MushFbx = "Assets/Lore/Models/lore_mushroom.fbx", Gen = "Assets/Lore/Generated/";
     static readonly Vector3 Park = new Vector3(950f, 40f, 950f);   // off the terrain (x, z in -300..300), over respawn height
     static List<string> log;
@@ -79,7 +67,6 @@ public static class R9Shrooms
         catch (System.Exception e) { log.Add(what + ": FAILED " + e.Message); Debug.LogException(e); }
     }
 
-    // ================================================================================================================ helpers
     static float G(float x, float z) => terr.SampleHeight(new Vector3(x, 0, z)) + terr.transform.position.y;
 
     static GameObject FindPath(string path)
@@ -179,7 +166,6 @@ public static class R9Shrooms
         return hg;
     }
 
-    // ================================================================================================================ 1 the ring
     static void Ring(List<HeldGhost> ghosts)
     {
         var ring = FindPath("LoreKit/FairyRing");
@@ -208,7 +194,6 @@ public static class R9Shrooms
                 (under.Count > 0 ? $"; NOTE {under.Count} stand where the full spoil pile grows: {string.Join(", ", under)}" : "; none under the spoil pile"));
     }
 
-    // ================================================================================================================ 2 the pool
     static CookFood[] Pool(CookKitchen kitchen, List<HeldGhost> ghosts)
     {
         UdonSharpEditorUtility.CopyUdonToProxy(kitchen);
@@ -303,7 +288,6 @@ public static class R9Shrooms
         var rb = f.GetComponent<Rigidbody>(); if (rb != null) rb.isKinematic = true;
     }
 
-    // ================================================================================================================ 3 forest
     enum Kind { Tree, Log, Stump }
     class Anchor { public Kind kind; public Vector2 c, axis; public float r, len; }
 

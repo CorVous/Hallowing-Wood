@@ -3,24 +3,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using VRC.SDKBase;
 
-// Footsteps in the forest (Cor 12-03: "make it so that camp counselor can make it so that specific people in the instance
-// can hear random footsteps in the forest very rarely"). One Manual-sync behaviour (Supply/Haunt, made by R9Haunt):
-//  - `chosen` holds the player ids that hear them (at most Cap). A counselor presses a player's row on the footsteps
-//    board beside the counselor board (HauntButton -> _Toggle): they take ownership, change the list and send it. The
-//    board is counselor-only like the other staff boards (its canvas and laser collider are in CampCounselor's
-//    staffCanvases / staffColliders), and _Toggle asks CampCounselor.IsCounselor as well. Players who leave drop out
-//    (the owner prunes them, as CampCounselor does).
-//  - On a chosen player's own client one slow timer runs (nothing at all on anyone else's): every few minutes
-//    (minMinutes..maxMinutes, the first time firstMinMinutes..firstMaxMinutes after being chosen) it checks the player is
-//    out in the forest: standing on the terrain on forest floor, trail or moss (FootstepPlayer's surface map), no lake or
-//    river within waterClear, not in a building's box or by a seat (stations: tent beds, the cart, the tube, benches),
-//    nobody else within clearOfPlayers. If not, it looks again in retrySeconds. If so, someone walks behind them:
-//    3-7 steps starting 6-12 m behind where their head faces, slowly coming closer or passing by to the side, a
-//    hesitation now and then, then nothing. The steps are FootstepPlayer's own takes for the ground they land on, from
-//    one 3D source that only this client plays (so only the chosen player hears it), at the player's Footsteps volume
-//    (CampVolume.footsteps). Nothing is synced per step.
-// The board's rows show the players here (sorted by join order), refreshed on join / leave; a row is a player's name and
-// an On / Off pill. Colours come from the patch (CampUI's palette) so the board follows the camp theme.
+// Footsteps in the forest: a counselor picks players on the footsteps board (synced `chosen`). On a chosen player's own
+// client a slow timer waits until they are alone out in the forest, then plays a few local footsteps walking up behind
+// them (FootstepPlayer's clips for the ground, at the player's Footsteps volume). Nothing is synced per step.
 [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
 public class FootstepHaunt : UdonSharpBehaviour
 {
@@ -98,7 +83,7 @@ public class FootstepHaunt : UdonSharpBehaviour
 
     void TakeOwner() { if (!Networking.IsOwner(gameObject)) Networking.SetOwner(Networking.LocalPlayer, gameObject); }
 
-    // ---- the board -------------------------------------------------------------------------------------------------------
+    // the board
     // a row was pressed (HauntButton): that player in or out of the list, counselors only
     public void _Toggle(int slot)
     {
@@ -189,7 +174,7 @@ public class FootstepHaunt : UdonSharpBehaviour
         Arm();
     }
 
-    // ---- sync ------------------------------------------------------------------------------------------------------------
+    // sync
     public override void OnDeserialization() { Changed(); }
 
     public override void OnPlayerJoined(VRCPlayerApi player) { _RefreshList(); }
@@ -231,7 +216,7 @@ public class FootstepHaunt : UdonSharpBehaviour
         Changed();
     }
 
-    // ---- the chosen player's timer ---------------------------------------------------------------------------------------
+    // the chosen player's timer
     // one pending _Tick at most: it stops by itself once the local player is off the list
     void Arm()
     {
@@ -315,7 +300,7 @@ public class FootstepHaunt : UdonSharpBehaviour
         return true;
     }
 
-    // ---- the walker ------------------------------------------------------------------------------------------------------
+    // the walker
     void StartRun()
     {
         var me = Networking.LocalPlayer;

@@ -2,15 +2,9 @@ using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
-// Planks nailed across a cabin door (Cor 12-03 r31: "make it so that both cabins are boarded up with wood ... you have to
-// use an axe on the door"). Each plank is a child with a solid BoxCollider. A blade hit from the axe (Axe.Hit) on a plank
-// comes here: a hit at boardSpeed or faster loosens it, and hitsPerPlank such hits (or one at sureSpeed) knock it off. A
-// plank that comes off drops to the ground in front of the door, lies there lieSeconds and goes. While any plank is on,
-// the door (CabinDoor.boardedBy) only thuds ("Boarded up"); the last plank off frees it.
-// Which planks are off is synced (one bit each), so a late joiner sees them gone at once, with no fall. The hit count
-// on each plank is kept by the chopper only: two people chopping the same plank each need their own hits.
-// No Update: a short delayed-frame loop runs only while planks fall or lie on the ground.
-// The R9BoardedCabins patch builds the planks (x along the plank, y across it, z out from the door) and wires this.
+// Planks nailed across a cabin door: axe hits (Axe.Hit -> Chop) at boardSpeed loosen a plank, hitsPerPlank hits (or one
+// at sureSpeed) knock it off; it falls, lies lieSeconds and goes. While any plank is on, the door only thuds.
+// Which planks are off is synced (one bit each); hit counts are local to the chopper.
 [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
 public class CabinBoards : UdonSharpBehaviour
 {

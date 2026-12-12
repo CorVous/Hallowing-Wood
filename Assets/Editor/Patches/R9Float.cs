@@ -8,18 +8,7 @@ using VRC.SDK3.Components;
 using Object = UnityEngine.Object;
 
 // Round 18 floats (Cor 12-03: "can you make the pool noodle and innertube float on water? as well as have the innertube
-// be able to be sat in?"), edited in place on the open scene (Assets/Campsite/TestForestVRC.unity). Runs after R6World
-// (the tube and noodle are synced pickups) and R9World (the tube's grab_ring of capsules). Idempotent: a second run
-// finds everything and only re-wires the same values. Does not save the scene.
-//  - Placeholders/PH_innertube: a CampFloat on the root (buoyancy on the lake, drift, spin, shore push; owner simulates),
-//    and a seat child "float_seat" in the hole: trigger box (Interact "Sit in the tube"), VRCStation (ImmobilizeForVehicle,
-//    seated; enter point in the hole a little back of centre facing +z so the legs go over the front rim; exit point
-//    placed at runtime by CampFloat), CampFloatSeat.
-//  - Placeholders/PH_pool_noodle: a CampFloat on the root, kept level along its length (its capsule's axis), riding
-//    half in the water. Its VRCPhysBone is left as R6World made it: Udon cannot change PhysBone settings at runtime,
-//    and lying level (its rest pose) the ends barely droop (gravityFalloff 0.7), so it floats nearly straight and its
-//    ends sway a little with the bob.
-// Both read the lake from the scene's SwimPlayer (waterLevel + its depth grid).
+// be able to be sat in?"), edited in place on the open scene (Assets/Campsite/TestForestVRC.unity).
 public static class R9Float
 {
     const int PickupLayer = 13;

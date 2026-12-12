@@ -3,31 +3,26 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// Shovel: push the blade down into the ground to load it with dirt, lift it level, then tip it over a fire
-// (smothers it) or over the bucket (three loads fill it). Desktop: Use digs, Use again dumps.
-// Dig sites (DigSite, Cor 12-03: the mounds under the hanging buckets and the fairy ring): a load taken inside a site's
-// zone and dumped outside it is one scoop for that site (local to the holder; the site syncs its count).
+// Shovel: push the blade into the ground to load dirt, lift it level, tip it over a fire (smothers it) or the bucket.
+// Desktop: Use digs, Use again dumps. A load taken inside a DigSite and dumped outside it is one scoop for that site.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class FireShovel : UdonSharpBehaviour
 {
-
-    // 12-06 ItemSync (Cor: one item sync script, a type script for the rest): driver checks go through the item's ItemSync
     ItemSync isync; bool isyncSought;
     ItemSync ISync() { if (!isyncSought) { isyncSought = true; isync = GetComponent<ItemSync>(); } return isync; }
-    bool IOwn() { ItemSync s = ISync(); return s != null ? s.Mine() : Networking.IsOwner(gameObject); }
     void ITake() { ItemSync s = ISync(); if (s != null) s.TakeOwn(); else if (!Networking.IsOwner(gameObject)) Networking.SetOwner(Networking.LocalPlayer, gameObject); }
     public FireManager manager;
     public FireBucket bucket;
     public Transform blade;               // centre of the blade, its up is the blade's face
     public GameObject dirt;
-    public FairyDig fairy;                // legacy (R7Lore still wires it): unused since R7Dig, the ring is a DigSite now
-    public DigSite[] sites;               // every dig site (R7Dig)
+    public FairyDig fairy;                // unused; still wired by R7Lore
+    public DigSite[] sites;
     public float digSpeed = 0.4f, dirtPower = 30f;
-    bool loaded;                          // synced through ItemSync.s0
+    bool loaded;                          // ItemSync s0
     VRCPickup pickup; Vector3 lastPos; bool level, shownLoaded;
-    DigSite from;                         // the site this load came out of (this client only)
+    DigSite from;                         // the site this load came out of (local)
 
-    [HideInInspector] public ItemTick tick;   // r10 (12-05 perf): frames only while in use (see ItemTick)
+    [HideInInspector] public ItemTick tick;   // drives _Tick only while in use
     void TickOn() { if (tick != null && !tick.enabled) tick.enabled = true; }
     void TickOff() { if (tick != null && tick.enabled) tick.enabled = false; }
     void Start() { TickOn(); pickup = (VRCPickup)GetComponent(typeof(VRCPickup)); lastPos = blade.position; }
@@ -72,7 +67,6 @@ public class FireShovel : UdonSharpBehaviour
         Debug.Log("[Fire] shovel dumped, on a fire: " + (f != null));
     }
 
-    // was Update (r10)
     public void _Tick()
     {
         if (shownLoaded != loaded)

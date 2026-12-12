@@ -8,21 +8,7 @@ using VRC.SDK3.Components;
 using Object = UnityEngine.Object;
 
 // Admin-free map (Cor 12-11: "get the map into a state where i don't need any admin panels except for maybe day/night
-// and rain toggles", "an appropriate amount" of every item placed around the map). Applied IN PLACE to the open scene
-// (Assets/Campsite/TestForestVRC.unity); does not save it. Run once (it refuses a second run: the shack board is gone).
-//   Items   chosen pool items of the shack's ShackSpawner leave their VRCObjectPool (else the pool switches them off at
-//           load) and are switched on where they belong: on a table top, on the ground near a place, inside the stage
-//           camp cooler, at a shack spot. Each is seated by its meshes' lowest point on a surface found by a ray, turned
-//           like the shack presents it plus a seeded random yaw, its box clear of every other collider. The items left
-//           in the pools stay parked (nothing spawns them now); their pools and ShackSpawner stay so the
-//           parked items' hidden helpers are still switched off at load (_StowIdleDeps).
-//   Tents   each of the 20 tent bags lies on a tent pad (15 Loop A sites, 5 at the stage camp), with its TentManager's
-//           kitSpot moved there: the master lays the kit's other parts out beside the bag 3 s in (KitCheck/Unpack).
-//   Boards  the shack spawner board, the counselor board, the haunt board and every teleport board are switched off
-//           (Cor 12-11); the options board (day/night, rain) is no longer counselor-only (out of CampCounselor's staff lists).
-// Cor's picks (12-11): perishables in the cooler, nothing that is already findable (potatoes, mushrooms, sardines,
-// sauces, cup noodles stay out); the shack has no tapes, one boombox, one flashlight, one lantern and no fire kit; the
-// fire kit is spread over the map; no reset of any kind.
+// and rain toggles", "an appropriate amount" of every item placed around the map).
 public static class R11NoAdmin
 {
     const string DefaultLog = "../mech/noadmin/R11NoAdmin_log.txt";

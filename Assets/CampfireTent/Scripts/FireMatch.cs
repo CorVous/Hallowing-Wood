@@ -3,14 +3,11 @@ using UnityEngine;
 using VRC.SDK3.Components;
 using VRC.SDKBase;
 
-// One match. Drag its head across the matchbox to light it; it burns about 10 seconds (3 in open rain), then
-// it is spent for good. Desktop: Use while holding it near the box. Matches start stowed inside the box (hidden, not
-// pickupable) until the box drops one out (FireMatchbox).
+// One match: drag its head across the matchbox to light it; it burns burnSeconds (rainSeconds in open rain), then is
+// spent. Desktop: Use near the box. Starts stowed inside the box until FireMatchbox drops it out.
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class FireMatch : UdonSharpBehaviour
 {
-
-    // 12-06 ItemSync (Cor: one item sync script, a type script for the rest): driver checks go through the item's ItemSync
     ItemSync isync; bool isyncSought;
     ItemSync ISync() { if (!isyncSought) { isyncSought = true; isync = GetComponent<ItemSync>(); } return isync; }
     bool IOwn() { ItemSync s = ISync(); return s != null ? s.Mine() : Networking.IsOwner(gameObject); }
@@ -23,17 +20,13 @@ public class FireMatch : UdonSharpBehaviour
     public GameObject vis;               // stick and head, hidden while stowed
     public float strikeSpeed = 0.7f, burnSeconds = 10f, rainSeconds = 3f;
     public float strikeContact = 0.05f;  // m: how close the head has to pass to the box to strike
-    // a fresh head is red, like the matches still in the box (Cor 12-02 round 6 #32); a spent head stays black
-    public Color freshHead = new Color(0.78f, 0.1f, 0.07f), spentHead = new Color(0.05f, 0.045f, 0.04f);
-    // r31 (Cor: "the matchbox still does not have a red tip"): the head swaps between two shared materials, a plain red
-    // one and a black one (R9MatchHeads). Swapping keeps every fresh head in one instanced batch; the colour block below
-    // is only the fallback when the materials are not set.
-    public Material freshMat, spentMat;
-    // synced through ItemSync (12-06): s0 state, s1 stowed, f0 seconds left (sent when one of the first two changes)
+    public Color freshHead = new Color(0.78f, 0.1f, 0.07f), spentHead = new Color(0.05f, 0.045f, 0.04f);   // fallback when the materials are unset
+    public Material freshMat, spentMat;   // shared materials keep every head in one instanced batch
+    // ItemSync s0 state, s1 stowed, f0 seconds left (sent when one of the first two changes)
     int state;                           // 0 fresh, 1 lit, 2 spent
     public bool stowed;
     float left;
-    [HideInInspector] public ItemTick tick;   // r10 (12-05 perf): per-frame work only while lit, held or changing look
+    [HideInInspector] public ItemTick tick;   // drives _Tick only while lit, held or changing look
     VRCPickup pickup; Collider col; Vector3 lastPos; float tryT; int shown = -1; MaterialPropertyBlock mpb; bool ready, shownStowed;
 
     void Start() { Init(); TickOn(); }
@@ -80,10 +73,9 @@ public class FireMatch : UdonSharpBehaviour
         Init();
         ItemSync s = ISync(); if (s == null || s.Mine()) return;
         state = s.s0; stowed = s.s1 != 0; left = s.f0;
-        ShowStowed(); if (state != shown) TickOn();   // only a change of look needs frames
+        ShowStowed(); if (state != shown) TickOn();
     }
     public void _ItemOwner() { TickOn(); }
-    // a change made here goes out with the item's state
     void Push()
     {
         ItemSync s = ISync(); if (s == null || !s.Mine()) return;
@@ -110,7 +102,6 @@ public class FireMatch : UdonSharpBehaviour
         Debug.Log("[Fire] match lit for " + left.ToString("F0") + " s");
     }
 
-    // was Update (r10): runs through ItemTick, which switches itself off once there is nothing to do
     public void _Tick()
     {
         if (!ready) Init();
@@ -126,7 +117,6 @@ public class FireMatch : UdonSharpBehaviour
         bool mine = Mine();
         if (!IOwn() || (state != 1 && !(state == 0 && mine)))
         {
-            // nothing left to do: fresh and not in my hand, spent, or someone else's
             if (tick != null) tick.enabled = false;
             return;
         }

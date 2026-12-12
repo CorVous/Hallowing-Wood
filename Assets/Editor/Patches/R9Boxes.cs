@@ -9,27 +9,8 @@ using UnityEngine.Rendering;
 using VRC.SDK3.Components;
 using Object = UnityEngine.Object;
 
-// Round 17 dig-box supplies (Cor 12-03: "pack the metal boxes with supplies too, paper towel rolls, fire starters, match
-// boxes, sardine tins, baubles, maybe like 2 items each box", "make the baubles like old toys"). Applied IN PLACE to the
-// open scene (Assets/Campsite/TestForestVRC.unity). Idempotent: a box that already holds an "R17 " object is left alone;
-// the registrations (FireManager fuel, CookKitchen arrays, PickupGroundWatch) are re-checked every run and only add what
-// is missing. It does not save the scene.
-//   Boxes    every MetalBox/Contents that has a CassetteSlot (the 21 LoreKit/DigSites boxes and the pier's GreenLightBox).
-//            Two different kinds per box, picked with a seed per box (its path), from: paper towels, fire starters,
-//            matches, sardines, an old toy. They lie on the box floor beside the cassette (a 2 mm grid search in the
-//            free floor, every existing child of Contents counted as taken, 4 mm clear of walls and each other, under
-//            the lid); a kind that does not fit is swapped for the next one.
-//   Copies   full working copies of the live camp objects (references inside a copied group re-pointed at the copies,
-//            the rest, e.g. FireManager / CookKitchen, kept): the kitchen roll at 0.6 scale (a 14 cm camp roll lying
-//            down; 3 stowed sheets), 2 fire starter pucks side by side (1 if 2 don't fit), the matchbox with 3 matches,
-//            a sardine tin with its three hidden fish. Nothing depends on where the camp originals stand.
-//   Toys     four CC0 models (Models/toys/toy_*.fbx, Tools~/make_r17_toys.py): carved wooden elephant (Poly Haven),
-//            toy train (KayKit Holiday Bits), tin rocket and peg doll (The Base Mesh). Campsite/Prop Fade materials in
-//            Lore/Generated. Pickup like the tapes: Rigidbody, BoxCollider, VRCPickup, VRCObjectSync, HeldGhost.
-//   Still    every solid item is kinematic and held where it lies by DigLoot until first dropped (as the tapes); the
-//            sardine tin keeps its own CookVessel rest logic.
-//   Lists    starters and sheets appended to FireManager's fuel arrays; tins and fish to CookKitchen.vessels / foods;
-//            every HeldGhost to PickupGroundWatch.all.
+// Round 17 dig-box supplies (Cor 12-03: "pack the metal boxes with supplies too, paper towel rolls, fire starters,
+// match boxes, sardine tins, baubles, maybe like 2 items each box", "make the baubles like old toys").
 public static class R9Boxes
 {
     const string Tag = "R17 ";
@@ -180,7 +161,6 @@ public static class R9Boxes
         return false;
     }
 
-    // ================================================================================================================= sources
     static void Sources(FireManager mgr)
     {
         srcRoll = mgr != null && mgr.towel != null && !Mine(mgr.towel.transform) ? mgr.towel
@@ -197,7 +177,6 @@ public static class R9Boxes
         if (srcTin != null && srcTin.fish != null) foreach (var f in srcTin.fish) if (f != null) UdonSharpEditorUtility.CopyUdonToProxy(f);
     }
 
-    // ================================================================================================================= copies
     // copies of a group of scene objects (each with its children) under `parent`, original -> copy for every GameObject
     // and component; then every U# behaviour in the copies re-pointed at the copies and pushed to its Udon
     static GameObject[] Clone(GameObject[] srcs, Transform parent, string[] names)
@@ -318,7 +297,6 @@ public static class R9Boxes
         var rb = t.GetComponent<Rigidbody>(); if (rb != null) rb.isKinematic = true;
     }
 
-    // ================================================================================================================= packing
     // the floor already taken in a box (the cassette, anything else already in it), as x-z rects in Contents space
     static List<Rect> Taken(Transform contents)
     {
@@ -404,7 +382,6 @@ public static class R9Boxes
         return b;
     }
 
-    // ================================================================================================================= toys
     static void ToyAssets()
     {
         toyMesh = new Mesh[Toys.Length]; toyRot = new Quaternion[Toys.Length]; toyMat = new Material[Toys.Length];
@@ -499,7 +476,6 @@ public static class R9Boxes
         return g;
     }
 
-    // ================================================================================================================= lists
     static void Register(List<Transform> boxes, FireManager mgr, CookKitchen kitchen, HeldGhost watch)
     {
         var ours = boxes.SelectMany(c => Enumerable.Range(0, c.childCount).Select(i => c.GetChild(i))).Where(t => t.name.StartsWith(Tag)).Select(t => t.gameObject).ToList();

@@ -5,11 +5,6 @@ using UnityEditor;
 using UnityEngine;
 
 // Cor 12-05 picks: "lighten the rain, and have trees go flat sooner".
-// Rain: the scene's RED_SIM rain manager drops from Density 14 to 8 (about 40 % fewer drops), splashes drawn to 5 m
-// (was 8) and ripples to 6 m (was 8). The day/night weather multiplier (CampLights) still scales it.
-// Trees: the six fir prefabs switch to their flat impostor at 55 % of the screen height (was 40 %: from ~40 m instead of
-// ~55 m for a 30 m fir) and to LOD1 at 70 % (was 50 %). The scene's tree instances have no LOD overrides, so the
-// prefabs carry it. Idempotent.
 public static class R10RainTrees
 {
     public static string Apply()

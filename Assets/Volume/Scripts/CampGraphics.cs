@@ -5,57 +5,45 @@ using VRC.SDK3.Persistence;
 using VRC.SDK3.Rendering;
 using VRC.SDKBase;
 
-// Each player's own graphics settings (Cor 12-07: "make post processing its own toggle, then have a Balanced,
-// performance and ... mode"). One in the scene (VolumeKit/CampGraphics, board VolumeKit/GraphicsBoard, made by
-// R10Graphics). Local only: nothing is synced, every player sees their own choice; saved in PlayerData
-// ("camp.gfx": mode, post) and put back on join.
+// Each player's own graphics settings, local only, saved in PlayerData ("camp.gfx": mode, post) and restored on join.
 //  Full         the world as built
-//  Balanced     ground cover, rocks and logs (the Foliage layer) drawn to 70 m only (the fog hides most past that)
-//  Performance  the Foliage layer to 35 m, lighter rain (12-08: Cor wants rain kept), no volumetric fog
-//  Performance swaps the volumetric fog for Unity's own exponential fog (per pixel in each material, no depth pass), in
-//  the volumetric fog's current colour (Cor 12-07); CampsiteWrapper sets its density from the eye (lake basin, edges)
-//  Balanced also thickens the fog 1.5x (hides the cut-off); the foliage breeze (_UdonCampWind) runs in every mode
-//  Post-processing on / off: the global post-processing volumes (ambient occlusion, bloom, colour grading)
+//  Balanced     shorter cull distances for foliage, trees and items, fog 1.5x, lighter volumetric fog and rain
+//  Performance  shorter still, Unity's exponential fog (driven by CampsiteWrapper) in place of the volumetric one
+//  Balanced and Performance also drop sun shadows, shorten Light Volumes reach and use thinner far ferns.
+//  Post-processing on / off: the global post-processing volumes
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class CampGraphics : UdonSharpBehaviour
 {
     public const string SaveKey = "camp.gfx";
     public const int Full = 0, Balanced = 1, Performance = 2;
     public int foliageLayer = 23;
-    public float balancedFoliage = 80f, performanceFoliage = 60f;   // 12-07: under ~3% shows through the fog at the cut (Cor: hide the pop-in)
-    // 12-07 (Cor: the bus area stays heavy on Balanced): trees (their own layer, R10TreeLayer) stop being drawn this far
-    // out; inside Balanced's thicker fog nothing is visible that far anyway
+    public float balancedFoliage = 80f, performanceFoliage = 60f;
     public int treeLayer = 24;
     public float balancedTrees = 110f, performanceTrees = 150f;
 
     public GameObject[] post;          // global post-processing volumes
     public GameObject[] rain;          // rain managers and their objects
     public GameObject[] fog;           // the volumetric fog manager
-    // 12-07 (Cor: "make the fog heavier for balanced to hide the pop in more"): Balanced thickens the fog by this much
     public UdonSharpBehaviour fogManager;
     public CampLights lights;
-    public CampsiteWrapper wrapper;   // 12-11: drives Performance's fog density (lake basin, wrap edges) and the edge fog
-    public float balancedFog = 1.5f;
+    public CampsiteWrapper wrapper;   // drives Performance's fog density (lake basin, wrap edges) and the edge fog
+    public float balancedFog = 1.5f;                     // Balanced thickens the fog by this much
     public float performanceFogDensity = 0.06f;
-    // 12-07 (Cor picked all five): Balanced (and Performance) also
     public int itemLayer = 13;                           // loose items and props (Pickup layer) drawn only this close
     public float balancedItems = 50f, performanceItems = 40f;
     public float balancedFroxels = 0.35f, balancedFogLights = 15f;   // volumetric fog resolution, its lantern-glow range
     public float balancedRain = 0.6f;                   // rain (drops, splashes, its sound) times this
-    public float performanceRain = 0.5f;                // 12-08 (Cor: keep rain on in Performance): the same, lighter
+    public float performanceRain = 0.5f;
     public Light sun;                                   // its shadows off
     public GameObject[] aoVolume;                       // the ambient occlusion's own volume (bloom etc. stay)
-    // 12-07 VR GPU: Light Volumes lights reach until they fall below the manager's cutoff (Full 0.05: lamps ~200 m, so every
-    // pixel near camp takes up to 12 lights). Balanced/Performance raise the cutoff (shorter reach, fewer lights per pixel);
-    // the green light grows its source size by the same factor so its reach, and its look from across the lake, hold.
+    // Balanced/Performance raise the Light Volumes cutoff (shorter reach, fewer lights per pixel); always-on lights grow
+    // their source size by the same factor so their reach holds.
     public VRCLightVolumes.LightVolumeManager lvManager;
     public float balancedLightCutoff = 0.1f, performanceLightCutoff = 0.2f;
     float baseCutoff = -1f; float[] baseSizes;
-    float baseFroxels = -1f, baseFogLights = -1f; LightShadows baseShadows; bool sunRead;   // Unity exponential fog, about the volumetric bottom layer's
+    float baseFroxels = -1f, baseFogLights = -1f; LightShadows baseShadows; bool sunRead;
     float baseBottom = -1f;
-    // 12-08 (Cor: "far fern change is fine for balanced"): the ForestFloor fern clumps' far level (R11FarFerns). Full draws
-    // the clump's own far mesh there, as before; Balanced and Performance draw the one with every other frond (grown to the
-    // same leaf area). Filled by R11FarFernModes; index i of each array is the same fern.
+    // the fern clumps' far LOD meshes: Full draws its own, Balanced and Performance a thinner one (index i: the same fern)
     public MeshFilter[] farFerns;
     public Mesh[] farFernFull, farFernThin;
     int fernState = -1;
@@ -129,7 +117,7 @@ public class CampGraphics : UdonSharpBehaviour
             int n = Mathf.Min(farFerns.Length, src.Length);
             for (int i = 0; i < n; i++) { MeshFilter f = farFerns[i]; if (f != null) f.sharedMesh = src[i]; }
         }
-        VRCShader.SetGlobalFloat(VRCShader.PropertyToID("_UdonCampWind"), 1f);   // 12-08: the foliage breeze in every mode (vertex-only, cheap)
+        VRCShader.SetGlobalFloat(VRCShader.PropertyToID("_UdonCampWind"), 1f);   // the foliage breeze, every mode
         bool weather = mode != Performance;
         // Performance: Unity's fog in place of the volumetric one, and no depth texture for it
         if (!weather && fogManager != null)
@@ -142,7 +130,7 @@ public class CampGraphics : UdonSharpBehaviour
         RenderSettings.fog = !weather;
         if (wrapper != null) { wrapper.performance = !weather; wrapper.perfBase = performanceFogDensity; wrapper._Snap(); }
         if (!weather && cam != null) cam.DepthTextureMode = DepthTextureMode.None;
-        Show(rain, true);   // 12-08: rain in every mode (its drops need no depth texture)
+        Show(rain, true);   // rain in every mode (its drops need no depth texture)
         Show(fog, weather);
         Show(post, postOn);
         Show(aoVolume, postOn && mode == Full);
