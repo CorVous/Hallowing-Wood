@@ -36,7 +36,7 @@ public static class PerfProbe
         EditorApplication.Exit(result.StartsWith("built") ? 0 : 1);
     }
 
-    static string Build(string mode)
+    public static string Build(string mode)
     {
         UdonSharp.Compiler.UdonSharpCompilerV1.CompileSync();
         if (EditorUtility.scriptCompilationFailed) return "compile failed";

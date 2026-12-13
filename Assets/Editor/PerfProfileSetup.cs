@@ -15,6 +15,9 @@ public static class PerfProfileSetup
 
     static GameObject Root(string n) => UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects().FirstOrDefault(g => g.name == n);
 
+    // Set by PerfProbeMenu so a profile build can run inside the open editor (keys: "-perfDrill", "-perfSpots")
+    public static readonly Dictionary<string, string> Overrides = new Dictionary<string, string>();
+
     public static string Add(GameObject world, bool withAvatars)
     {
         var systems = new List<Sys>();
@@ -24,7 +27,7 @@ public static class PerfProfileSetup
         GameObject[] ByProgram(params string[] names) => allUbs.Where(u => u.programSource != null && names.Contains(u.programSource.name)).Select(u => u.gameObject).ToArray();
 
         var args = System.Environment.GetCommandLineArgs();
-        string Arg(string n) { int i = System.Array.IndexOf(args, n); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
+        string Arg(string n) { if (Overrides.TryGetValue(n, out var o)) return o; int i = System.Array.IndexOf(args, n); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
         bool drillAvatars = false;
         string drill = Arg("-perfDrill");   // "Root/Child/...;Root/..." : each direct child of each path is a system
         if (drill != null)
@@ -353,6 +356,7 @@ public static class PerfProfileSetup
                     S("comp:AllUdonButFrame", 0, new GameObject[0], allUbs.Where(u => u.programSource != null && u.programSource.name != "PerfProfiler" && !PerFrame.Contains(u.programSource.name) && u.programSource.name != "VolumetricFogManager"));
                     continue;
                 }
+                if (path.StartsWith("prog:")) { var pn = path.Substring(5); S(path, 0, new GameObject[0], allUbs.Where(u => u.programSource != null && u.programSource.name == pn)); continue; }   // 12-12: every UdonBehaviour of one program
                 if (path == "itemscripts")
                 {
                     foreach (var n in PerFrame) S("us:" + n, 0, new GameObject[0], allUbs.Where(u => u.programSource != null && u.programSource.name == n));

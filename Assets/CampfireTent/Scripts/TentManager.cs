@@ -643,6 +643,7 @@ public class TentManager : UdonSharpBehaviour
     // events from the parts
     public void PartPickup(TentPart t)
     {
+        heldN++; Poke();
         int k = t.kind;
         if (k == KPole && (poleEndsIn[t.index] == PLatched || poleEndsIn[t.index] == PBend)) Rebend(t.index);   // the hand snaps to the base (ExactGrip)
         else if (k == KZip)
@@ -658,6 +659,8 @@ public class TentManager : UdonSharpBehaviour
 
     public void PartDrop(TentPart t)
     {
+        if (heldN > 0) heldN--;
+        Poke();
         int k = t.kind;
         if (k == KRoll && placed && !rollingBack && !rollingOut)
         {
@@ -682,6 +685,7 @@ public class TentManager : UdonSharpBehaviour
     // desktop: the Use key does each motion
     public void PartUse(TentPart t)
     {
+        Poke();
         int k = t.kind;
         if (k == KRoll)
         {
@@ -758,9 +762,29 @@ public class TentManager : UdonSharpBehaviour
         }
     }
 
+    // 12-12 perf: an unpacked tent nobody is near or touching skips its frame (the full Update cost ~0.5 ms each on the
+    // laptop, 20 tents ~10 ms) and catches up twice a second. Any grab, sync or bag change keeps it running for 3 s.
+    public float idleReach = 6f;          // the local player farther than this from the tent lets it idle
+    int heldN;                            // parts of this tent held by the local player (PartPickup / PartDrop)
+    float busyUntil, idleT, drawnTarget = -1f;
+    void Poke() { float t = Time.time + 3f; if (t > busyUntil) busyUntil = t; idleT = 0f; }
+    bool Idle()
+    {
+        if (demo || heldN > 0 || rollingOut || rollingBack || dirty || dragging || Time.time < busyUntil) return false;
+        if (outShown != 1 || !kitOut || outT < 3f || bag == null) return false;   // bag out, unpacked, settled
+        if (rise != drawnTarget || shownDoor != door) return false;                // still animating
+        if (poleEndsIn[0] == PBend || poleEndsIn[1] == PBend) return false;
+        VRCPlayerApi me = Networking.LocalPlayer;
+        if (!Utilities.IsValid(me)) return false;
+        Vector3 c = placed ? pos : bag.transform.position;
+        return (me.GetPosition() - c).sqrMagnitude > idleReach * idleReach;
+    }
+
     void Update()
     {
         if (!ready) Init();
+        if (Idle()) { idleT += Time.deltaTime; if (idleT < 0.5f) return; }
+        idleT = 0f;
         if (!KitCheck()) return;   // packed away in the shack
         float dt = Mathf.Max(Time.deltaTime, 0.0001f);
         if (hitCool > 0f) hitCool -= dt;
@@ -1035,6 +1059,7 @@ public class TentManager : UdonSharpBehaviour
         DrawPoles();
         float target = LiftTarget();
         rise = Mathf.MoveTowards(rise, target, dt * (target > rise ? 2.5f : (raised ? 0.7f : 0.8f)));
+        drawnTarget = target;
         shownDoor = Mathf.MoveTowards(shownDoor, door, dt * 1.6f);
         for (int p = 0; p < 2; p++)
         {
@@ -1225,6 +1250,7 @@ public class TentManager : UdonSharpBehaviour
     public override void OnDeserialization()
     {
         if (!ready) Init();
+        Poke();
         heardN++;
         ShowColour();
         ShowPhantom();
@@ -1263,6 +1289,7 @@ public class TentManager : UdonSharpBehaviour
     public void _BagOn()
     {
         if (!ready) Init();
+        Poke();
         if (pool == null) return;
         Wake();
         if (!wakeCheckPending)
@@ -1276,6 +1303,7 @@ public class TentManager : UdonSharpBehaviour
     public void _BagOff()
     {
         if (!ready) Init();
+        Poke();
         if (pool == null || asleep) return;
         quietT = 0f;
         enabled = true;
