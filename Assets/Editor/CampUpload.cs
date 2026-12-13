@@ -101,6 +101,6 @@ public static class CampUpload
     {
         SessionState.SetInt("cu.step", 0);
         EditorApplication.update -= Tick;
-        if (quit) EditorApplication.Exit(0);
+        if (quit && Application.isBatchMode) EditorApplication.Exit(0);   // 12-12: a GUI editor stays open (one editor, driven over MCP)
     }
 }

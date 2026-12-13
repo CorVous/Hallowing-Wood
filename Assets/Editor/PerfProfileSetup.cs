@@ -356,6 +356,26 @@ public static class PerfProfileSetup
                     S("comp:AllUdonButFrame", 0, new GameObject[0], allUbs.Where(u => u.programSource != null && u.programSource.name != "PerfProfiler" && !PerFrame.Contains(u.programSource.name) && u.programSource.name != "VolumetricFogManager"));
                     continue;
                 }
+                if (path.StartsWith("terr:"))
+                {
+                    // 12-13: terr:detailDensity|detailDistance|pixelError|basemapDistance=value (the terrain setting while "off")
+                    var spec = path.Substring(5).Split('=');
+                    var pg = new GameObject("GfxProbe_terr_" + spec[0]);
+                    var probe = UdonSharpEditor.UdonSharpUndo.AddComponent<GfxProbe>(pg);
+                    // Udon can't set Terrain settings: a copy of the terrain object with the setting changed is swapped in
+                    var orig = Terrain.activeTerrain != null ? Terrain.activeTerrain : Object.FindObjectOfType<Terrain>(true);
+                    float val = float.Parse(spec[1], System.Globalization.CultureInfo.InvariantCulture);
+                    var cp = Object.Instantiate(orig.gameObject, orig.transform.parent); cp.name = orig.name + "_" + spec[0]; cp.SetActive(false);
+                    var ct = cp.GetComponent<Terrain>();
+                    if (spec[0] == "detailDensity") ct.detailObjectDensity = val;
+                    else if (spec[0] == "detailDistance") ct.detailObjectDistance = val;
+                    else if (spec[0] == "pixelError") ct.heightmapPixelError = val;
+                    else if (spec[0] == "basemapDistance") ct.basemapDistance = val;
+                    probe.mode = 8; probe.varName = spec[0]; probe.swapOff = orig.gameObject; probe.swapOn = cp;
+                    UdonSharpEditor.UdonSharpEditorUtility.CopyProxyToUdon(probe);
+                    S(path, 0, new[] { pg });
+                    continue;
+                }
                 if (path.StartsWith("prog:")) { var pn = path.Substring(5); S(path, 0, new GameObject[0], allUbs.Where(u => u.programSource != null && u.programSource.name == pn)); continue; }   // 12-12: every UdonBehaviour of one program
                 if (path == "itemscripts")
                 {

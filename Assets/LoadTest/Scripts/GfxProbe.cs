@@ -18,6 +18,7 @@ public class GfxProbe : UdonSharpBehaviour
     public string dirtyEvent = "MarkFogSettingsDirty";
     public int baseMode;
     public Material mat;                 // mode 7
+    public GameObject swapOff, swapOn;   // mode 8: while "off" swapOff is hidden and swapOn shown (e.g. a terrain copy with other settings)
     bool started; LightShadows was; object old; float oldF;
 
     void Start() { started = true; if (baseMode > 0) { _Base(); SendCustomEventDelayedSeconds(nameof(_Base), 8f); SendCustomEventDelayedSeconds(nameof(_Base), 20f); } }
@@ -26,6 +27,7 @@ public class GfxProbe : UdonSharpBehaviour
     {
         if (baseMode > 0) return;
         if (mode == 7) { if (mat != null) { oldF = mat.GetFloat(varName); mat.SetFloat(varName, value); } return; }
+        if (mode == 8) { TerrainSet(true); return; }
         if (mode == 5) { FogSet(true); return; }
         if (mode == 6) { VRCShader.SetGlobalFloat(VRCShader.PropertyToID(varName), value); return; }
         if (gfx == null) return;
@@ -36,6 +38,7 @@ public class GfxProbe : UdonSharpBehaviour
     {
         if (!started || baseMode > 0) return;
         if (mode == 7) { if (mat != null) mat.SetFloat(varName, oldF); return; }
+        if (mode == 8) { TerrainSet(false); return; }
         if (mode == 5) { FogSet(false); return; }
         if (mode == 6) { VRCShader.SetGlobalFloat(VRCShader.PropertyToID(varName), 0f); return; }
         if (gfx == null) return;
@@ -54,5 +57,10 @@ public class GfxProbe : UdonSharpBehaviour
         }
         else if (old != null) fogManager.SetProgramVariable(varName, old);
         fogManager.SendCustomEvent(dirtyEvent);
+    }
+    void TerrainSet(bool on)
+    {
+        if (swapOff != null) swapOff.SetActive(!on);
+        if (swapOn != null) swapOn.SetActive(on);
     }
 }
