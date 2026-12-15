@@ -763,11 +763,11 @@ public class TentManager : UdonSharpBehaviour
     }
 
     // 12-12 perf: an unpacked tent nobody is near or touching skips its frame (the full Update cost ~0.5 ms each on the
-    // laptop, 20 tents ~10 ms) and catches up twice a second. Any grab, sync or bag change keeps it running for 3 s.
+    // laptop, 20 tents ~10 ms) and catches up every 2 s. Any grab, sync or bag change keeps it running for 3 s.
     public float idleReach = 6f;          // the local player farther than this from the tent lets it idle
     int heldN;                            // parts of this tent held by the local player (PartPickup / PartDrop)
-    float busyUntil, idleT, drawnTarget = -1f;
-    void Poke() { float t = Time.time + 3f; if (t > busyUntil) busyUntil = t; idleT = 0f; }
+    float busyUntil, napUntil, fullAt, drawnTarget = -1f;
+    void Poke() { float t = Time.time + 3f; if (t > busyUntil) busyUntil = t; napUntil = 0f; }
     bool Idle()
     {
         if (demo || heldN > 0 || rollingOut || rollingBack || dirty || dragging || Time.time < busyUntil) return false;
@@ -783,8 +783,15 @@ public class TentManager : UdonSharpBehaviour
     void Update()
     {
         if (!ready) Init();
-        if (Idle()) { idleT += Time.deltaTime; if (idleT < 0.5f) return; }
-        idleT = 0f;
+        // 12-15: asking Idle() every frame still cost 0.4 to 1 ms for 20 tents on CorDesk, so an idle tent naps on one compare
+        if (Time.time < napUntil) return;
+        if (Idle())
+        {
+            napUntil = Time.time + 0.45f + Random.value * 0.1f;
+            if (Time.time < fullAt) return;                  // still idle: the whole Update only every 2 s
+            fullAt = Time.time + 1.8f + Random.value * 0.4f;
+        }
+        else fullAt = 0f;
         if (!KitCheck()) return;   // packed away in the shack
         float dt = Mathf.Max(Time.deltaTime, 0.0001f);
         if (hitCool > 0f) hitCool -= dt;

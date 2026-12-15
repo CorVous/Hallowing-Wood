@@ -109,9 +109,15 @@ public class CookVessel : UdonSharpBehaviour
         polling = false;
         if (rideTick != null && rideTick.enabled) return;
         Looks();
-        if (held || Time.time < wakeUntil || Stirred()) { Wake(); return; }
+        if (hasSizzle) { sizzleT = 0f; Sizzle(); }                                         // put on the heat?
+        if (holdsWater && water == 0 && Networking.IsOwner(gameObject)) PotTick();         // a bucket poured over it?
+        if (held || Time.time < wakeUntil || !Resting() || Stirred()) { Wake(); return; }
         Poll();
     }
+
+    // nothing going on that needs every frame: not a soaking cup, a pot with water in it, or a pan that sizzles, steams or
+    // smokes. 12-15: pans and pots never slept, and the empty pot looked through all 20 buckets every frame
+    bool Resting() { return !(kind == 5 && ramen == 3) && !(holdsWater && water != 0) && !(hasSizzle && !quiet); }
 
     // show what the synced state says (all compare-and-skip)
     void Looks()
@@ -163,8 +169,7 @@ public class CookVessel : UdonSharpBehaviour
     {
         if (hasSizzle) Sizzle();
         float now = Time.time;
-        // never asleep: the water pot, a pan that can sizzle, a soaking cup, a dish in someone else's hand
-        if (!held && ride < 0 && now >= wakeUntil && !holdsWater && !hasSizzle && !(kind == 5 && ramen == 3))
+        if (!held && ride < 0 && now >= wakeUntil && Resting())
         {
             Looks();
             if (Stirred()) Wake();

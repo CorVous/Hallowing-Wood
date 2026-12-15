@@ -32,7 +32,8 @@ public class FireBucket : UdonSharpBehaviour
     public float amount;
     bool pouring;
     float pushedAt;
-    public void _ItemNet() { ItemSync s = ISync(); if (s == null || s.Mine()) return; content = s.s0; pouring = s.s1 != 0; amount = s.f0; }
+    float napUntil;          // 12-15: an empty bucket in nobody's hand looks twice a second; a grab, dirt or the network wakes it
+    public void _ItemNet() { napUntil = 0f; ItemSync s = ISync(); if (s == null || s.Mine()) return; content = s.s0; pouring = s.s1 != 0; amount = s.f0; }
     public void _ItemOwner() { }
     void Push()
     {
@@ -57,13 +58,14 @@ public class FireBucket : UdonSharpBehaviour
 
     public Vector3 Rim() { return transform.position + transform.up * height; }
 
-    public override void OnPickup() { ITake(); }
+    public override void OnPickup() { napUntil = 0f; ITake(); }
     public override void OnPickupUseDown() { useHeld = true; }
     public override void OnPickupUseUp() { useHeld = false; }
     public override void OnDrop() { useHeld = false; if (IOwn()) pouring = false; }
 
     public void AddDirt(float a)
     {
+        napUntil = 0f;
         if (content == 1 && amount > 0.05f) return;
         if (pickup != null && pickup.IsHeld && !Mine())
         {
@@ -78,17 +80,20 @@ public class FireBucket : UdonSharpBehaviour
     // a shovel load tipped into a bucket someone else holds: the owner adds it (no leading underscore: network event)
     public void NetAddDirt()
     {
+        napUntil = 0f;
         if (!IOwn() || (content == 1 && amount > 0.05f)) return;
         content = 2; amount = Mathf.Min(1f, amount + 0.34f);
     }
 
     void Update()
     {
+        if (Time.time < napUntil) return;
         Push();
         Looks(Time.deltaTime);
         if (!Mine())
         {
             if (pouring && IOwn()) pouring = false;
+            if (!pouring && amount <= 0.01f && pickup != null && !pickup.IsHeld) napUntil = Time.time + 0.45f + Random.value * 0.1f;
             return;
         }
         float dt = Time.deltaTime;

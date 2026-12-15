@@ -21,6 +21,7 @@ public class FireTowelRoll : UdonSharpBehaviour
     public float tearDistance = 0.2f;
     public int left = 20;                 // ItemSync s0
 
+    float napUntil;   // 12-15: far from the player and in nobody's hands, the loose end is placed 4 times a second
     VRCPickup pickup; int shownLeft = -1; bool carrying; int carried = -1;
 
     void Start() { pickup = (VRCPickup)GetComponent(typeof(VRCPickup)); Show(); }
@@ -98,6 +99,7 @@ public class FireTowelRoll : UdonSharpBehaviour
 
     void Update()
     {
+        if (Time.time < napUntil) return;
         Show();
         if (endGrab == null || endFlap == null || endSheet == null) return;
         bool mine = endGrab.IsHeld && endGrab.currentPlayer == Networking.LocalPlayer;
@@ -107,6 +109,9 @@ public class FireTowelRoll : UdonSharpBehaviour
         if (!mine)
         {
             endGrab.transform.SetPositionAndRotation(EndAnchor(), transform.rotation);
+            VRCPlayerApi me = Networking.LocalPlayer;
+            if (!endGrab.IsHeld && pickup != null && !pickup.IsHeld && Utilities.IsValid(me) && (me.GetPosition() - transform.position).sqrMagnitude > 36f)
+                napUntil = Time.time + 0.2f + Random.value * 0.1f;
             return;
         }
         if (!carrying && Vector3.Distance(endGrab.transform.position, EndAnchor()) > tearDistance)

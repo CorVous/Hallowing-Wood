@@ -25,7 +25,7 @@ public class PerfProfiler : UdonSharpBehaviour
     public int[] rendStart; public Renderer[] rends;     // renderers to switch (Renderer is not a Behaviour)
     public int[] colStart; public Collider[] cols;       // colliders to switch
     public int[] rbStart; public Rigidbody[] rbs;        // rigidbodies: "off" = kinematic (no physics), "on" = as they were
-    public float startDelay = 20f, settle = 3f, measure = 3f, switchSettle = 1.2f;
+    public float startDelay = 20f, settle = 3f, measure = 3f, switchSettle = 4f;
 
     int spot = -1, sys = -1;        // sys -1: baseline
     bool measuring; float sum, worst; int frames;
