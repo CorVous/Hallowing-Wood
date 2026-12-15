@@ -31,3 +31,4 @@ Assets/LoadTest/ObjCost/ObjCost.unity.meta
 # 8-bit copy of RED_SIM fog noise (derived from the paid pack): made locally by Assets/Editor/CampsiteNoiseR8.cs
 Assets/Campsite/Generated/Noise_R8.asset
 Assets/Campsite/Generated/Noise_R8.asset.meta
+/Assets/_PerfAlt*

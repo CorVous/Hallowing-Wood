@@ -17,6 +17,9 @@ public class SwimPlayer : UdonSharpBehaviour
 {
     [Header("Lake depth grid (baked): metres of water over the ground, 0 where dry")]
     public float waterLevel;
+    // 12-15 (VR GPU pass): the lake's underwater blur copies the whole screen every frame the lake is in view, also with your
+    // head above water, where the blur draws nothing. Its copy pass is off in the material and only on near the surface.
+    public Material lakeMaterial;
     public float[] depth;
     public float gridX, gridZ, cell = 1.5f;
     public int gridW, gridH;
@@ -93,6 +96,7 @@ public class SwimPlayer : UdonSharpBehaviour
     bool inRiver;
     bool swimming;
     bool headUnder;
+    bool lakeBlur;
     float cooldown;
     Vector3 vel;
     float moveH, moveV;
@@ -243,6 +247,13 @@ public class SwimPlayer : UdonSharpBehaviour
 
         if (swimming) Swim(dt, head, feet, headData.rotation);
         Sprint(dt);
+
+        bool blur = head.y < waterLevel + 0.6f;
+        if (blur != lakeBlur)
+        {
+            lakeBlur = blur;
+            if (lakeMaterial != null) lakeMaterial.SetShaderPassEnabled("Always", blur);
+        }
 
         bool under = d > 0.05f && head.y < level - 0.03f;
         if (under != headUnder)

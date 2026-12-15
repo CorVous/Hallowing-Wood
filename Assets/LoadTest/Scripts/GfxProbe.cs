@@ -28,6 +28,7 @@ public class GfxProbe : UdonSharpBehaviour
         if (baseMode > 0) return;
         if (mode == 7) { if (mat != null) { oldF = mat.GetFloat(varName); mat.SetFloat(varName, value); } return; }
         if (mode == 8) { TerrainSet(true); return; }
+        if (mode == 9) { if (mat != null) mat.SetShaderPassEnabled(varName, false); return; }   // a material's pass, by its LightMode tag
         if (mode == 5) { FogSet(true); return; }
         if (mode == 6) { VRCShader.SetGlobalFloat(VRCShader.PropertyToID(varName), value); return; }
         if (gfx == null) return;
@@ -39,6 +40,7 @@ public class GfxProbe : UdonSharpBehaviour
         if (!started || baseMode > 0) return;
         if (mode == 7) { if (mat != null) mat.SetFloat(varName, oldF); return; }
         if (mode == 8) { TerrainSet(false); return; }
+        if (mode == 9) { if (mat != null) mat.SetShaderPassEnabled(varName, true); return; }
         if (mode == 5) { FogSet(false); return; }
         if (mode == 6) { VRCShader.SetGlobalFloat(VRCShader.PropertyToID(varName), 0f); return; }
         if (gfx == null) return;

@@ -115,7 +115,7 @@ public class PerfProfiler : UdonSharpBehaviour
         string state = sys < 0 ? "on" : (sysKind[sys] == 1 ? "on" : "off");
         float avg = frames > 0 ? sum / frames : 0f;
         Debug.Log("[Prof] m spot=" + spot + " sys=" + name + " state=" + state + " ms=" + (avg * 1000f).ToString("F3") +
-                  " worst=" + (worst * 1000f).ToString("F2") + " frames=" + frames + " t=" + Time.realtimeSinceStartup.ToString("F2"));
+                  " worst=" + (worst * 1000f).ToString("F2") + " frames=" + frames + " t=" + Time.realtimeSinceStartup.ToString("F2") + " head=" + (Networking.LocalPlayer != null ? Networking.LocalPlayer.GetTrackingData(VRCPlayerApi.TrackingDataType.Head).position.y.ToString("F2") : "-"));
         if (sys >= 0) Restore(sys);
         sys++;
         if (sys >= sysNames.Length) { NextSpot(); return; }

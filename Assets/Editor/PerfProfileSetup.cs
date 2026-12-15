@@ -308,6 +308,55 @@ public static class PerfProfileSetup
                     continue;
                 }
                 if (path == "terrain") { S("terrain", 0, new GameObject[0]); systems[systems.Count - 1].behs.AddRange(Object.FindObjectsOfType<Terrain>(true)); continue; }
+                if (path.StartsWith("alt:"))
+                {
+                    // 12-15: alt:Root:tag while "off" the root is swapped for a copy whose meshes come from Assets/_PerfAlt/<tag>
+                    // (CampsiteMeshPack.MakeAlt), so both versions are measured in one build
+                    var ap = path.Split(':'); var ar = Root(ap[1]); if (ar == null) continue;
+                    var copy = Object.Instantiate(ar); copy.name = ap[1] + "_alt_" + ap[2]; int swapped = 0;
+                    foreach (var mf in copy.GetComponentsInChildren<MeshFilter>(true))
+                    {
+                        if (mf.sharedMesh == null) continue;
+                        var am = AssetDatabase.LoadAssetAtPath<Mesh>("Assets/_PerfAlt/" + ap[2] + "/" + CampsiteMeshPack.AltName(mf.sharedMesh) + ".asset");
+                        if (am != null) { mf.sharedMesh = am; swapped++; }
+                    }
+                    copy.SetActive(false);
+                    var pg = new GameObject("GfxProbe_" + copy.name);
+                    var probe = UdonSharpEditor.UdonSharpUndo.AddComponent<GfxProbe>(pg);
+                    probe.mode = 8; probe.swapOff = ar; probe.swapOn = copy;
+                    UdonSharpEditor.UdonSharpEditorUtility.CopyProxyToUdon(probe);
+                    Debug.Log("[PerfProfileSetup] " + path + ": " + swapped + " mesh filters swapped");
+                    S(path, 0, new[] { pg });
+                    continue;
+                }
+                if (path.StartsWith("matset:"))
+                {
+                    // 12-15: matset:materialName:_Prop=value that material's float while "off"
+                    var ms = path.Split(':'); var spec = ms[2].Split('=');
+                    var mt = Object.FindObjectsOfType<Renderer>(true).SelectMany(r => r.sharedMaterials).FirstOrDefault(x => x != null && x.name == ms[1]);
+                    var pg = new GameObject("GfxProbe_" + ms[1] + spec[0]);
+                    var probe = UdonSharpEditor.UdonSharpUndo.AddComponent<GfxProbe>(pg);
+                    probe.mode = 7; probe.varName = spec[0]; probe.mat = mt; probe.value = float.Parse(spec[1], System.Globalization.CultureInfo.InvariantCulture);
+                    UdonSharpEditor.UdonSharpEditorUtility.CopyProxyToUdon(probe);
+                    Debug.Log("[PerfProfileSetup] " + path + ": material " + (mt != null ? mt.name : "none"));
+                    S(path, 0, new[] { pg });
+                    continue;
+                }
+                if (path.StartsWith("matpass:"))
+                {
+                    // 12-15: matpass:Root:LightModeTag that pass of every material under the root is disabled while "off" (e.g. Water:GrabPass)
+                    var mp = path.Split(':'); var mr = Root(mp[1]); if (mr == null) continue;
+                    var pgs = new List<GameObject>();
+                    foreach (var mt in mr.GetComponentsInChildren<Renderer>(true).SelectMany(r => r.sharedMaterials).Where(x => x != null && x.shader.name.StartsWith("Mochie")).Distinct())
+                    {
+                        var pg = new GameObject("GfxProbe_" + mt.name + "_" + mp[2]);
+                        var probe = UdonSharpEditor.UdonSharpUndo.AddComponent<GfxProbe>(pg);
+                        probe.mode = 9; probe.varName = mp[2]; probe.mat = mt;
+                        UdonSharpEditor.UdonSharpEditorUtility.CopyProxyToUdon(probe); pgs.Add(pg);
+                    }
+                    S(path, 0, pgs.ToArray());
+                    continue;
+                }
                 if (path.StartsWith("lodlevel:"))
                 {
                     // 12-07: lodlevel:Root:N the renderers at LOD index N of every LODGroup under that root (N = last: the last LOD)
