@@ -7,3 +7,5 @@
   (`Tools~/prep_bag.py`); the green quilted shell made neutral grey in the albedo so one texture set serves six shell
   colours by material tint, plaid lining kept (`Tools~/bag_textures.py`); metallic-roughness converted to Unity's
   metallic-smoothness.
+- Stuff sack (`Models/stuff_sack.fbx`, `Textures/sack_*.png`): made for this world, built and baked by `Tools~/stuff_sack.py`.
+- Rustle (`Audio/cloth1..4.ogg`): "RPG Audio" by Kenney (https://kenney.nl), CC0.

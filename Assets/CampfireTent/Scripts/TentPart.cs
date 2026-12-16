@@ -139,6 +139,8 @@ public class TentPart : UdonSharpBehaviour
         if (looks != null) for (int i = 0; i < looks.Length; i++) if (looks[i] != null) looks[i].SetActive(i == n);
     }
 
+    public bool Hidden() { return shownHidden; }
+
     public void Hide(bool hidden)
     {
         if (!ready) Init();

@@ -774,11 +774,15 @@ public class TentManager : UdonSharpBehaviour
         if (outShown != 1 || !kitOut || outT < 3f || bag == null) return false;   // bag out, unpacked, settled
         if (rise != drawnTarget || shownDoor != door) return false;                // still animating
         if (poleEndsIn[0] == PBend || poleEndsIn[1] == PBend) return false;
+        if (!placed && Stowed() && bag.rb != null && bag.rb.velocity.sqrMagnitude < 0.01f && roll.Hidden()) return true;   // on its shelf, its tab hidden: nothing to draw
         VRCPlayerApi me = Networking.LocalPlayer;
         if (!Utilities.IsValid(me)) return false;
         Vector3 c = placed ? pos : bag.transform.position;
         return (me.GetPosition() - c).sqrMagnitude > idleReach * idleReach;
     }
+
+    // the packed bag is on its shelf in the supply shack (homePos[0]): no pull tab there, so it can't unroll in the rack
+    bool Stowed() { return homePos != null && homePos.Length > 0 && (bag.transform.position - homePos[0]).sqrMagnitude < 0.16f; }
 
     void Update()
     {
@@ -1094,7 +1098,7 @@ public class TentManager : UdonSharpBehaviour
         {
             // only the roll handle shows, at the bag, once the bag lies still on the ground
             bool resting = !bag.Held() && bag.rb != null && bag.rb.velocity.sqrMagnitude < 0.01f;
-            roll.Hide(!resting && !roll.Mine());
+            roll.Hide((!resting || Stowed()) && !roll.Mine());
             if (!roll.Mine()) roll.transform.SetPositionAndRotation(bag.transform.position + bag.transform.forward * 0.25f + Vector3.up * 0.05f, bag.transform.rotation);
             corner.Hide(true); zip.Hide(true);
             for (int i = 0; i < lifts.Length; i++) lifts[i].Hide(true);
