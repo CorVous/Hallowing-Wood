@@ -33,7 +33,7 @@ Shader "Campsite/Foliage"
 
         struct Input { float2 uv_MainTex; fixed facing : VFACE; float3 worldPos; float3 worldNormal; INTERNAL_DATA
         #ifdef _LV_PER_VERTEX
-            float4 lvA; float4 lvB; float4 lvC;
+            float4 lvA; float4 lvB; float4 lvC; fixed4 color : COLOR;   // trees: crown shading baked per vertex (tools/grow_fir2.py)
         #endif
         };
 
@@ -91,7 +91,11 @@ Shader "Campsite/Foliage"
             o.Albedo = lerp(l.xxx, t.rgb, _Saturation) * _Value;
             o.Alpha = t.a;
             half3 n = UnpackNormal(tex2D(_BumpMap, IN.uv_MainTex));
+        #ifdef _LV_PER_VERTEX
+            o.Albedo *= IN.color.rgb;        // the trees' card normals already point out of the crown, on both sides
+        #else
             n.z *= IN.facing > 0 ? 1 : -1;
+        #endif
             o.Normal = n;
         #ifdef _LV_PER_VERTEX
             float3 L1r = float3(IN.lvA.w, IN.lvB.xy), L1g = float3(IN.lvB.zw, IN.lvC.x);

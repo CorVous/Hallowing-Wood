@@ -62,7 +62,7 @@ Priority: **1** = clearly a stand-in, players will notice. **2** = made from scr
 
 | Item | Path | How it was made | Where it's used |
 |---|---|---|---|
-| Douglas firs (6 variants + big tree) and their LODs | `Campsite/Trees/fir_v1..v6.fbx`, `fir_big.fbx`; source `.blend` in `trees/` | Blender's Sapling tree generator (`tools/grow_fir.py`); needle cards rendered from Poly Haven fir twigs (`cards/`, `tools/bake_cards.py`); Poly Haven fir bark; an opaque inner core mesh made by script | The whole forest |
+| Douglas firs (6 variants + big tree) and their LODs | `Campsite/Generated/fir_*_LOD*_merged.asset` and `fir_*_impostor_quad.asset`, textures in `Campsite/Trees/` | 12-16 regrow: own whorl grower (`Tools/pines/grow_fir2.py`), whole boughs composed from Poly Haven fir twigs (CC0) at life-size needles and baked to cards (`bake_boughs.py`, `pack_boughs.py`), ambientCG Bark001 (CC0) tinted brown, crown shading in vertex colour, no inner core; swapped in place with `unity_swap.cs.txt` (the old `fir_*.fbx` are not used) | The whole forest |
 | Needle card atlas | `Campsite/Trees/fir_albedo.png`, `fir_normal.png` | Renders of Poly Haven fir_tree_01 twigs | Tree needles |
 | Tree impostors | `Campsite/Trees/fir_*_imp_albedo.png`, `_imp_normal.png`, `_impostor.json` | Rendered from the trees (`tools/bake_impostor.py`) | Far trees |
 | Wet ground textures | `Campsite/Ground/*_wet_2k.png` (except moss_carpet) | Poly Haven / ambientCG colour darkened by script, smoothness from their maps | Terrain layers |

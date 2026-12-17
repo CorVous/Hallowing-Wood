@@ -36,9 +36,9 @@ Material:
     m_Floats:
     - _Cutoff: 0.4
     - _LVPerVertex: 1
-    - _Saturation: 1.15
+    - _Saturation: 1.05
     - _Translucency: 0.4
-    - _Value: 0.85
+    - _Value: 1.25
     - _Wrap: 0.35
     m_Colors: []
   m_BuildTextureStacks: []
