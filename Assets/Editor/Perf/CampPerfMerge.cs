@@ -14,10 +14,14 @@ public static class CampPerfMerge
     const string Gen = "Assets/Campsite/Generated/";
 
     [MenuItem("Campsite/Perf/Merge carpet materials")]
-    public static string Carpets()
+    public static string Carpets() { return Merge("Assets/Campsite/ScenePrefabs/CarpetPatches.prefab", "carpet_merged_"); }
+
+    [MenuItem("Campsite/Perf/Merge tall plant materials")]
+    public static string TallPlants() { return Merge("Assets/Campsite/ScenePrefabs/GroundCoverTall.prefab", "tall_merged_"); }
+
+    public static string Merge(string prefabPath, string prefix)
     {
         var log = new System.Text.StringBuilder();
-        var prefabPath = "Assets/Campsite/ScenePrefabs/CarpetPatches.prefab";
         var root = PrefabUtility.LoadPrefabContents(prefabPath);
         try
         {
@@ -35,7 +39,7 @@ public static class CampPerfMerge
                 if (!sets.TryGetValue(key, out var merged))
                 {
                     string why;
-                    merged = MakeMaterial(mats, "carpet_merged_" + sets.Count, out why);
+                    merged = MakeMaterial(mats, prefix + sets.Count, out why);
                     if (merged == null) { log.AppendLine("cannot merge " + key + ": " + why); sets[key] = null; continue; }
                     sets[key] = merged;
                     log.AppendLine("material " + merged.name + " = " + key);
