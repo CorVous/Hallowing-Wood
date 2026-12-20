@@ -47,6 +47,11 @@ public class CampGraphics : UdonSharpBehaviour
     public MeshFilter[] farFerns;
     public Mesh[] farFernFull, farFernThin;
     int fernState = -1;
+    // 12-20: the terrain's small ground plants cost 0.7 to 1.1 ms and Udon cannot set a terrain's detail distance.
+    // So there are two terrain drawers over the same terrain data: the full one, and a lite one whose own detail
+    // distance is set in the scene. Balanced and Performance switch to the lite one. The ground's collider sits on
+    // a third object (TerrainGround) that is always on.
+    public GameObject terrainFull, terrainLite;
 
     [Header("Board")]
     public Image[] modePills;          // index = mode
@@ -117,6 +122,13 @@ public class CampGraphics : UdonSharpBehaviour
         {
             if (!sunRead) { sunRead = true; baseShadows = sun.shadows; }
             sun.shadows = mode == Full ? baseShadows : LightShadows.None;
+        }
+        if (terrainFull != null && terrainLite != null)
+        {
+            bool lite = mode != Full;
+            if (terrainLite.activeSelf != lite && lite) terrainLite.SetActive(true);    // the new one on first: never a frame with no ground
+            if (terrainFull.activeSelf == lite) terrainFull.SetActive(!lite);
+            if (terrainLite.activeSelf != lite) terrainLite.SetActive(lite);
         }
         int fs = mode == Full ? 0 : 1;
         if (fs != fernState && farFerns != null && farFernFull != null && farFernThin != null)
