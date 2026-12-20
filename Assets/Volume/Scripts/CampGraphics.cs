@@ -55,7 +55,7 @@ public class CampGraphics : UdonSharpBehaviour
     public Text postText;
     public Color onColor = Color.green, offColor = Color.gray, onInk = Color.white, offInk = Color.white;
 
-    const float BalFoliage = 30f, BalTrees = 45f, BalItems = 20f, BalFar = 60f;
+    const float BalFoliage = 30f, BalTrees = 45f, BalItems = 20f, BalFar = 60f, PerfTrees = 60f;   // Performance: its plain fog (density 0.06) leaves under 3% at 60 m
     int mode = Full; bool postOn = true, restored;
 
     void Start() { Apply(); }
@@ -93,13 +93,13 @@ public class CampGraphics : UdonSharpBehaviour
             // 12-20: Balanced draws much nearer (Cor: 5 ms in Balanced, visual cuts allowed). Its thicker fog hides the
             // cut: pictures at 6 spots showed no visible difference from the old 80 / 110 / 50 m. Constants, so the
             // scene's saved balancedFoliage / balancedTrees / balancedItems no longer apply.
-            d[foliageLayer] = mode == Full ? 0f : (mode == Balanced ? BalFoliage : performanceFoliage);
-            d[treeLayer] = mode == Full ? 0f : (mode == Balanced ? BalTrees : performanceTrees);
-            d[itemLayer] = mode == Full ? 0f : (mode == Balanced ? BalItems : performanceItems);
+            d[foliageLayer] = mode == Full ? 0f : BalFoliage;
+            d[treeLayer] = mode == Full ? 0f : (mode == Balanced ? BalTrees : PerfTrees);
+            d[itemLayer] = mode == Full ? 0f : BalItems;
             // 12-20: roads, wood piles, camp kit and boulders sit on layers with no limit, so about 430 of them were drawn
             // 110 to 190 m away inside Balanced's fog (1.6 ms at the second bridge). Terrain, water and the fog volume
             // are not affected by this (checked in pictures).
-            float far = mode == Balanced ? BalFar : 0f;
+            float far = mode == Full ? 0f : BalFar;   // Performance too: it had become slower than Balanced
             d[0] = far; d[11] = far; d[17] = far;
             cam.LayerCullDistances = d;
         }
