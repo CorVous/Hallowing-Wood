@@ -133,7 +133,7 @@ public class CampGraphics : UdonSharpBehaviour
         Show(rain, true);   // rain in every mode (its drops need no depth texture)
         Show(fog, weather);
         Show(post, postOn);
-        Show(aoVolume, postOn && mode == Full);
+        Show(aoVolume, false);   // 12-20 Cor: no ambient occlusion in any mode (was on in Full with post on)
         for (int i = 0; modePills != null && i < modePills.Length; i++)
         {
             if (modePills[i] != null) modePills[i].color = i == mode ? onColor : offColor;
