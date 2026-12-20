@@ -97,9 +97,17 @@ public class FireTowelRoll : UdonSharpBehaviour
         return t;
     }
 
+    bool asleep;
+    public void _NapEnd() { asleep = false; enabled = true; }
+
     void Update()
     {
-        if (Time.time < napUntil) return;
+        if (Time.time < napUntil)
+        {
+            // 12-20: switched off for the nap so Update is not even asked; the timer switches it back on
+            if (!asleep) { asleep = true; enabled = false; SendCustomEventDelayedSeconds(nameof(_NapEnd), napUntil - Time.time); }
+            return;
+        }
         Show();
         if (endGrab == null || endFlap == null || endSheet == null) return;
         bool mine = endGrab.IsHeld && endGrab.currentPlayer == Networking.LocalPlayer;

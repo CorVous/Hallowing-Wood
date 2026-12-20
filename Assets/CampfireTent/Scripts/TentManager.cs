@@ -767,7 +767,12 @@ public class TentManager : UdonSharpBehaviour
     public float idleReach = 6f;          // the local player farther than this from the tent lets it idle
     int heldN;                            // parts of this tent held by the local player (PartPickup / PartDrop)
     float busyUntil, napUntil, fullAt, drawnTarget = -1f;
-    void Poke() { float t = Time.time + 3f; if (t > busyUntil) busyUntil = t; napUntil = 0f; }
+    void Poke() { float t = Time.time + 3f; if (t > busyUntil) busyUntil = t; napUntil = 0f; if (napping) _NapEnd(); }
+    // 12-20: a napping tent still paid about 7 microseconds a frame just to have Update asked. While it naps the
+    // behaviour is switched off, so Update is not called at all, and a timer switches it back on. Custom and delayed
+    // events run on a switched-off behaviour; only Update and friends stop.
+    bool napping;
+    public void _NapEnd() { napping = false; if (!asleep) enabled = true; }
     bool Idle()
     {
         if (demo || heldN > 0 || rollingOut || rollingBack || dirty || dragging || Time.time < busyUntil) return false;
@@ -788,7 +793,11 @@ public class TentManager : UdonSharpBehaviour
     {
         if (!ready) Init();
         // 12-15: asking Idle() every frame still cost 0.4 to 1 ms for 20 tents on CorDesk, so an idle tent naps on one compare
-        if (Time.time < napUntil) return;
+        if (Time.time < napUntil)
+        {
+            if (!napping) { napping = true; enabled = false; SendCustomEventDelayedSeconds(nameof(_NapEnd), napUntil - Time.time); }
+            return;
+        }
         if (Idle())
         {
             napUntil = Time.time + 0.45f + Random.value * 0.1f;
