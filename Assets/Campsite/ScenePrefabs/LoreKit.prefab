@@ -206,6 +206,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2701066311245028509
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1219,6 +1221,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2697578143035757871
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2035,7 +2039,7 @@ GameObject:
   - component: {fileID: 884593913725776298}
   - component: {fileID: 7428269648220773787}
   - component: {fileID: 6293596054936581797}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2201,7 +2205,7 @@ GameObject:
   - component: {fileID: 1728073222599778210}
   - component: {fileID: 7689395964617841318}
   - component: {fileID: 946788381887833229}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2569,7 +2573,7 @@ GameObject:
   - component: {fileID: 3832941409202279912}
   - component: {fileID: 342039806757495548}
   - component: {fileID: 7197606450436476207}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3000,6 +3004,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &907838500823117622
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3356,6 +3362,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5675010591396282564
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3880,6 +3888,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2971048077148148698
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4460,6 +4470,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6114486904189364183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5258,6 +5270,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5823646762450056091
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6060,6 +6074,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4030352283453924757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6998,6 +7014,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &669633792601021478
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7594,7 +7612,7 @@ GameObject:
   - component: {fileID: 5421707534039307771}
   - component: {fileID: 2552036562999000391}
   - component: {fileID: 3672639437667044020}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8218,6 +8236,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2137252670100499656
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9883,6 +9903,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &437737542072877166
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9990,7 +10012,7 @@ GameObject:
   - component: {fileID: 7773557933161879916}
   - component: {fileID: 6465719179186714508}
   - component: {fileID: 5627156369801973680}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10422,6 +10444,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4711341117223820955
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10725,6 +10749,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &272370196602536427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11054,6 +11080,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2476991056721266325
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11295,7 +11323,7 @@ GameObject:
   - component: {fileID: 3515345213503343160}
   - component: {fileID: 2782265273089542413}
   - component: {fileID: 2434008937108338033}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11576,7 +11604,7 @@ GameObject:
   - component: {fileID: 2343140735922259869}
   - component: {fileID: 6378471672598102273}
   - component: {fileID: 795658141030406158}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11991,6 +12019,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &645363066063578309
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12686,7 +12716,7 @@ GameObject:
   - component: {fileID: 35127367033102743}
   - component: {fileID: 8626814348699645891}
   - component: {fileID: 1983784782826090689}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13246,6 +13276,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8313844384528154878
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13405,7 +13437,7 @@ GameObject:
   - component: {fileID: 757455999976093582}
   - component: {fileID: 3384797794737356039}
   - component: {fileID: 4465332234329944180}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13824,6 +13856,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &847573151741371078
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14161,6 +14195,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4988057056459844246
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14318,7 +14354,7 @@ GameObject:
   - component: {fileID: 6565410148548406084}
   - component: {fileID: 7139262051143563721}
   - component: {fileID: 2870321390568608621}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15156,6 +15192,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8358101790945770511
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16562,6 +16600,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1124936686817007038
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17042,6 +17082,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1001263451249271199
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17352,7 +17394,7 @@ GameObject:
   - component: {fileID: 1561945038098865714}
   - component: {fileID: 1132508654571517023}
   - component: {fileID: 53523943021398293}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18614,6 +18656,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4324396298258648060
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19389,6 +19433,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6629535730084686808
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20064,6 +20110,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6047873504550892837
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20373,7 +20421,7 @@ GameObject:
   - component: {fileID: 8505313777817932599}
   - component: {fileID: 4552017531643800124}
   - component: {fileID: 7011347653993608190}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21017,6 +21065,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &320000780120317089
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21126,7 +21176,7 @@ GameObject:
   - component: {fileID: 4532054643290151131}
   - component: {fileID: 4167907516288500147}
   - component: {fileID: 2540207016997374625}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21824,6 +21874,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8682029295448776060
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22626,6 +22678,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2454855948570310920
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23048,6 +23102,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4645459463597778507
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23670,6 +23726,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6880547240522241432
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24120,6 +24178,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7968416365654188014
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24608,6 +24668,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6179214527240759108
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24969,6 +25031,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3827979227843577582
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26369,6 +26433,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1850442516854258992
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26774,6 +26840,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4624646252359352079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27420,6 +27488,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7287053668785057094
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27974,6 +28044,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3547217971918601075
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28699,6 +28771,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6571085759799210339
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29349,6 +29423,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &260874544604613708
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30536,6 +30612,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5775247952078440473
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30946,7 +31024,7 @@ GameObject:
   - component: {fileID: 624092086757414729}
   - component: {fileID: 491189309450693082}
   - component: {fileID: 5975407442361358563}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31172,7 +31250,7 @@ GameObject:
   - component: {fileID: 574417266113629363}
   - component: {fileID: 4094722987868385054}
   - component: {fileID: 1969324619590127043}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31255,7 +31333,7 @@ GameObject:
   - component: {fileID: 5233527641181786743}
   - component: {fileID: 55618119280537118}
   - component: {fileID: 4893059424081827390}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31776,6 +31854,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &506106960339877682
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32222,6 +32302,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7187475682403367162
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32381,7 +32463,7 @@ GameObject:
   - component: {fileID: 2276343395613680069}
   - component: {fileID: 5821388523359658064}
   - component: {fileID: 8953231272260993059}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33282,6 +33364,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6889943653743652644
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33636,6 +33720,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6897159315601362182
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33846,7 +33932,7 @@ GameObject:
   - component: {fileID: 8004000319951602406}
   - component: {fileID: 4942101937277112193}
   - component: {fileID: 9192050786316539739}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34232,6 +34318,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4029514374092456768
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34953,6 +35041,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6918726266148196398
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35330,7 +35420,7 @@ GameObject:
   - component: {fileID: 4411624816968224083}
   - component: {fileID: 7895548590658218436}
   - component: {fileID: 3000001070052880294}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36118,6 +36208,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4232111197867404254
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36676,6 +36768,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7839384825171506450
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37164,7 +37258,7 @@ GameObject:
   - component: {fileID: 8552663041951624791}
   - component: {fileID: 5674351501929474368}
   - component: {fileID: 8950592540948524153}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37590,6 +37684,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5843898345499296476
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38572,6 +38668,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2084164420960208026
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39544,6 +39642,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &9010110086220943955
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40406,6 +40506,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4969967804951384962
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40846,6 +40948,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &709157519484469481
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41507,6 +41611,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5936728386258883454
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41693,7 +41799,7 @@ GameObject:
   - component: {fileID: 3156536975506435578}
   - component: {fileID: 4397762306337978327}
   - component: {fileID: 3664281317134930541}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42179,6 +42285,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5492795141408318531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42637,6 +42745,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3960544235566379071
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42852,7 +42962,7 @@ GameObject:
   - component: {fileID: 6308267740891099362}
   - component: {fileID: 6075510612497380389}
   - component: {fileID: 7152343049708621617}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43187,6 +43297,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3103177584036595214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43601,6 +43713,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7388215052124722427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44398,7 +44512,7 @@ GameObject:
   - component: {fileID: 2829206788244377184}
   - component: {fileID: 8365055519740665599}
   - component: {fileID: 6992495981403986243}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44953,6 +45067,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &893208801529955915
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45714,6 +45830,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4269895116482390001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46061,7 +46179,7 @@ GameObject:
   - component: {fileID: 391191902163413418}
   - component: {fileID: 8622090541432508389}
   - component: {fileID: 902483007373087552}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46442,6 +46560,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2824600622656514508
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46832,7 +46952,7 @@ GameObject:
   - component: {fileID: 8017615783319088116}
   - component: {fileID: 933408526498240645}
   - component: {fileID: 5291263104191972880}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47249,6 +47369,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8097147169283123349
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47807,6 +47929,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4952499723911797119
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48359,6 +48483,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1346548091115676927
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48757,6 +48883,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5992389832173970005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49443,6 +49571,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &534080386721517199
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50216,6 +50346,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1367118337764958791
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50773,6 +50905,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5528245233989150066
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51323,6 +51457,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2412190645094656589
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51626,6 +51762,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7884570998219393226
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51966,6 +52104,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7617049944422107942
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52295,6 +52435,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5732150598984287514
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52702,6 +52844,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6761217378285293221
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53088,6 +53232,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6916293907425765054
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53739,6 +53885,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5619053117624125686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54101,7 +54249,7 @@ GameObject:
   - component: {fileID: 8501850213160610789}
   - component: {fileID: 2773581072605626663}
   - component: {fileID: 5518669282068615501}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54301,7 +54449,7 @@ GameObject:
   - component: {fileID: 4736312033389045635}
   - component: {fileID: 2297807871125929100}
   - component: {fileID: 3978470076037531630}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54633,7 +54781,7 @@ GameObject:
   - component: {fileID: 5935194611305532892}
   - component: {fileID: 8998560450607384062}
   - component: {fileID: 1065464279289537845}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54716,7 +54864,7 @@ GameObject:
   - component: {fileID: 7666173389855488252}
   - component: {fileID: 1566291353113694824}
   - component: {fileID: 1319332347640318954}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -55051,6 +55199,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5494395390736638391
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55596,6 +55746,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3935454276026340245
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56056,7 +56208,7 @@ GameObject:
   - component: {fileID: 3505792737502062995}
   - component: {fileID: 4570593899004885794}
   - component: {fileID: 7705805035870732518}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56418,6 +56570,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5781017812133815685
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56723,6 +56877,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5940607876708881889
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56882,7 +57038,7 @@ GameObject:
   - component: {fileID: 2537324429924947852}
   - component: {fileID: 5276895182199393254}
   - component: {fileID: 6001151900769568393}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -57193,6 +57349,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &9219178927202928792
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57646,6 +57804,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4423122120860569540
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58179,6 +58339,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6353730592675196822
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -59213,7 +59375,7 @@ GameObject:
   - component: {fileID: 7945343255847271706}
   - component: {fileID: 4182227437055273094}
   - component: {fileID: 6998402691625474495}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59894,6 +60056,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &991962520952604005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60283,7 +60447,7 @@ GameObject:
   - component: {fileID: 8789194931195788887}
   - component: {fileID: 4185333985911196535}
   - component: {fileID: 7647656338976637438}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60568,7 +60732,7 @@ GameObject:
   - component: {fileID: 5581687666067230356}
   - component: {fileID: 3310388267445435117}
   - component: {fileID: 8188719480773551413}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60879,6 +61043,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2317801369820453565
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61347,6 +61513,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4691069600776071424
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61969,6 +62137,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2905910605804517115
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62459,6 +62629,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2031142182625536854
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63163,6 +63335,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &933875592125320030
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65135,7 +65309,7 @@ GameObject:
   - component: {fileID: 1269042018786708750}
   - component: {fileID: 4149437876378424344}
   - component: {fileID: 8802554297591119304}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -65552,7 +65726,7 @@ GameObject:
   - component: {fileID: 6014547470248254254}
   - component: {fileID: 1160321147947430092}
   - component: {fileID: 6117277378278492292}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66085,7 +66259,7 @@ GameObject:
   - component: {fileID: 431952027347659229}
   - component: {fileID: 9028180745473273774}
   - component: {fileID: 913003938015554487}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66168,7 +66342,7 @@ GameObject:
   - component: {fileID: 5365556351927699526}
   - component: {fileID: 8441964725793577127}
   - component: {fileID: 4002335047110649802}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66372,7 +66546,7 @@ GameObject:
   - component: {fileID: 8079534513307342315}
   - component: {fileID: 7520246207013503066}
   - component: {fileID: 2519827153315741387}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66705,7 +66879,7 @@ GameObject:
   - component: {fileID: 7533067388875190821}
   - component: {fileID: 2929398246511138861}
   - component: {fileID: 9142633829817340388}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66823,7 +66997,7 @@ GameObject:
   - component: {fileID: 4079807972525493179}
   - component: {fileID: 5361403875785869962}
   - component: {fileID: 204495445614095860}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67156,7 +67330,7 @@ GameObject:
   - component: {fileID: 6268133572946734410}
   - component: {fileID: 210562288546556807}
   - component: {fileID: 1924746155798144655}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67600,6 +67774,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1760711344059447888
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68038,6 +68214,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7938541751112473669
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68474,6 +68652,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &938134701607758046
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68780,7 +68960,7 @@ GameObject:
   - component: {fileID: 3806789640767033719}
   - component: {fileID: 5375823141902968336}
   - component: {fileID: 6613743737982900996}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -69344,6 +69524,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8789094046444336904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70164,6 +70346,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2184896605860590041
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70669,6 +70853,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8247647408855345475
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70859,7 +71045,7 @@ GameObject:
   - component: {fileID: 7811943170394381578}
   - component: {fileID: 379969723159450513}
   - component: {fileID: 1647406310741229971}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -71278,6 +71464,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4555368822182891464
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71785,6 +71973,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1163706580293233372
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71953,7 +72143,7 @@ GameObject:
   - component: {fileID: 5589048107472596334}
   - component: {fileID: 278190000925069156}
   - component: {fileID: 3938086227973750120}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72288,6 +72478,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7298237238423879598
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72810,6 +73002,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8783499698635208587
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73050,7 +73244,7 @@ GameObject:
   - component: {fileID: 5272256636881872629}
   - component: {fileID: 8331853879466344155}
   - component: {fileID: 699056718073114156}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -73216,7 +73410,7 @@ GameObject:
   - component: {fileID: 6315578101596806126}
   - component: {fileID: 8635239842365839577}
   - component: {fileID: 7411738320890448165}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -73519,6 +73713,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &128878969667403467
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73962,7 +74158,7 @@ GameObject:
   - component: {fileID: 4486578229550522852}
   - component: {fileID: 7508142814926162385}
   - component: {fileID: 2074949570298962648}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75261,6 +75457,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7652641109121431379
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -75905,6 +76103,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5539719011607423277
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -77209,7 +77409,7 @@ GameObject:
   - component: {fileID: 5418799683433521253}
   - component: {fileID: 213150075875750995}
   - component: {fileID: 902094200181696216}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -78473,6 +78673,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6670805355721522363
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -78880,6 +79082,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1508520272031136461
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79267,6 +79471,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1590110101744773977
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79521,7 +79727,7 @@ GameObject:
   - component: {fileID: 4596949890541973106}
   - component: {fileID: 8946123249449124143}
   - component: {fileID: 162841638171319391}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -79604,7 +79810,7 @@ GameObject:
   - component: {fileID: 1181014077577587824}
   - component: {fileID: 2349972520803866032}
   - component: {fileID: 1759784731522834802}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -80073,6 +80279,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4596468638611726760
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -80567,7 +80775,7 @@ GameObject:
   - component: {fileID: 2811566520491763025}
   - component: {fileID: 3076817913816799342}
   - component: {fileID: 5015657753998796712}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -80650,7 +80858,7 @@ GameObject:
   - component: {fileID: 2559525055318548208}
   - component: {fileID: 7219155341013999895}
   - component: {fileID: 2783207046236349682}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -81097,6 +81305,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1677041064834041664
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81185,7 +81395,7 @@ GameObject:
   - component: {fileID: 4302006324117875771}
   - component: {fileID: 7760607122725996534}
   - component: {fileID: 2502480282587963030}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -81518,7 +81728,7 @@ GameObject:
   - component: {fileID: 4028844804967319531}
   - component: {fileID: 3905281375638991614}
   - component: {fileID: 3158470842602373361}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -82208,6 +82418,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2141426834684319918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82563,6 +82775,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &179525480476123812
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -83360,6 +83574,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7003449399856537519
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -83607,7 +83823,7 @@ GameObject:
   - component: {fileID: 6463980847023627031}
   - component: {fileID: 8150370073244354631}
   - component: {fileID: 6313658965884582823}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -84038,6 +84254,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6184647892569974841
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -84145,7 +84363,7 @@ GameObject:
   - component: {fileID: 8731264718566105211}
   - component: {fileID: 3792490486296032907}
   - component: {fileID: 6723545572606127545}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -84758,6 +84976,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2459899902291011061
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -85285,6 +85505,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7560452701023658469
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -85872,6 +86094,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8737747634790692739
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86206,6 +86430,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &364476063636008975
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87167,6 +87393,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &36963490766307637
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87519,6 +87747,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &629271255107688328
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87841,6 +88071,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &112792712568742184
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88321,6 +88553,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8780267926867110878
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88864,6 +89098,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5714590444840805397
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -89481,6 +89717,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4744052236642615637
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -89787,7 +90025,7 @@ GameObject:
   - component: {fileID: 6788337645147375917}
   - component: {fileID: 5743290616358345176}
   - component: {fileID: 1383842590487143531}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90327,6 +90565,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6307429522283980641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -90682,6 +90922,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1986879399327759388
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -91002,6 +91244,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8297267047640498689
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -91407,6 +91651,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3119001023342521636
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -91809,6 +92055,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7325583385442845894
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -92111,6 +92359,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1937958903896781930
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -92904,6 +93154,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6153006343984330345
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -93481,6 +93733,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2006453256607367962
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -93918,6 +94172,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &778282433311272374
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -94027,7 +94283,7 @@ GameObject:
   - component: {fileID: 8778976369815710226}
   - component: {fileID: 2684642736778674338}
   - component: {fileID: 3602908616483950436}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -94194,7 +94450,7 @@ GameObject:
   - component: {fileID: 5118898736414344558}
   - component: {fileID: 1004845285237198953}
   - component: {fileID: 40833615510971325}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -94593,6 +94849,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6654473967376691425
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -94702,7 +94960,7 @@ GameObject:
   - component: {fileID: 5141669058727856406}
   - component: {fileID: 2771545820861505929}
   - component: {fileID: 8351839644767488379}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -94981,6 +95239,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &750385916281237925
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95316,7 +95576,7 @@ GameObject:
   - component: {fileID: 3629702485516989086}
   - component: {fileID: 3627197317174091329}
   - component: {fileID: 5523519543443465098}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -95702,6 +95962,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5134159953702281843
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -96533,7 +96795,7 @@ GameObject:
   - component: {fileID: 6961940283887972735}
   - component: {fileID: 2990367543639219546}
   - component: {fileID: 8994831361208421787}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -96948,6 +97210,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &697165266160430020
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -97119,7 +97383,7 @@ GameObject:
   - component: {fileID: 2172669658244583800}
   - component: {fileID: 2807993634455020841}
   - component: {fileID: 7047492449216700315}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -97602,6 +97866,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6420020895730009776
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -98085,6 +98351,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4167452033013226457
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -98889,6 +99157,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5331718436700535696
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -99243,6 +99513,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6038625973625289040
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -100368,6 +100640,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7853352214164946215
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -101115,6 +101389,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7952350313063336769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -101692,6 +101968,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8395827114067770434
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -102184,6 +102462,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3522581932658882726
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -102858,6 +103138,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7000598267568916044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -103650,6 +103932,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8263944872121303658
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104139,6 +104423,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5329543785211618540
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104956,7 +105242,7 @@ GameObject:
   - component: {fileID: 6513159045885805032}
   - component: {fileID: 4260084652154370750}
   - component: {fileID: 6196414056528716951}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -105039,7 +105325,7 @@ GameObject:
   - component: {fileID: 5644578815307320914}
   - component: {fileID: 6386768460618630140}
   - component: {fileID: 8067338237390980816}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -106197,6 +106483,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5525511609734884222
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -107194,7 +107482,7 @@ GameObject:
   - component: {fileID: 3035403086563130715}
   - component: {fileID: 6136593078641269145}
   - component: {fileID: 187479607361779800}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -107497,6 +107785,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &193712878620460898
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -108077,7 +108367,7 @@ GameObject:
   - component: {fileID: 5317801799373401106}
   - component: {fileID: 3994745529169117852}
   - component: {fileID: 7408574827118550649}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -108719,6 +109009,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7615100616794303139
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -108928,7 +109220,7 @@ GameObject:
   - component: {fileID: 1500988545667086385}
   - component: {fileID: 344847396170698733}
   - component: {fileID: 447239129575354969}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -109209,6 +109501,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8322616588288786903
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -110003,6 +110297,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &79960745303640535
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -110729,6 +111025,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8749936086475639207
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111088,6 +111386,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7395549870345780319
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111410,6 +111710,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &9010600401118450347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111767,6 +112069,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2497208722981714670
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111890,7 +112194,7 @@ GameObject:
   - component: {fileID: 4988936127660898896}
   - component: {fileID: 2173392160164141828}
   - component: {fileID: 3981015433628303740}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -112171,6 +112475,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4754540540510419216
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -112964,6 +113270,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2938678037402443658
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113454,6 +113762,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6362019453924789167
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113873,6 +114183,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5057445457256502539
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -114768,6 +115080,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4255303681660966906
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -115362,7 +115676,7 @@ GameObject:
   - component: {fileID: 7463434815615164180}
   - component: {fileID: 6561621312985847135}
   - component: {fileID: 5430050298262090106}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -115866,6 +116180,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3388177831749559020
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -115975,7 +116291,7 @@ GameObject:
   - component: {fileID: 6515255081123494071}
   - component: {fileID: 3936526619749510220}
   - component: {fileID: 3404783794255271053}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -116058,7 +116374,7 @@ GameObject:
   - component: {fileID: 4347068218265383164}
   - component: {fileID: 4577910601355743556}
   - component: {fileID: 4945367824948412269}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -116420,6 +116736,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &802921203081566770
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -117269,6 +117587,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8351304499661087444
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -117819,6 +118139,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8620925785836468123
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -118174,6 +118496,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4951091850876282031
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -118748,6 +119072,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1911225320235620284
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -118934,7 +119260,7 @@ GameObject:
   - component: {fileID: 7707433034269186684}
   - component: {fileID: 4672856972120830027}
   - component: {fileID: 6753964833300262090}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -119050,7 +119376,7 @@ GameObject:
   - component: {fileID: 1306370354438607114}
   - component: {fileID: 6166450713763389989}
   - component: {fileID: 2679408050676468867}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -119443,7 +119769,7 @@ GameObject:
   - component: {fileID: 6000191431772520621}
   - component: {fileID: 3829744762419882900}
   - component: {fileID: 7237743878570062910}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -120215,6 +120541,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1473262884484885454
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -120341,7 +120669,7 @@ GameObject:
   - component: {fileID: 44409429724980137}
   - component: {fileID: 5952768732609045809}
   - component: {fileID: 7490821904541350825}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -120635,6 +120963,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1676836092594188591
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121207,7 +121537,7 @@ GameObject:
   - component: {fileID: 5952478479934203434}
   - component: {fileID: 6941413260995100752}
   - component: {fileID: 7332950915899754853}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -121791,6 +122121,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3375868342483299532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -122226,7 +122558,7 @@ GameObject:
   - component: {fileID: 6334715633719700867}
   - component: {fileID: 3327382675630605164}
   - component: {fileID: 1209154532223858122}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -122309,7 +122641,7 @@ GameObject:
   - component: {fileID: 2404569081189204804}
   - component: {fileID: 6925962625895262043}
   - component: {fileID: 5251973424857569787}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -122867,6 +123199,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7898624385663351853
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123789,6 +124123,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &9148812045518627316
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -124168,6 +124504,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5336226568889339640
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -124446,7 +124784,7 @@ GameObject:
   - component: {fileID: 9177527600379310286}
   - component: {fileID: 6197462604468783871}
   - component: {fileID: 3346075231744628082}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124950,7 +125288,7 @@ GameObject:
   - component: {fileID: 3468491697442103152}
   - component: {fileID: 1312464869553604442}
   - component: {fileID: 9051187053459062903}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -125068,7 +125406,7 @@ GameObject:
   - component: {fileID: 4956676697752646866}
   - component: {fileID: 6304457730372088843}
   - component: {fileID: 5310556622722787548}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -125349,6 +125687,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8927585800954576518
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -125816,7 +126156,7 @@ GameObject:
   - component: {fileID: 2657029435221943932}
   - component: {fileID: 4615678454643711972}
   - component: {fileID: 2819812165382190183}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -126103,7 +126443,7 @@ GameObject:
   - component: {fileID: 441862466262861566}
   - component: {fileID: 2756373985512687020}
   - component: {fileID: 4200030182458161779}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -126339,7 +126679,7 @@ GameObject:
   - component: {fileID: 1562057551174432608}
   - component: {fileID: 7218343525607975123}
   - component: {fileID: 6275303267823348327}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -127033,6 +127373,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4514094977871906172
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -127441,7 +127783,7 @@ GameObject:
   - component: {fileID: 2127066405338612478}
   - component: {fileID: 6138889398947180546}
   - component: {fileID: 2903396846665916425}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -127894,6 +128236,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7880673892890748331
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -128391,6 +128735,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8066225577544051403
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -128837,7 +129183,7 @@ GameObject:
   - component: {fileID: 2784625439981356860}
   - component: {fileID: 1076892218690818392}
   - component: {fileID: 7892552375845806906}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -129343,6 +129689,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8450568125965356109
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -129537,7 +129885,7 @@ GameObject:
   - component: {fileID: 833936892619414300}
   - component: {fileID: 5870749662225544242}
   - component: {fileID: 600975594875307699}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -129868,6 +130216,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6572233251920909475
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130423,7 +130773,7 @@ GameObject:
   - component: {fileID: 6514540316624879950}
   - component: {fileID: 6922952021147433168}
   - component: {fileID: 666531055155148654}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -131018,6 +131368,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &381255665302916328
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -131658,6 +132010,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3376321698737482199
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -132132,7 +132486,7 @@ GameObject:
   - component: {fileID: 4892176647311953407}
   - component: {fileID: 3555019992244379260}
   - component: {fileID: 1740017065654398147}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -132706,6 +133060,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8460910651314266404
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -133122,7 +133478,7 @@ GameObject:
   - component: {fileID: 643565538768312478}
   - component: {fileID: 996296795521179776}
   - component: {fileID: 5784952308275762886}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -133464,7 +133820,7 @@ GameObject:
   - component: {fileID: 1078917759281295818}
   - component: {fileID: 3777936039734937446}
   - component: {fileID: 1629386614952481094}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -133630,7 +133986,7 @@ GameObject:
   - component: {fileID: 2705983262748814562}
   - component: {fileID: 7230524863515665765}
   - component: {fileID: 2635744531138322275}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -134048,6 +134404,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &558497626916283637
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134426,6 +134784,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1649203979991868112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134590,7 +134950,7 @@ GameObject:
   - component: {fileID: 6191703425915673155}
   - component: {fileID: 1980641134401139345}
   - component: {fileID: 1448013268220716903}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -134893,6 +135253,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5508519854806172938
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135167,7 +135529,7 @@ GameObject:
   - component: {fileID: 3455862925219818378}
   - component: {fileID: 8964008228529412618}
   - component: {fileID: 1392576228161827432}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -135498,6 +135860,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1820188328836601746
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -136006,6 +136370,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5409402753339430681
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -136602,6 +136968,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6373010917320799863
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -137008,6 +137376,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2041288894666223699
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -137333,7 +137703,7 @@ GameObject:
   - component: {fileID: 4882951171714803847}
   - component: {fileID: 3642391789020598171}
   - component: {fileID: 8292026807714225095}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -137697,6 +138067,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6336347996343136033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138335,6 +138707,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6383082217544198403
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138965,6 +139339,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8382083753142662221
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -139472,6 +139848,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5344059621722473776
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -139598,7 +139976,7 @@ GameObject:
   - component: {fileID: 1041593921663011834}
   - component: {fileID: 6920676721396137863}
   - component: {fileID: 4438716213449458034}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -140351,6 +140729,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3031102433305016831
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -140510,7 +140890,7 @@ GameObject:
   - component: {fileID: 5931091255135045631}
   - component: {fileID: 5736079599658017270}
   - component: {fileID: 1575487544628499240}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -141335,7 +141715,7 @@ GameObject:
   - component: {fileID: 2371705825606646754}
   - component: {fileID: 1997956965033529388}
   - component: {fileID: 5061665630539569180}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -141501,7 +141881,7 @@ GameObject:
   - component: {fileID: 579707140460380610}
   - component: {fileID: 944893335939050022}
   - component: {fileID: 4889976005627764460}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -141876,6 +142256,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1798780793144920269
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142284,6 +142666,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1425556437795995883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -143811,6 +144195,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3624600994821693837
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -144236,6 +144622,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6427503539523716730
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -144543,7 +144931,7 @@ GameObject:
   - component: {fileID: 8485816337247214651}
   - component: {fileID: 3837908161587179776}
   - component: {fileID: 7184667284426812125}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144626,7 +145014,7 @@ GameObject:
   - component: {fileID: 8716673957911725419}
   - component: {fileID: 5389605735067542704}
   - component: {fileID: 1219427816438307080}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144876,7 +145264,7 @@ GameObject:
   - component: {fileID: 6645513780302271441}
   - component: {fileID: 6979368984702010447}
   - component: {fileID: 1260773596539292866}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145238,6 +145626,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4983333618990965826
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -145567,6 +145957,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &95941266952310768
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -145983,7 +146375,7 @@ GameObject:
   - component: {fileID: 6636081653261881942}
   - component: {fileID: 1020392107039966916}
   - component: {fileID: 1438582186569405738}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -146286,6 +146678,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1493169561083523632
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146724,6 +147118,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6828663142925722720
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146914,7 +147310,7 @@ GameObject:
   - component: {fileID: 6101084892085548148}
   - component: {fileID: 2389480792757641430}
   - component: {fileID: 8509463477147403280}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -146997,7 +147393,7 @@ GameObject:
   - component: {fileID: 7999303493740610704}
   - component: {fileID: 644864526222653681}
   - component: {fileID: 4851670341411640134}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -147969,6 +148365,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &140145569494110072
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -148296,6 +148694,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1492015715318553102
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -148788,6 +149188,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6443714215110723704
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -149282,6 +149684,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1608911973720538624
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -149628,6 +150032,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4349658166533372661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -149986,7 +150392,7 @@ GameObject:
   - component: {fileID: 3022582329312866517}
   - component: {fileID: 7884956802119462243}
   - component: {fileID: 5808746579489068194}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150727,6 +151133,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3375935526906648535
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150869,7 +151277,7 @@ GameObject:
   - component: {fileID: 353615353033266267}
   - component: {fileID: 811294194366991209}
   - component: {fileID: 3593992119927093345}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -151148,6 +151556,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4234988600003765382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -151895,6 +152305,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2440460927133956491
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -153009,6 +153421,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4521054450733584502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -154273,6 +154687,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2595459664581160222
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -154515,7 +154931,7 @@ GameObject:
   - component: {fileID: 5435839355115938162}
   - component: {fileID: 3222121643723530740}
   - component: {fileID: 702229523208056819}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -154765,7 +155181,7 @@ GameObject:
   - component: {fileID: 2364978839072323382}
   - component: {fileID: 3549045347331034712}
   - component: {fileID: 2572941131358957076}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -155068,6 +155484,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3223092906509568044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -155286,7 +155704,7 @@ GameObject:
   - component: {fileID: 8091924567866032317}
   - component: {fileID: 6391288800528335790}
   - component: {fileID: 2767180242174394141}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -155732,6 +156150,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6466678621822032170
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -156008,7 +156428,7 @@ GameObject:
   - component: {fileID: 9160421249244612422}
   - component: {fileID: 730075325684179069}
   - component: {fileID: 227407442877587080}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}

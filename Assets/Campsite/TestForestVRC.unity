@@ -17887,7 +17887,7 @@ GameObject:
   - component: {fileID: 202675872}
   - component: {fileID: 202675874}
   - component: {fileID: 202675873}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22928,7 +22928,7 @@ GameObject:
   - component: {fileID: 260761247}
   - component: {fileID: 260761249}
   - component: {fileID: 260761248}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -80718,7 +80718,7 @@ GameObject:
   - component: {fileID: 555093551}
   - component: {fileID: 555093553}
   - component: {fileID: 555093552}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -114853,7 +114853,7 @@ GameObject:
   - component: {fileID: 811404801}
   - component: {fileID: 811404800}
   - component: {fileID: 811404799}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -298519,7 +298519,7 @@ GameObject:
   - component: {fileID: 1208060657}
   - component: {fileID: 1208060656}
   - component: {fileID: 1208060655}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -311074,7 +311074,7 @@ GameObject:
   - component: {fileID: 1371130073}
   - component: {fileID: 1371130075}
   - component: {fileID: 1371130074}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -321143,7 +321143,7 @@ GameObject:
   - component: {fileID: 1485162161}
   - component: {fileID: 1485162160}
   - component: {fileID: 1485162159}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -340469,7 +340469,7 @@ GameObject:
   - component: {fileID: 1697296125}
   - component: {fileID: 1697296127}
   - component: {fileID: 1697296126}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -358306,7 +358306,7 @@ GameObject:
   - component: {fileID: 1888379790}
   - component: {fileID: 1888379788}
   - component: {fileID: 1888379789}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: ItemChunk_25
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -369893,7 +369893,7 @@ GameObject:
   - component: {fileID: 2039681758}
   - component: {fileID: 2039681757}
   - component: {fileID: 2039681756}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -384361,7 +384361,7 @@ GameObject:
   - component: {fileID: 1314665373127434220}
   - component: {fileID: 2502647836464099849}
   - component: {fileID: 2686806997006066396}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: fork
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -387349,7 +387349,7 @@ GameObject:
   - component: {fileID: 6303288818036571027}
   - component: {fileID: 1769953710958749072}
   - component: {fileID: 253528057500474864}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: kitchen_knife
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -390031,7 +390031,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4806639340363721046}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: spot_Tomatoes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -395659,7 +395659,7 @@ GameObject:
   - component: {fileID: 2211926523628944166}
   - component: {fileID: 9044884172702548778}
   - component: {fileID: 6932764717490618928}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -402583,7 +402583,7 @@ GameObject:
   - component: {fileID: 1789221546159987913}
   - component: {fileID: 6220905155058790653}
   - component: {fileID: 4050688500259986301}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: fork
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -403022,7 +403022,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8970124427877519035}
   - component: {fileID: 5582055459887741841}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Tent_14
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -403166,7 +403166,7 @@ GameObject:
   - component: {fileID: 3608437235911270851}
   - component: {fileID: 5900455435864447721}
   - component: {fileID: 882695824788905932}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -404275,7 +404275,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5475345828317149211}
   - component: {fileID: 1306260161985145492}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Tent_04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -409442,7 +409442,7 @@ GameObject:
   - component: {fileID: 3682415871815326765}
   - component: {fileID: 2398178037229663957}
   - component: {fileID: 4506330757955663718}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: kitchen_knife
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -410112,7 +410112,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 988529746243084247}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: FirewoodSpots
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -410361,7 +410361,7 @@ GameObject:
   - component: {fileID: 8383210398906634848}
   - component: {fileID: 346186640171878189}
   - component: {fileID: 6093745494417471489}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -411619,7 +411619,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8243235372003603022}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: staff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -414033,7 +414033,7 @@ GameObject:
   - component: {fileID: 5403406935220273160}
   - component: {fileID: 1127827230868806348}
   - component: {fileID: 7161762687663428800}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: wooden_cutting_board
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -414060,7 +414060,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7112232620843179246}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Outhouse
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -415009,7 +415009,7 @@ GameObject:
   - component: {fileID: 4639705850154161729}
   - component: {fileID: 3204208011916226000}
   - component: {fileID: 6069966263409422173}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Object_10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -422331,7 +422331,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8203425247146971996}
   - component: {fileID: 4093195275911715825}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Tent_09
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -424288,7 +424288,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 372786411209353872}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -425045,7 +425045,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8020375873521559871}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: tip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -427154,7 +427154,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3058940051782188562}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: spot_Lettuce
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -431685,7 +431685,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4158868692435383661}
   - component: {fileID: 8706811473720928485}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: ChopAudio
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -432615,7 +432615,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3048313168280205433}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: BladeTip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -433685,7 +433685,7 @@ GameObject:
   - component: {fileID: 1253161707869029815}
   - component: {fileID: 1693450987571188086}
   - component: {fileID: 527813727012723445}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -433794,7 +433794,7 @@ GameObject:
   - component: {fileID: 6639001350333105675}
   - component: {fileID: 1563253475966537522}
   - component: {fileID: 1659139213508061563}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: wooden_cutting_board
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -434437,7 +434437,7 @@ GameObject:
   - component: {fileID: 3916986150513497887}
   - component: {fileID: 4493112848409020794}
   - component: {fileID: 3469150801461598958}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -434562,7 +434562,7 @@ GameObject:
   - component: {fileID: 4564985349139036724}
   - component: {fileID: 8083489481228095025}
   - component: {fileID: 6152429012074061256}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -447087,7 +447087,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3140481156421123715}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: spot_CookingPot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -448198,7 +448198,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1165473827540458754}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: spot_PoolNoodles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -453889,7 +453889,7 @@ GameObject:
   - component: {fileID: 8545397877599480151}
   - component: {fileID: 2121479664758623815}
   - component: {fileID: 5497358433681577916}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Main_Exterior3_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -455700,7 +455700,7 @@ GameObject:
   - component: {fileID: 6384801463472540209}
   - component: {fileID: 8975695151382121996}
   - component: {fileID: 935873177403755330}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -457312,7 +457312,7 @@ GameObject:
   - component: {fileID: 8721506123914860535}
   - component: {fileID: 3623151931045504121}
   - component: {fileID: 7903661630368352975}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: go
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -461299,7 +461299,7 @@ GameObject:
   - component: {fileID: 8655136157883967196}
   - component: {fileID: 7064989857256331357}
   - component: {fileID: 1621787205316696584}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: fork
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -464215,7 +464215,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5861465296096053337}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: spot_Corn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -467462,7 +467462,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8271593411781262031}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: tip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -471815,7 +471815,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7235983455595943082}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: spot_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -475842,7 +475842,7 @@ GameObject:
   - component: {fileID: 1779348232984230786}
   - component: {fileID: 8108214797709189946}
   - component: {fileID: 8138025701484319401}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: kitchen_knife
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -478739,7 +478739,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 620703383196002097}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: spot_InnerTubes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -478851,7 +478851,7 @@ GameObject:
   - component: {fileID: 2950643059499212457}
   - component: {fileID: 86982002441489865}
   - component: {fileID: 8913728280359729713}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: wooden_cutting_board
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -481143,7 +481143,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3108357103808934309}
   - component: {fileID: 7482764383108982765}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Flashlights
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -490237,7 +490237,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5088204565047242256}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: MaintenanceShed
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505871,7 +505871,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4620274948740014472}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: R6Furnishings
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -511516,7 +511516,7 @@ GameObject:
   - component: {fileID: 1976660144921795205}
   - component: {fileID: 9135574223723528735}
   - component: {fileID: 2270329826610973673}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: fork
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -512024,7 +512024,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4713461650411447798}
   - component: {fileID: 5718523165822784277}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Knife
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -514350,7 +514350,7 @@ GameObject:
   - component: {fileID: 3921124389053936740}
   - component: {fileID: 4035278325239564860}
   - component: {fileID: 8283532896985662586}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -516363,7 +516363,7 @@ GameObject:
   - component: {fileID: 1134806013824416549}
   - component: {fileID: 4220882034852973407}
   - component: {fileID: 4667536545154794898}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: DoorHingeP1_Tex2_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -524159,7 +524159,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3868717576596937536}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: tip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -527234,7 +527234,7 @@ GameObject:
   - component: {fileID: 8883044795667702524}
   - component: {fileID: 3319862047169826919}
   - component: {fileID: 6687431149719386185}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: kitchen_knife
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -527932,7 +527932,7 @@ GameObject:
   - component: {fileID: 867768487067474810}
   - component: {fileID: 2061730126991034235}
   - component: {fileID: 3212712484024746266}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Spawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -528261,7 +528261,7 @@ GameObject:
   - component: {fileID: 6722929158273250995}
   - component: {fileID: 1375235816297879639}
   - component: {fileID: 2904199313818714091}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: wooden_cutting_board
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -528479,7 +528479,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3588671555809327974}
   - component: {fileID: 3101196831875453647}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: ChopAudio
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -529445,7 +529445,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1781954301212221999}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: logs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -531033,7 +531033,7 @@ GameObject:
   - component: {fileID: 3418086514469007403}
   - component: {fileID: 2490213441976518905}
   - component: {fileID: 846751037612447730}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -532428,7 +532428,7 @@ GameObject:
   - component: {fileID: 241623554216408620}
   - component: {fileID: 5932517741491088140}
   - component: {fileID: 3844232129594244236}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -534796,7 +534796,7 @@ GameObject:
   - component: {fileID: 3637788405763645071}
   - component: {fileID: 8348325243671563014}
   - component: {fileID: 5605671410521781024}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: th_wood
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -534884,7 +534884,7 @@ GameObject:
   - component: {fileID: 3506463586251582579}
   - component: {fileID: 8723108604924648251}
   - component: {fileID: 469240212480089207}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: kitchen_knife
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -536946,7 +536946,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4714912373857063394}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: tip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -539774,7 +539774,7 @@ GameObject:
   - component: {fileID: 4883014976711609869}
   - component: {fileID: 5539328421005559580}
   - component: {fileID: 2896860500258422007}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: fork
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -542369,7 +542369,7 @@ GameObject:
   - component: {fileID: 4476445930987452923}
   - component: {fileID: 656110939600223766}
   - component: {fileID: 8841629779886034912}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -544504,7 +544504,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2703479643848391209}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: tip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -544574,7 +544574,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3345503041700562779}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: RangerCabin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -549378,7 +549378,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 433336711837798211}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: spot_Skillet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -549415,7 +549415,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9024303564284361423}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: BladeTip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -580162,7 +580162,7 @@ GameObject:
   - component: {fileID: 8822495441424574199}
   - component: {fileID: 8885240585537530181}
   - component: {fileID: 9071226496476737656}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: sub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -581702,7 +581702,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7328142849670520491}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: spot_Eggs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -584615,7 +584615,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8402930799279243209}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: tip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -585967,7 +585967,7 @@ GameObject:
   - component: {fileID: 1013120586481339150}
   - component: {fileID: 2823058522567175531}
   - component: {fileID: 5886968040992408323}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Door_Tex2_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -598463,7 +598463,7 @@ GameObject:
   - component: {fileID: 7088591725317433910}
   - component: {fileID: 3506592635905239614}
   - component: {fileID: 3804372256809812672}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: fork
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -599250,7 +599250,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5257830567707419576}
   - component: {fileID: 703377812566349574}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: ChopAudio
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -601034,7 +601034,7 @@ GameObject:
   - component: {fileID: 1670832292152594122}
   - component: {fileID: 2745049612159201570}
   - component: {fileID: 4572192809733888388}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -602446,7 +602446,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1741802712604654752}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: BladeTip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -606284,7 +606284,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1727189997925698787}
   - component: {fileID: 4812997146962888076}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: CuttingBoard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -625127,7 +625127,7 @@ GameObject:
   - component: {fileID: 2936509628573435759}
   - component: {fileID: 1227049574774134593}
   - component: {fileID: 4506213268484734602}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: kitchen_knife
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -625824,7 +625824,7 @@ GameObject:
   - component: {fileID: 2856476816916599662}
   - component: {fileID: 3620963455606777866}
   - component: {fileID: 6486439010689938296}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: kitchen_knife
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -628642,7 +628642,7 @@ GameObject:
   - component: {fileID: 851523080805274459}
   - component: {fileID: 8976644830176155723}
   - component: {fileID: 6784359993732070254}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -628889,7 +628889,7 @@ GameObject:
   - component: {fileID: 7006418986406929459}
   - component: {fileID: 2959046185913108061}
   - component: {fileID: 8538419416053697572}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: lip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -629062,7 +629062,7 @@ GameObject:
   - component: {fileID: 750001703900096239}
   - component: {fileID: 7626635703531073438}
   - component: {fileID: 9188113819252383253}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: status
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -629303,7 +629303,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7009768121489330480}
   - component: {fileID: 1499585113952486939}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: ChopAudio
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -630126,7 +630126,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1265753521021081931}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -630904,7 +630904,7 @@ GameObject:
   - component: {fileID: 457412307272034977}
   - component: {fileID: 7245452022080736192}
   - component: {fileID: 5470593848377826236}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -634600,7 +634600,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7259543442852694865}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: BladeTip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -636168,7 +636168,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7873576709057408317}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: spot_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -636290,7 +636290,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1262991508083647181}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: spot_RedTent
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -636892,7 +636892,7 @@ GameObject:
   - component: {fileID: 8595641226682669676}
   - component: {fileID: 7995834934761844756}
   - component: {fileID: 604684574840949981}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Main_Glass_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -638544,7 +638544,7 @@ GameObject:
   - component: {fileID: 5038029082552611937}
   - component: {fileID: 2508611561240719894}
   - component: {fileID: 2169512703595210195}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -638598,7 +638598,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3686392880299675498}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: spot_FireRocks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -639140,7 +639140,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9163735588871910063}
   - component: {fileID: 7538984741744918922}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: FireSteel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -646655,7 +646655,7 @@ GameObject:
   - component: {fileID: 3574282047366239112}
   - component: {fileID: 2053219557382639116}
   - component: {fileID: 2427412451407866161}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: wooden_cutting_board
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -646985,7 +646985,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1001395431906244180}
   - component: {fileID: 1526354405735578993}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Tent_10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -648451,7 +648451,7 @@ GameObject:
   - component: {fileID: 1404963178381058675}
   - component: {fileID: 5185205062323471986}
   - component: {fileID: 1437814377832558884}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -650252,7 +650252,7 @@ GameObject:
   - component: {fileID: 2890059544415589005}
   - component: {fileID: 7483147983307515448}
   - component: {fileID: 3377334761813868371}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: bookshelf
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -651455,7 +651455,7 @@ GameObject:
   - component: {fileID: 8960514948928666920}
   - component: {fileID: 4065201105160525166}
   - component: {fileID: 1153240634309691958}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -652292,7 +652292,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6755257719564585232}
   - component: {fileID: 7805968287579000501}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Tent_17
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -652952,7 +652952,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3820446045168816621}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: tip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -653632,7 +653632,7 @@ GameObject:
   - component: {fileID: 1634936183611130971}
   - component: {fileID: 4898202727695816504}
   - component: {fileID: 1976365528313613580}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: wooden_cutting_board
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -655042,7 +655042,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8366188070260266808}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -655702,7 +655702,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6318781992212113015}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -655807,7 +655807,7 @@ GameObject:
   - component: {fileID: 6430153227520801831}
   - component: {fileID: 667315762776277777}
   - component: {fileID: 6813686876152167469}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -656444,7 +656444,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6017151662236811383}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: spot_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -661640,7 +661640,7 @@ GameObject:
   - component: {fileID: 826594797337183980}
   - component: {fileID: 3274845828961881526}
   - component: {fileID: 3437885853752961176}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: wooden_cutting_board
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -667007,7 +667007,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7899921537905829718}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: spot_Knife
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -668848,7 +668848,7 @@ GameObject:
   m_Component:
   - component: {fileID: 987979759415118227}
   - component: {fileID: 2859322017539997293}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Tent_15
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -671879,7 +671879,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3442044161597396988}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: logs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -675330,7 +675330,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2177395574084739978}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: spot_KitchenRoll
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -677758,7 +677758,7 @@ GameObject:
   - component: {fileID: 4714714592917461668}
   - component: {fileID: 5468239546281741187}
   - component: {fileID: 6878079409020197035}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -677787,7 +677787,7 @@ GameObject:
   - component: {fileID: 8078452727074376306}
   - component: {fileID: 6020891128901120380}
   - component: {fileID: 2476374557263794165}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: fork
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -678026,7 +678026,7 @@ GameObject:
   - component: {fileID: 672562542100488273}
   - component: {fileID: 3283966570879538978}
   - component: {fileID: 1583518541660794322}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Object_14
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -744034,7 +744034,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2544927343741607848}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: BuildingsKit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -744160,7 +744160,7 @@ GameObject:
   - component: {fileID: 494047176121669036}
   - component: {fileID: 3074328306621990713}
   - component: {fileID: 7512308827749761694}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -750447,7 +750447,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8150317048367953120}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: BladeTip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -753889,7 +753889,7 @@ GameObject:
   - component: {fileID: 8174418091967677581}
   - component: {fileID: 8118518851985195259}
   - component: {fileID: 8162873704853014582}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -755595,7 +755595,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 987055940995209748}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -759836,7 +759836,7 @@ GameObject:
   - component: {fileID: 6116589993966473894}
   - component: {fileID: 7470345226732286219}
   - component: {fileID: 5082944467704969031}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -770085,7 +770085,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 121195453059493711}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: spot_Bucket
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -775059,7 +775059,7 @@ GameObject:
   - component: {fileID: 7116593681884047212}
   - component: {fileID: 3609935103086632582}
   - component: {fileID: 4217063247363314953}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: kitchen_knife
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -777312,7 +777312,7 @@ GameObject:
   - component: {fileID: 6924501684847943716}
   - component: {fileID: 5447154614857650657}
   - component: {fileID: 7907217154537634678}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: DoorHingeP3_Tex2_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -779217,7 +779217,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5746072787751461293}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: spot_GreenTent
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -779520,7 +779520,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2648406286556366152}
   - component: {fileID: 5318632648514401585}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: FireRocks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -780870,7 +780870,7 @@ GameObject:
   - component: {fileID: 461467110594011623}
   - component: {fileID: 181668510353091347}
   - component: {fileID: 6323963224866282070}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -787509,7 +787509,7 @@ GameObject:
   - component: {fileID: 1889010360374754869}
   - component: {fileID: 6114119661190351302}
   - component: {fileID: 7910533639221418793}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -789105,7 +789105,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5932671574821300153}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: BladeTip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -789683,7 +789683,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1429631740646053529}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: BladeTip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
