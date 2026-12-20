@@ -54,14 +54,18 @@ public class CookFork : UdonSharpBehaviour
         if (f != null) Spear(f);
     }
 
+    CookFood[] kFoods;
     CookFood FoodAt(float pad)
     {
         if (kitchen == null || kitchen.live == null || tip == null) return null;
         Vector3 p = tip.position;
         CookFood best = null; float bd = 1e9f;
-        for (int j = 0; j < kitchen.liveN; j++)
+        // 12-19: kitchen.foods read once (each read of another script's object array costs time per element: 747 here)
+        if (kFoods == null) kFoods = kitchen.foods;
+        CookFood[] foods = kFoods; int[] live = kitchen.live; int ln = kitchen.liveN;
+        for (int j = 0; j < ln; j++)
         {
-            CookFood f = kitchen.foods[kitchen.live[j]];
+            CookFood f = foods[live[j]];
             if (f == null || !f.Touches(p, pad)) continue;
             if (f.isBase && kitchen.HasRiders(f)) continue;
             float d = (f.Middle() - p).sqrMagnitude;

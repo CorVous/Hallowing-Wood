@@ -113,19 +113,29 @@ public class HeldGhost : UdonSharpBehaviour
     }
 
     // ---- watchdog -----------------------------------------------------------------------------------------------------
+    // 12-19: the watcher keeps, per item, where it last lay fine. An item still lying exactly there is skipped here with
+    // one position read, instead of a call into its own script (the call alone cost about 10 microseconds an item,
+    // every frame, for thousands of resting items).
+    // (No Transform[] made here: an object array created at run time cost 1.4 ms on every use, measured.)
+    Vector3[] wPos; bool[] wOk;
     public void _WatchTick()
     {
         int n = all.Length;
+        if (wOk == null) { wPos = new Vector3[n]; wOk = new bool[n]; }
         for (int k = 0; k < perFrame && k < n; k++)
         {
             at++; if (at >= n) at = 0;
             HeldGhost g = all[at];
-            if (g != null && g.gameObject.activeInHierarchy) g._Watch();
+            if (g == null) continue;
+            if (wOk[at] && g.transform.position == wPos[at]) continue;
+            if (!g.gameObject.activeInHierarchy) continue;
+            g._Watch();
+            wOk[at] = g.okHere; wPos[at] = g.okPos;
         }
         SendCustomEventDelayedFrames(nameof(_WatchTick), 1);
     }
 
-    bool okHere; Vector3 okPos;
+    [HideInInspector] public bool okHere; [HideInInspector] public Vector3 okPos;
     public void _Watch()
     {
         Init();

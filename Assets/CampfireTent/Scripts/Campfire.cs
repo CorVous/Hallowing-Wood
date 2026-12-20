@@ -104,6 +104,13 @@ public class Campfire : UdonSharpBehaviour
     }
 
     // 1 right at the fire, falling to 0 at about three radii; for the cooking system
+    // 12-19: reading another script's array of objects costs time for every element in it (Udon checks each one), and
+    // the manager's fuel arrays hold every stick and log in the world. They never change, so each fire fetches them once.
+    Transform[] mFuel; Renderer[] mRend; FireTinder[] mTinder;
+    Transform[] MF() { if (mFuel == null) mFuel = manager.fuel; return mFuel; }
+    Renderer[] MR() { if (mRend == null) mRend = manager.fuelRend; return mRend; }
+    FireTinder[] MT() { if (mTinder == null) mTinder = manager.fuelTinder; return mTinder; }
+
     public float HeatAt(Vector3 p)
     {
         if (!lit) return 0f;
@@ -124,7 +131,7 @@ public class Campfire : UdonSharpBehaviour
         if (s < 0) return false;
         bIdx[s] = i; bLeft[s] = manager.BurnTime(manager.fuelKind[i]);
         manager.burnFire[i] = index; shown[s] = i;
-        Bounds b = manager.fuelRend[i].bounds;
+        Bounds b = MR()[i].bounds;
         bC[s] = b.center; bE[s] = Mathf.Max(b.extents.x, b.extents.z);
         return true;
     }
@@ -137,7 +144,7 @@ public class Campfire : UdonSharpBehaviour
         Init(); Own();
         if (!lit)
         {
-            Vector3 p = manager.fuel[i].position;
+            Vector3 p = MF()[i].position;
             RaycastHit hit;
             if (Physics.Raycast(p + Vector3.up * 0.3f, Vector3.down, out hit, 1.5f, manager.coverMask, QueryTriggerInteraction.Ignore)) p = hit.point;
             // relit on its own old ash bed: the ash carries on growing; anywhere else this site's old ash is gone
@@ -210,7 +217,7 @@ public class Campfire : UdonSharpBehaviour
             int i = bIdx[s];
             if (i < 0) continue;
             int k = manager.fuelKind[i];
-            Vector3 fp = manager.fuel[i].position;
+            Vector3 fp = MF()[i].position;
             if (!manager.Live(i) || ZoneOut(fp) > 0.5f || Mathf.Abs(fp.y - pos.y) > 1f) { Release(s); continue; }   // taken out of the fire
             bLeft[s] -= dt * (ringed ? 0.75f : 1f);
             if (bLeft[s] <= 0f)
@@ -221,7 +228,7 @@ public class Campfire : UdonSharpBehaviour
                 Debug.Log("[Fire] fire " + index + " burnt up kind " + k);
                 continue;
             }
-            Bounds b = manager.fuelRend[i].bounds;
+            Bounds b = MR()[i].bounds;
             bC[s] = b.center; bE[s] = Mathf.Max(b.extents.x, b.extents.z);
             target += manager.Power(k); n++;
             if (k >= 4 && k <= 6) coals = Mathf.Min(1f, coals + dt / 240f);   // burning logs build a coal bed
@@ -245,7 +252,7 @@ public class Campfire : UdonSharpBehaviour
 
         // what else can catch now? (a slice of the fuel list each time; every piece about once a second)
         // (the manager's arrays fetched once: reading another behaviour's field costs far more than a local array read)
-        Transform[] fuel = manager.fuel; int[] bf = manager.burnFire; int[] kinds = manager.fuelKind; Renderer[] rends = manager.fuelRend;
+        Transform[] fuel = MF(); int[] bf = manager.burnFire; int[] kinds = manager.fuelKind; Renderer[] rends = MR();
         int total = fuel.Length;
         for (int c = 0; c < 80 && total > 0; c++)
         {
@@ -383,7 +390,7 @@ public class Campfire : UdonSharpBehaviour
             float prog = Mathf.Clamp01(1f - bLeft[s] / Mathf.Max(1f, manager.BurnTime(manager.fuelKind[i])));
             // embers come up over the first part of a burn, brighter on a hotter fire (the shader makes them breathe)
             float ember = Mathf.Clamp01(prog * 5f) * Mathf.Clamp(0.4f + h0 / 70f, 0.4f, 1f);
-            if (manager.fuelTinder[i] != null)
+            if (MT()[i] != null)
             {
                 // tinder blackens through its burn and shrinks a little at the end
                 manager.SetBurn(i, Mathf.Clamp01(0.15f + prog * 1.05f), ember);

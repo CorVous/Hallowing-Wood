@@ -409,6 +409,8 @@ public class FireManager : UdonSharpBehaviour
         for (int s = 0; s < 2; s++)
         {
             int i = wetAt; wetAt = (wetAt + 1) % n;
+            // 12-19: a dry piece can only change when rain can wet it; otherwise every branch below leaves it at 0
+            if (wet[i] == 0 && (!rainWetsFuel || rain <= 0.05f)) continue;
             if (!Live(i)) continue;
             float w = wet[i] / 255f, d;
             Vector3 p = fuel[i].position;

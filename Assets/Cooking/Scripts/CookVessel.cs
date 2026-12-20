@@ -28,6 +28,7 @@ public class CookVessel : UdonSharpBehaviour
     public ParticleSystem steam, smoke;
     public float steamRate = 14f, smokeRate = 8f;
     float sizzleT, sizzleTarget, steamTarget, smokeTarget, steamNow, smokeNow;
+    CookFood[] kFoods;
 
     [Header("Ramen")]
     public GameObject ramenShow;        // the broth and noodles in a cup or a bowl
@@ -226,18 +227,32 @@ public class CookVessel : UdonSharpBehaviour
         if (sizzleT <= 0f)
         {
             sizzleT = 0.25f;
-            if (kitchen == null || kitchen.foods == null) return;
-            int idx = MyIdx(); bool food = false; float burnt = 0f;
-            int nf = kitchen.foods.Length;
-            int[] live = kitchen.live; int ln = kitchen.liveN;
-            // heat first: off the heat every target below is zero, so the foods are not looked through
+            if (kitchen == null) return;
+            // 12-19: off the heat there is nothing to look through, so the food list is not touched at all
+            if (!kitchen.anyHeat && !(holdsWater && water > 0))
+            {
+                sizzleTarget = 0f; steamTarget = 0f; smokeTarget = 0f;
+                if (quiet) return;
+            }
+            // 12-19: reading another script's array of objects costs time for every element in it (Udon checks each one),
+            // and kitchen.foods holds 747: three reads here were 0.8 ms per look, and one more per food in the loop.
+            // The array itself never changes, so it is fetched once.
+            // heat first: off the heat every target below is zero, so the foods are not looked through (or fetched)
             float h = kitchen.anyHeat ? kitchen.HeatAt(transform.position) : 0f;
-            if (h <= 0f) ln = 0;
+            int idx = MyIdx(); bool food = false; float burnt = 0f;
+            CookFood[] foods = null; int nf = 0; int[] live = null; int ln = 0;
+            if (h > 0f)
+            {
+                if (kFoods == null) kFoods = kitchen.foods;
+                foods = kFoods;
+                if (foods == null) return;
+                nf = foods.Length; live = kitchen.live; ln = kitchen.liveN;
+            }
             for (int j = 0; j < ln; j++)
             {
-                CookFood f = kitchen.foods[live[j]];
+                CookFood f = foods[live[j]];
                 if (f == null || !f.alive) continue;
-                bool inIt = f.vesselIdx == idx || (f.baseIdx >= 0 && f.baseIdx < nf && kitchen.foods[f.baseIdx] != null && kitchen.foods[f.baseIdx].vesselIdx == idx);
+                bool inIt = f.vesselIdx == idx || (f.baseIdx >= 0 && f.baseIdx < nf && foods[f.baseIdx] != null && foods[f.baseIdx].vesselIdx == idx);
                 if (!inIt) continue;
                 food = true; burnt = Mathf.Max(burnt, f.cook);
             }

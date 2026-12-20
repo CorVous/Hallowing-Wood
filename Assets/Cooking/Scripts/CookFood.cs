@@ -74,11 +74,16 @@ public class CookFood : UdonSharpBehaviour
     // index in kitchen.foods, prefilled by an editor patch so a world load does not search for it
     public int kitchenIdx = -1;
     int myIdx = -2;
+    // 12-19: reading another script's array of objects costs time for every element in it (Udon checks each one);
+    // the kitchen's two arrays never change, so each food fetches them once
+    CookVessel[] kVessels; CookFood[] kFoods;
+    CookVessel[] KV() { if (kVessels == null) kVessels = kitchen.vessels; return kVessels; }
+    CookFood[] KF() { if (kFoods == null) kFoods = kitchen.foods; return kFoods; }
     public int MyIdx()
     {
         if (myIdx != -2) return myIdx;
         if (kitchen == null) return -1;
-        if (kitchenIdx >= 0 && kitchenIdx < kitchen.foods.Length && kitchen.foods[kitchenIdx] == this) myIdx = kitchenIdx;
+        if (kitchenIdx >= 0 && kitchenIdx < KF().Length && KF()[kitchenIdx] == this) myIdx = kitchenIdx;
         else myIdx = kitchen.IndexOfFood(this);
         return myIdx;
     }
@@ -133,13 +138,13 @@ public class CookFood : UdonSharpBehaviour
         if (vesselIdx != fvIdx)
         {
             fvIdx = vesselIdx;
-            fv = (kitchen != null && vesselIdx >= 0 && vesselIdx < kitchen.vessels.Length) ? kitchen.vessels[vesselIdx] : null;
+            fv = (kitchen != null && vesselIdx >= 0 && vesselIdx < KV().Length) ? KV()[vesselIdx] : null;
             fvOk = fv != null;
         }
         if (baseIdx != fbIdx)
         {
             fbIdx = baseIdx;
-            fb = (kitchen != null && baseIdx >= 0 && baseIdx < kitchen.foods.Length) ? kitchen.foods[baseIdx] : null;
+            fb = (kitchen != null && baseIdx >= 0 && baseIdx < KF().Length) ? KF()[baseIdx] : null;
             fbOk = fb != null;
         }
     }
@@ -212,13 +217,13 @@ public class CookFood : UdonSharpBehaviour
     // the same frame, whatever order the behaviours run in)
     public Vector3 PosNow()
     {
-        if (vesselIdx >= 0 && vesselIdx < kitchen.vessels.Length && kitchen.vessels[vesselIdx] != null) return kitchen.vessels[vesselIdx].transform.TransformPoint(localPos);
+        if (vesselIdx >= 0 && vesselIdx < KV().Length && KV()[vesselIdx] != null) return KV()[vesselIdx].transform.TransformPoint(localPos);
         return transform.position;
     }
 
     public Quaternion RotNow()
     {
-        if (vesselIdx >= 0 && vesselIdx < kitchen.vessels.Length && kitchen.vessels[vesselIdx] != null) return kitchen.vessels[vesselIdx].transform.rotation * localRot;
+        if (vesselIdx >= 0 && vesselIdx < KV().Length && KV()[vesselIdx] != null) return KV()[vesselIdx].transform.rotation * localRot;
         return transform.rotation;
     }
 
@@ -355,14 +360,14 @@ public class CookFood : UdonSharpBehaviour
         float rate = 0f;
         if (vesselIdx >= 0)
         {
-            CookVessel v = vesselIdx < kitchen.vessels.Length ? kitchen.vessels[vesselIdx] : null;
+            CookVessel v = vesselIdx < KV().Length ? KV()[vesselIdx] : null;
             if (v != null && v.kind == 0) { rate = 0.075f * kitchen.HeatAt(v.transform.position); hMul = 0.7f; }
         }
         else if (baseIdx >= 0)
         {
             // on a slice of bread in the pan: a little less heat than the bread itself
-            CookFood b = baseIdx < kitchen.foods.Length ? kitchen.foods[baseIdx] : null;
-            if (b != null && b.vesselIdx >= 0 && b.vesselIdx < kitchen.vessels.Length && kitchen.vessels[b.vesselIdx] != null && kitchen.vessels[b.vesselIdx].kind == 0) { rate = 0.045f * kitchen.HeatAt(b.transform.position); hMul = 0.6f; }
+            CookFood b = baseIdx < KF().Length ? KF()[baseIdx] : null;
+            if (b != null && b.vesselIdx >= 0 && b.vesselIdx < KV().Length && KV()[b.vesselIdx] != null && KV()[b.vesselIdx].kind == 0) { rate = 0.045f * kitchen.HeatAt(b.transform.position); hMul = 0.6f; }
         }
         else if (kitchen.OnCoals(transform.position))
         {
@@ -422,9 +427,9 @@ public class CookFood : UdonSharpBehaviour
         if (sauceRoot != null && (sauce != shownSauce || (sauce != 0 && (form != sauceForm || sauceLay != sauceLayShown || Mathf.Abs(cook - sauceCook) > 0.04f)))) DrawSauce();
     }
 
-    bool SpreadIn(int vi) { return vi >= 0 && vi < kitchen.vessels.Length && kitchen.vessels[vi] != null && spreadForm[form] && kitchen.vessels[vi].kind != 3; }
+    bool SpreadIn(int vi) { return vi >= 0 && vi < KV().Length && KV()[vi] != null && spreadForm[form] && KV()[vi].kind != 3; }
 
-    bool SpreadOnBase() { return vesselIdx < 0 && baseIdx >= 0 && baseIdx < kitchen.foods.Length && kitchen.foods[baseIdx] != null && spreadForm[form]; }
+    bool SpreadOnBase() { return vesselIdx < 0 && baseIdx >= 0 && baseIdx < KF().Length && KF()[baseIdx] != null && spreadForm[form]; }
 
     // spread forms fan out over a bowl, pan, plate or bread slice (same pattern on every client, turned a little per
     // food so two foods' bits don't sit on each other); on the board or loose the pieces keep their cluster. The bits of
@@ -433,9 +438,9 @@ public class CookFood : UdonSharpBehaviour
     {
         laidVessel = vesselIdx; laidForm = form; laidBase = baseIdx;
         bool inDish = SpreadIn(vesselIdx), onBread = !inDish && SpreadOnBase();
-        float rad = inDish ? kitchen.vessels[vesselIdx].innerRadius * 0.8f : (onBread ? kitchen.foods[baseIdx].spreadRadius : 0f);
+        float rad = inDish ? KV()[vesselIdx].innerRadius * 0.8f : (onBread ? KF()[baseIdx].spreadRadius : 0f);
         // in a dish the bits follow its floor (a bowl curves up) and sit on top of a rice ball, not over the whole dish
-        CookVessel lv = inDish ? kitchen.vessels[vesselIdx] : null;
+        CookVessel lv = inDish ? KV()[vesselIdx] : null;
         float mid = 0f;
         if (lv != null)
         {
@@ -774,12 +779,12 @@ public class CookFood : UdonSharpBehaviour
     // re-seated where it lies after a cut (no hop up onto whatever lies next to it)
     void Reseat()
     {
-        if (vesselIdx >= 0 && vesselIdx < kitchen.vessels.Length && kitchen.vessels[vesselIdx] != null)
+        if (vesselIdx >= 0 && vesselIdx < KV().Length && KV()[vesselIdx] != null)
         {
-            CookVessel v = kitchen.vessels[vesselIdx]; vesselIdx = -1; transform.position = v.transform.TransformPoint(localPos);
+            CookVessel v = KV()[vesselIdx]; vesselIdx = -1; transform.position = v.transform.TransformPoint(localPos);
             noPile = true; AttachTo(v); noPile = false;
         }
-        else if (baseIdx >= 0 && baseIdx < kitchen.foods.Length && kitchen.foods[baseIdx] != null) { CookFood b = kitchen.foods[baseIdx]; baseIdx = -1; AttachToBase(b); }
+        else if (baseIdx >= 0 && baseIdx < KF().Length && KF()[baseIdx] != null) { CookFood b = KF()[baseIdx]; baseIdx = -1; AttachToBase(b); }
     }
 
     // out of a cup tipped over nothing: it falls
@@ -794,7 +799,7 @@ public class CookFood : UdonSharpBehaviour
     void Split()
     {
         Vector3 p0 = transform.position; Quaternion r0 = transform.rotation;
-        CookVessel v = (vesselIdx >= 0 && vesselIdx < kitchen.vessels.Length) ? kitchen.vessels[vesselIdx] : null;
+        CookVessel v = (vesselIdx >= 0 && vesselIdx < KV().Length) ? KV()[vesselIdx] : null;
         for (int k = 0; k < split.Length; k++)
         {
             CookFood s = split[k];
