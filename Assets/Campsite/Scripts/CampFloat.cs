@@ -81,9 +81,16 @@ public class CampFloat : UdonSharpBehaviour
         if (swim != null)
         {
             Vector3 c = Refresh();
-            if (near) next = 0.25f;
+            // 12-19: nobody within watchRange: its bob (1.5 cm) and drift (3 cm/s) cannot be seen, so the driver parks it
+            // asleep where it is, with no physics step and no pose going out, until someone comes near. Ten floats
+            // on the empty lake cost about 0.5 ms a frame for everyone.
+            bool was = watched;
+            watched = !near || !owner || Watched(c);
+            if (was != watched) TickSet();
+            if (near && owner && !held && !watched && rb != null && !rb.isKinematic && !rb.IsSleeping()) rb.Sleep();
+            if (near && watched) next = 0.25f;
             // a float on the water never comes to rest: the driver keeps its pose going out
-            if (near && owner && !held && sync != null) sync.Follow();
+            if (near && owner && !held && watched && sync != null) sync.Follow();
             if (riderLocal) { next = 0.25f; PlaceExit(c); }
         }
         SendCustomEventDelayedSeconds(nameof(_Tick), next);
@@ -116,7 +123,24 @@ public class CampFloat : UdonSharpBehaviour
     // ---- the owner's water physics -----------------------------------------------------------------------------------------
     // ItemFixedTick calls this only while the float is near the water and this client drives it (TickSet switches it)
     [HideInInspector] public ItemFixedTick fixedTick;
-    void TickSet() { if (fixedTick == null) return; bool want = near && owner && !held; if (fixedTick.enabled != want) fixedTick.enabled = want; }
+    void TickSet() { if (fixedTick == null) return; bool want = near && owner && !held && (watched || riderLocal); if (fixedTick.enabled != want) fixedTick.enabled = want; }
+
+    public float watchRange = 60f;
+    bool watched = true; VRCPlayerApi[] everyone;
+    bool Watched(Vector3 c)
+    {
+        if (held || occupied || riderLocal) return true;
+        if (everyone == null) everyone = new VRCPlayerApi[90];
+        int n = VRCPlayerApi.GetPlayerCount();
+        VRCPlayerApi.GetPlayers(everyone);
+        float r2 = watchRange * watchRange;
+        for (int i = 0; i < n && i < everyone.Length; i++)
+        {
+            VRCPlayerApi pl = everyone[i];
+            if (Utilities.IsValid(pl) && (pl.GetPosition() - c).sqrMagnitude < r2) return true;
+        }
+        return false;
+    }
     public void _FixedTick()
     {
         if (!near || held || !owner || rb == null || rb.isKinematic) return;
@@ -176,8 +200,8 @@ public class CampFloat : UdonSharpBehaviour
     }
 
     // ---- pickup / ownership ------------------------------------------------------------------------------------------------
-    public override void OnPickup() { held = true; TickSet(); }
-    public override void OnDrop() { Init(); held = false; Refresh(); }
+    public override void OnPickup() { held = true; watched = true; TickSet(); }
+    public override void OnDrop() { Init(); held = false; watched = true; Refresh(); }
     // ItemSync: the driver changed
     public void _ItemOwner()
     {

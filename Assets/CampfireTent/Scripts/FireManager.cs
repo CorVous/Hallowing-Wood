@@ -91,7 +91,7 @@ public class FireManager : UdonSharpBehaviour
         return true;
     }
 
-    void Start() { Init(); SendCustomEventDelayedSeconds(nameof(_HalfSecond), 0.5f); if (demo) _DemoFrame(); }
+    void Start() { Init(); SendCustomEventDelayedSeconds(nameof(_HalfSecond), 0.5f); SendCustomEventDelayedSeconds(nameof(_WetLoop), 0.1f); if (demo) _DemoFrame(); }
 
     public void Init()
     {
@@ -381,7 +381,6 @@ public class FireManager : UdonSharpBehaviour
         if (Networking.IsOwner(gameObject))
         {
             wetT += 0.5f; sendT += 0.5f;
-            if (wetT >= 1f) { wetT = 0f; WetTick(); }
             if (dirty && sendT >= 10f) { sendT = 0f; dirty = false; RequestSerialization(); }
         }
         LanternTick();
@@ -396,12 +395,18 @@ public class FireManager : UdonSharpBehaviour
 
     // 20 pieces a second: out in the rain a piece gets damp, under cover it dries slowly, by a fire it dries fast
     // (within 2.8 m: the camp woodpile beside the pit dries while the fire burns)
+    // 12-19: two pieces every 0.1 s instead of twenty in one go each second (that one call took 3.4 ms: a hitch a second)
+    public void _WetLoop()
+    {
+        SendCustomEventDelayedSeconds(nameof(_WetLoop), 0.1f);
+        if (ready && Networking.IsOwner(gameObject)) WetTick();
+    }
     void WetTick()
     {
         int n = fuel.Length;
         if (n == 0) return;
         float cycle = n / 20f;
-        for (int s = 0; s < 20; s++)
+        for (int s = 0; s < 2; s++)
         {
             int i = wetAt; wetAt = (wetAt + 1) % n;
             if (!Live(i)) continue;

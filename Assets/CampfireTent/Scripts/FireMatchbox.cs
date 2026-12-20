@@ -26,7 +26,10 @@ public class FireMatchbox : UdonSharpBehaviour
     public void _Count()
     {
         ShowLeft();
-        SendCustomEventDelayedSeconds(nameof(_Count), 0.4f);
+        // 12-19: only what the open box shows: from further than 25 m a slow look is enough
+        VRCPlayerApi me = Networking.LocalPlayer;
+        bool far = Utilities.IsValid(me) && (me.GetPosition() - transform.position).sqrMagnitude > 625f;
+        SendCustomEventDelayedSeconds(nameof(_Count), far ? 2f + Random.value * 0.5f : 0.4f);
     }
 
     void ShowLeft()

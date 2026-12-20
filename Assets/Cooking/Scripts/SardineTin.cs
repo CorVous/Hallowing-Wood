@@ -1,5 +1,6 @@
 using UdonSharp;
 using UnityEngine;
+using VRC.SDKBase;
 
 // A tin of sardines: Use while held peels the lid and spawns the hidden fish (CookFood.SpawnAt) in the tin.
 // The lid has no sync of its own: every client opens it once any of its fish is alive (late joiners too).
@@ -34,7 +35,14 @@ public class SardineTin : UdonSharpBehaviour
     public void _Poll()
     {
         if (open) return;
-        if (!AnyFishOut()) { SendCustomEventDelayedSeconds(nameof(_Poll), 0.3f); return; }
+        if (!AnyFishOut())
+        {
+            // 12-19: only the lid's look: from further than 25 m a slow look is enough
+            VRCPlayerApi me = Networking.LocalPlayer;
+            bool far = Utilities.IsValid(me) && (me.GetPosition() - transform.position).sqrMagnitude > 625f;
+            SendCustomEventDelayedSeconds(nameof(_Poll), far ? 2f + Random.value * 0.5f : 0.3f);
+            return;
+        }
         open = true; t = 0f; done = false;
         // opened by someone else: heard here too, but not for tins opened before we joined
         if (peelSound != null && Time.timeSinceLevelLoad > 20f) peelSound.Play();
