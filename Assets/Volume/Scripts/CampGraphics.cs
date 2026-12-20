@@ -60,7 +60,7 @@ public class CampGraphics : UdonSharpBehaviour
     public Text postText;
     public Color onColor = Color.green, offColor = Color.gray, onInk = Color.white, offInk = Color.white;
 
-    const float BalFoliage = 30f, BalTrees = 45f, BalItems = 20f, BalFar = 60f, PerfTrees = 60f;   // Performance: its plain fog (density 0.06) leaves under 3% at 60 m
+    const float BalFoliage = 30f, BalTrees = 45f, BalItems = 15f, BalFar = 60f, PerfTrees = 60f;   // Performance: its plain fog (density 0.06) leaves under 3% at 60 m
     int mode = Full; bool postOn = true, restored;
 
     void Start() { Apply(); }
