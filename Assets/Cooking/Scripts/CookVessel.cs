@@ -444,7 +444,7 @@ public class CookVessel : UdonSharpBehaviour
         {
             temp = 0f;
             bool fill = fireManager != null && held && fireManager.InWater(transform.position);
-            if (!fill && buckets != null)
+            if (!fill && buckets != null && (kitchen == null || kitchen.AnyPouring(buckets)))
                 for (int i = 0; i < buckets.Length && !fill; i++)
                 {
                     FireBucket b = buckets[i];

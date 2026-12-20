@@ -125,11 +125,16 @@ public class HeldGhost : UdonSharpBehaviour
         SendCustomEventDelayedFrames(nameof(_WatchTick), 1);
     }
 
+    bool okHere; Vector3 okPos;
     public void _Watch()
     {
         Init();
         if (pickup != null && pickup.IsHeld) return;
         if (isync != null ? !isync.Mine() : !Networking.IsOwner(gameObject)) return;
+        // 12-19: lying exactly where it was last found fine: nothing to measure again
+        Vector3 wp = transform.position;
+        if (okHere && wp == okPos) return;
+        okHere = false;
         if (!Measure(solid)) return;
         // the terrain height only changes when it moved sideways: one ray per half metre moved, none while it rests
         if (!haveTY || Mathf.Abs(mid.x - lastX) > 0.5f || Mathf.Abs(mid.z - lastZ) > 0.5f)
@@ -142,12 +147,13 @@ public class HeldGhost : UdonSharpBehaviour
         {
             // not fallen through, but maybe partly sunk (dragged in and left, or settled into the trail): only when it
             // rests, so a piece still tumbling is left to physics
-            if (lowY > lastTY - SunkPart) return;
             Rigidbody rb = GetComponent<Rigidbody>();
-            if (rb != null && !rb.isKinematic && !rb.IsSleeping()) return;
+            bool atRest = rb == null || rb.isKinematic || rb.IsSleeping();
+            if (lowY > lastTY - SunkPart) { okHere = atRest; okPos = wp; return; }
+            if (!atRest) return;
             // resting on something built (a cabin floor, a deck, a table, a rock) that is lower than the terrain there:
             // that is where it belongs
-            if (RestsOnBuilt()) return;
+            if (RestsOnBuilt()) { okHere = true; okPos = wp; return; }
             Settle(transform, solid, RestLift, true);
             return;
         }

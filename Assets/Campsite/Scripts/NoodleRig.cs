@@ -27,9 +27,72 @@ public class NoodleRig : UdonSharpBehaviour
         if (body == null) body = transform;
     }
 
-    void Start() { Init(); if (mode < 0) Set(0); Watch(); }
-    void OnEnable() { Init(); Watch(); }
-    void OnDisable() { watching = false; }
+    void Start() { Init(); if (mode < 0) Set(0); Watch(); Nap(); }
+    void OnEnable() { Init(); Watch(); Nap(); }
+    void OnDisable() { watching = false; napping = false; }
+
+    // 12-19: a noodle lying still is frozen. Its rest rig (a PhysBone, eleven bones and a skinned mesh) ran every frame for
+    // a shape that no longer changed: five resting noodles cost over 1 ms a frame. Still for stillSeconds: the settled
+    // shape is baked into `stillFilter`'s plain mesh, shown instead of the rig. Every 0.5 s: has it moved? Then the rig
+    // comes back, starting from the same settled bones.
+    public float stillSeconds = 2.5f;
+    public float farFreeze = 30f;
+    bool farFrozen;
+    public GameObject stillGo;             // "rig_still": a MeshFilter + MeshRenderer beside the rigs, same material
+    public MeshFilter stillFilter;
+    SkinnedMeshRenderer restSkin; Mesh stillMesh;
+    bool napping, frozen; float napDue, stillSince; Vector3 napP; Quaternion napQ = Quaternion.identity;
+    void Nap()
+    {
+        if (napping || !gameObject.activeInHierarchy) return;
+        stillSince = Time.time; napP = transform.position; napQ = transform.rotation;
+        NapLater();
+    }
+    void NapLater()
+    {
+        napping = true; napDue = Time.time + 0.5f;
+        SendCustomEventDelayedSeconds(nameof(_Nap), 0.5f);
+    }
+    public void _Nap()
+    {
+        if (Time.time + 0.05f < napDue) return;   // an older check left over from before a disable
+        napping = false;
+        if (!gameObject.activeInHierarchy) return;
+        if (stillGo != null && stillFilter != null && rigRest != null)
+        {
+            Vector3 p = transform.position; Quaternion q = transform.rotation;
+            bool movedNow = mode != 0 || (p - napP).sqrMagnitude > 0.000001f || Quaternion.Angle(q, napQ) > 0.2f;
+            napP = p; napQ = q;
+            // further than farFreeze from this player its wobble cannot be seen: frozen there even while it drifts on
+            // the lake (two noodles float forever). Coming back in range it thaws once, so a shape caught mid-wobble
+            // settles before it freezes again.
+            VRCPlayerApi me = Networking.LocalPlayer;
+            bool far = mode == 0 && Utilities.IsValid(me) && (me.GetPosition() - p).sqrMagnitude > farFreeze * farFreeze;
+            if (movedNow) stillSince = Time.time;
+            if (far) { if (!frozen) { Freeze(); farFrozen = frozen; } }
+            else if (movedNow || farFrozen) { farFrozen = false; if (frozen) stillSince = Time.time; Thaw(); }
+            else if (!frozen && Time.time - stillSince > stillSeconds) Freeze();
+        }
+        NapLater();
+    }
+    void Freeze()
+    {
+        if (restSkin == null) restSkin = rigRest.GetComponent<SkinnedMeshRenderer>();
+        if (restSkin == null) return;
+        if (stillMesh == null) stillMesh = new Mesh();
+        restSkin.BakeMesh(stillMesh);
+        stillMesh.RecalculateBounds();
+        stillFilter.sharedMesh = stillMesh;
+        frozen = true;
+        stillGo.SetActive(true); rigRest.SetActive(false);
+    }
+    void Thaw()
+    {
+        if (!frozen) return;
+        frozen = false;
+        if (rigRest != null) rigRest.SetActive(mode == 0);
+        if (stillGo != null) stillGo.SetActive(false);
+    }
 
     public override void OnPickup() { Init(); Set(ModeFor(Networking.LocalPlayer)); }
     public override void OnDrop() { Set(0); }
@@ -90,6 +153,8 @@ public class NoodleRig : UdonSharpBehaviour
     {
         if (m == mode) return;
         mode = m;
+        stillSince = Time.time; frozen = false; farFrozen = false;
+        if (stillGo != null) stillGo.SetActive(false);
         if (rigRest != null) rigRest.SetActive(m == 0);
         if (rigMid != null) rigMid.SetActive(m == 1);
         if (rigLeft != null) rigLeft.SetActive(m == 2);

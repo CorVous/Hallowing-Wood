@@ -80,6 +80,24 @@ public class CookKitchen : UdonSharpBehaviour
     }
 
     // 1 on the fire, falling off to 0 at twice the fire radius
+    // 12-19: is any bucket pouring water at all? One look through the buckets for every pot, at most every 0.3 s
+    // (each idle pot used to look through all of them, twice a second each)
+    float pourAt = -9f; bool pourAny;
+    public bool AnyPouring(FireBucket[] bs)
+    {
+        if (Time.time - pourAt < 0.3f) return pourAny;
+        pourAt = Time.time; pourAny = false;
+        if (bs == null) return false;
+        for (int i = 0; i < bs.Length; i++)
+        {
+            FireBucket b = bs[i];
+            if (b == null || b.content != 1 || b.amount < 0.02f) continue;
+            object po = b.GetProgramVariable("pouring");
+            if (po != null && (bool)po) { pourAny = true; break; }
+        }
+        return pourAny;
+    }
+
     public float HeatAt(Vector3 p)
     {
         if (campfires != null && campfires.Length > 0)
