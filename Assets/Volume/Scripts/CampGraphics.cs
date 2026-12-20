@@ -55,7 +55,7 @@ public class CampGraphics : UdonSharpBehaviour
     public Text postText;
     public Color onColor = Color.green, offColor = Color.gray, onInk = Color.white, offInk = Color.white;
 
-    const float BalFoliage = 30f, BalTrees = 45f, BalItems = 20f;
+    const float BalFoliage = 30f, BalTrees = 45f, BalItems = 20f, BalFar = 60f;
     int mode = Full; bool postOn = true, restored;
 
     void Start() { Apply(); }
@@ -96,6 +96,11 @@ public class CampGraphics : UdonSharpBehaviour
             d[foliageLayer] = mode == Full ? 0f : (mode == Balanced ? BalFoliage : performanceFoliage);
             d[treeLayer] = mode == Full ? 0f : (mode == Balanced ? BalTrees : performanceTrees);
             d[itemLayer] = mode == Full ? 0f : (mode == Balanced ? BalItems : performanceItems);
+            // 12-20: roads, wood piles, camp kit and boulders sit on layers with no limit, so about 430 of them were drawn
+            // 110 to 190 m away inside Balanced's fog (1.6 ms at the second bridge). Terrain, water and the fog volume
+            // are not affected by this (checked in pictures).
+            float far = mode == Balanced ? BalFar : 0f;
+            d[0] = far; d[11] = far; d[17] = far;
             cam.LayerCullDistances = d;
         }
         FogScale(mode == Balanced ? balancedFog : 1f);
