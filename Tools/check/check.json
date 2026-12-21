@@ -1,0 +1,9 @@
+{
+  "never_commit": {
+    "Assets/RED_SIM/*": "RED_SIM packs are paid and must not be shared.",
+    "Assets/RED_SIM.meta": "RED_SIM packs are paid and must not be shared.",
+    "Assets/Foley/Audio/*": "The Benjamin Kirk foley may be used but not shared. SETUP.md says how to get it.",
+    "Assets/Foley/Audio.meta": "The Benjamin Kirk foley may be used but not shared.",
+    "Assets/Campsite/Generated/Noise_R8.asset*": "Made from the paid RED_SIM fog noise, so it must not be shared."
+  }
+}
