@@ -42,6 +42,11 @@ public class CampsiteWrapper : UdonSharpBehaviour
     [Header("Performance fog (Unity exponential)")]
     public bool performance;
     public float perfBase = 0.06f, perfLake = 0.12f;
+    // 12-20 Cor: Performance fog matched by eye to the volumetric fog. That one fades like exp(-(k d)^2) (black test
+    // cards at 3 to 120 m, k about 0.035), so Unity fog runs in ExponentialSquared and every density from here is
+    // scaled by PerfScale (0.035 / 0.06). The volumetric fog also looks darker than its BottomColor: PerfTint.
+    const float PerfScale = 0.583f, PerfTintR = 0.82f, PerfTintG = 0.83f, PerfTintB = 0.81f;
+    public Color _PerfFogColor(Color c) { return new Color(c.r * PerfTintR, c.g * PerfTintG, c.b * PerfTintB, 1f); }
     public float perfNearVis = 1f, perfBandVis = 40f;
     public GameObject skyDome;
 
@@ -96,7 +101,7 @@ public class CampsiteWrapper : UdonSharpBehaviour
             float w = Mathf.SmoothStep(0f, 1f, (eyeY - layerY) / layerFade);   // 0 in the lake's basin, 1 above it
             tgtE = EdgeSigma(a, perfNearVis, perfBandVis);
             tgtP = Mathf.Max(Mathf.Lerp(perfLake, perfBase, w), tgtE);
-            if (fog != null) { object bc = fog.GetProgramVariable("BottomColor"); if (bc != null) RenderSettings.fogColor = (Color)bc; }
+            if (fog != null) { object bc = fog.GetProgramVariable("BottomColor"); if (bc != null) RenderSettings.fogColor = _PerfFogColor((Color)bc); }
         }
         else tgtE = 0f;
         if (!easing && (tgtS != curS || tgtE != curE || (performance && tgtP != curP)))
@@ -114,7 +119,7 @@ public class CampsiteWrapper : UdonSharpBehaviour
         if (performance)
         {
             curP = curP < 0f ? tgtP : Near(curP, tgtP, k);
-            RenderSettings.fogDensity = curP;
+            RenderSettings.fogDensity = curP * PerfScale;
         }
         curE = Near(curE, tgtE, k);
         SkyFog();
@@ -140,7 +145,7 @@ public class CampsiteWrapper : UdonSharpBehaviour
         Targets(line - Mathf.Max(Mathf.Abs(p.x), Mathf.Abs(p.z)), lp.GetTrackingData(VRCPlayerApi.TrackingDataType.Head).position.y);
         curS = tgtS; curP = tgtP; curE = tgtE;
         ApplyFog(curS);
-        if (performance) RenderSettings.fogDensity = curP;
+        if (performance) RenderSettings.fogDensity = curP * PerfScale;
         SkyFog();
     }
 

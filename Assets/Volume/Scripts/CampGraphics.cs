@@ -60,7 +60,7 @@ public class CampGraphics : UdonSharpBehaviour
     public Text postText;
     public Color onColor = Color.green, offColor = Color.gray, onInk = Color.white, offInk = Color.white;
 
-    const float BalFoliage = 30f, BalTrees = 45f, BalItems = 15f, BalFar = 60f, PerfTrees = 60f;   // Performance: its plain fog (density 0.06) leaves under 3% at 60 m
+    const float BalFoliage = 30f, BalTrees = 45f, BalItems = 15f, BalFar = 60f, PerfTrees = 60f, FullItems = 20f, FullFog = 1.5f;   // Performance: its plain fog (density 0.06) leaves under 3% at 60 m
     int mode = Full; bool postOn = true, restored;
 
     void Start() { Apply(); }
@@ -98,17 +98,20 @@ public class CampGraphics : UdonSharpBehaviour
             // 12-20: Balanced draws much nearer (Cor: 5 ms in Balanced, visual cuts allowed). Its thicker fog hides the
             // cut: pictures at 6 spots showed no visible difference from the old 80 / 110 / 50 m. Constants, so the
             // scene's saved balancedFoliage / balancedTrees / balancedItems no longer apply.
-            d[foliageLayer] = mode == Full ? 0f : BalFoliage;
-            d[treeLayer] = mode == Full ? 0f : (mode == Balanced ? BalTrees : PerfTrees);
-            d[itemLayer] = mode == Full ? 0f : BalItems;
+            // 12-20 Cor: Full fog is now as thick as in Balanced, so Full takes the same limits (items a little
+            // farther). Lantern and lamp meshes sit on their own layer (25, Lights) that no mode limits.
+            d[foliageLayer] = BalFoliage;
+            d[treeLayer] = mode == Performance ? PerfTrees : BalTrees;
+            d[itemLayer] = mode == Full ? FullItems : BalItems;
+            d[25] = 0f;
             // 12-20: roads, wood piles, camp kit and boulders sit on layers with no limit, so about 430 of them were drawn
             // 110 to 190 m away inside Balanced's fog (1.6 ms at the second bridge). Terrain, water and the fog volume
             // are not affected by this (checked in pictures).
-            float far = mode == Full ? 0f : BalFar;   // Performance too: it had become slower than Balanced
+            float far = BalFar;
             d[0] = far; d[11] = far; d[17] = far;
             cam.LayerCullDistances = d;
         }
-        FogScale(mode == Balanced ? balancedFog : 1f);
+        FogScale(mode == Balanced ? balancedFog : (mode == Full ? FullFog : 1f));
         if (fogManager != null)
         {
             if (baseFroxels < 0f) { object a = fogManager.GetProgramVariable("FroxelsPerDegree"); object b = fogManager.GetProgramVariable("LightRenderDistance"); baseFroxels = a != null ? (float)a : 0.5f; baseFogLights = b != null ? (float)b : 25f; }
@@ -144,10 +147,10 @@ public class CampGraphics : UdonSharpBehaviour
         if (!weather && fogManager != null)
         {
             object bc = fogManager.GetProgramVariable("BottomColor");
-            if (bc != null) RenderSettings.fogColor = (Color)bc;
+            if (bc != null) RenderSettings.fogColor = wrapper != null ? wrapper._PerfFogColor((Color)bc) : (Color)bc;
         }
-        RenderSettings.fogMode = FogMode.Exponential;
-        RenderSettings.fogDensity = performanceFogDensity;
+        RenderSettings.fogMode = FogMode.ExponentialSquared;   // matched to the volumetric fog, see CampsiteWrapper
+        RenderSettings.fogDensity = performanceFogDensity * 0.583f;
         RenderSettings.fog = !weather;
         if (wrapper != null) { wrapper.performance = !weather; wrapper.perfBase = performanceFogDensity; wrapper._Snap(); }
         if (!weather && cam != null) cam.DepthTextureMode = DepthTextureMode.None;
