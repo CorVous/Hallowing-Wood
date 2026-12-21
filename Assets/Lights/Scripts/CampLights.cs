@@ -73,6 +73,18 @@ public class CampLights : UdonSharpBehaviour
     float rainWritten = -1f;
     [System.NonSerialized] public float rainScale = 1f;   // set by CampGraphics
     public void SetRainScale(float s) { if (s == rainScale) return; rainScale = s; ApplyRain(); }
+    // Performance mode: the rain manager stops capturing surfaces for ripples and splashes (drops stay)
+    public void SetRainCaptures(bool on)
+    {
+        if (rainManagers == null) return;
+        for (int i = 0; i < rainManagers.Length; i++)
+        {
+            var m = rainManagers[i];
+            if (m == null) continue;
+            m.SetProgramVariable("RippleCapture", on);
+            m.SetProgramVariable("NoRippleCapture", on);
+        }
+    }
 
     public GameObject[] lampLights;             // switched fixed lamps: point light objects (on whenever lightLevel > 0)
     public PointLightVolumeInstance[] lights;   // the fixed point lights (street lamps, tent lantern, the green light); not the lanterns

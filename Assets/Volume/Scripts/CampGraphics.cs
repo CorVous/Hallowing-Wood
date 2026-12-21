@@ -60,7 +60,10 @@ public class CampGraphics : UdonSharpBehaviour
     public Text postText;
     public Color onColor = Color.green, offColor = Color.gray, onInk = Color.white, offInk = Color.white;
 
-    const float BalFoliage = 30f, BalTrees = 45f, BalItems = 15f, BalFar = 60f, PerfTrees = 60f, FullItems = 20f, FullFog = 1.5f;   // Performance: its plain fog (density 0.06) leaves under 3% at 60 m
+    const float BalFoliage = 30f, BalTrees = 45f, BalItems = 15f, BalFar = 60f, PerfTrees = 45f, FullItems = 20f, FullFog = 1.5f;
+    // 12-20 Cor: Performance aims at 4 ms in the editor. Nearer than Balanced (0.5 to 0.65 ms at spawn and the camp),
+    // and the rain keeps its drops but drops the ripple and splash captures (0.15 ms).
+    const float PerfFoliage = 24f, PerfFar = 45f, PerfItems = 12f;   // Performance: its plain fog (density 0.06) leaves under 3% at 60 m
     int mode = Full; bool postOn = true, restored;
 
     void Start() { Apply(); }
@@ -100,14 +103,14 @@ public class CampGraphics : UdonSharpBehaviour
             // scene's saved balancedFoliage / balancedTrees / balancedItems no longer apply.
             // 12-20 Cor: Full fog is now as thick as in Balanced, so Full takes the same limits (items a little
             // farther). Lantern and lamp meshes sit on their own layer (25, Lights) that no mode limits.
-            d[foliageLayer] = BalFoliage;
+            d[foliageLayer] = mode == Performance ? PerfFoliage : BalFoliage;
             d[treeLayer] = mode == Performance ? PerfTrees : BalTrees;
-            d[itemLayer] = mode == Full ? FullItems : BalItems;
+            d[itemLayer] = mode == Full ? FullItems : (mode == Balanced ? BalItems : PerfItems);
             d[25] = 0f;
             // 12-20: roads, wood piles, camp kit and boulders sit on layers with no limit, so about 430 of them were drawn
             // 110 to 190 m away inside Balanced's fog (1.6 ms at the second bridge). Terrain, water and the fog volume
             // are not affected by this (checked in pictures).
-            float far = BalFar;
+            float far = mode == Performance ? PerfFar : BalFar;
             d[0] = far; d[11] = far; d[17] = far;
             cam.LayerCullDistances = d;
         }
@@ -119,6 +122,7 @@ public class CampGraphics : UdonSharpBehaviour
             fogManager.SetProgramVariable("LightRenderDistance", mode == Full ? baseFogLights : balancedFogLights);
             fogManager.SendCustomEvent("MarkFogSettingsDirty");
         }
+        if (lights != null) lights.SetRainCaptures(mode != Performance);
         if (lights != null) lights.SetRainScale(mode == Full ? 1f : mode == Balanced ? balancedRain : performanceRain);
         LightReach();
         if (sun != null)
