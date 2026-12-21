@@ -52,7 +52,7 @@ public class CampsiteWrapper : UdonSharpBehaviour
 
     float baseTop, baseBottom, wroteTop = -1f, wroteBottom = -1f;
     float tgtS, curS, tgtP, curP = -1f, tgtE, curE, layerY = -6.9f, layerFade = 6f;
-    int skyFogId = -1;
+    int skyFogId = -1, skyHorizonId = -1;
     bool easing, layerRead;
     bool applied, pending;
     Vector3 lastFrom;
@@ -154,7 +154,11 @@ public class CampsiteWrapper : UdonSharpBehaviour
         if (skyFogId < 0) skyFogId = VRCShader.PropertyToID("_UdonCampSkyFog");
         float e = performance ? curE : 0f;
         VRCShader.SetGlobalFloat(skyFogId, e);
-        bool on = e > 1e-4f;
+        // 12-20 Cor: the horizon band is on in every mode; the dome draws in unity_FogColor, so keep that set
+        if (skyHorizonId < 0) skyHorizonId = VRCShader.PropertyToID("_UdonCampSkyHorizon");
+        VRCShader.SetGlobalFloat(skyHorizonId, 1f);
+        if (!performance && fog != null) { object bc = fog.GetProgramVariable("BottomColor"); if (bc != null) RenderSettings.fogColor = _PerfFogColor((Color)bc); }
+        bool on = true;
         if (skyDome != null && skyDome.activeSelf != on) skyDome.SetActive(on);
     }
 

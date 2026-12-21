@@ -31,6 +31,9 @@ Shader "Campsite/Sky Fog Dome"
 
             float _Height, _MaxLength;
             float _UdonCampSkyFog;
+            // 12-20 Cor: trees stop at 45 m, so bright sky showed through gaps low in the tree line. A band in the fog's
+            // colour, solid at the horizon and gone by about 27 degrees up, in every mode (CampsiteWrapper sets it to 1).
+            float _UdonCampSkyHorizon;
 
             struct appdata { float4 vertex : POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct v2f { float4 pos : SV_POSITION; float3 dir : TEXCOORD0; UNITY_VERTEX_OUTPUT_STEREO };
@@ -52,6 +55,8 @@ Shader "Campsite/Sky Fog Dome"
                 float3 d = normalize(i.dir);
                 float len = d.y > 0.0 ? min(_MaxLength, _Height / max(d.y, 1e-3)) : _MaxLength;
                 float a = 1.0 - exp(-max(_UdonCampSkyFog, 0.0) * len);
+                float h = saturate(1.0 - max(d.y, 0.0) / 0.45);
+                a = max(a, saturate(_UdonCampSkyHorizon) * h * h * (3.0 - 2.0 * h));
                 return fixed4(unity_FogColor.rgb, a);
             }
             ENDCG
