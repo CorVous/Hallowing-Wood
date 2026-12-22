@@ -37,6 +37,7 @@ public class FireManager : UdonSharpBehaviour
     public FireTowelRoll towel;
     public LitterManager litter;          // cardboard litter as fuel: burnt pieces leave the litter for everyone
     public int[] fuelLitter;              // the litter id of each fuel piece, -1 for the rest (may be shorter than fuel)
+    public const float FireLevel = 0.1f;   // the fires' own sounds (crackle, catching, hiss) x this. 12-22 Cor: much, much quieter (was 1)
     int sfxAt;
     public CampLantern[] lanterns;        // wooden lanterns, lit only by a flame
     public float lanternReach = 0.12f;    // m from the wick: a match, the lighter, another lantern's flame, a burning piece
@@ -365,6 +366,7 @@ public class FireManager : UdonSharpBehaviour
         a.clip = sfxClips[kind];
         a.pitch = Random.Range(0.93f, 1.07f);
         a.volume = Mathf.Clamp01(gain * (sfxVolume != null && kind < sfxVolume.Length ? sfxVolume[kind] : 1f)) * volGain;
+        if (kind == SfxIgnite || kind == SfxHiss) a.volume *= FireLevel;
         a.Play();
         if (demo) Debug.Log("[Fire] sfx " + kind + " gain " + gain.ToString("F2"));
     }

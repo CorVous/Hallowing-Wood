@@ -426,9 +426,9 @@ public class Campfire : UdonSharpBehaviour
         if (crackleSmall != null)
         {
             float k = Mathf.Clamp01(h / 100f);
-            crackleSmall.volume = (Mathf.Clamp01(h / 12f) * (1f - 0.65f * Mathf.Clamp01((h - 35f) / 40f)) * 0.7f + coals * 0.12f) * volGain;
+            crackleSmall.volume = (Mathf.Clamp01(h / 12f) * (1f - 0.65f * Mathf.Clamp01((h - 35f) / 40f)) * 0.7f + coals * 0.12f) * volGain * FireManager.FireLevel;
             crackleSmall.pitch = 0.95f + 0.15f * k;
-            crackleBig.volume = Mathf.Clamp01((h - 25f) / 50f) * 0.85f * volGain;
+            crackleBig.volume = Mathf.Clamp01((h - 25f) / 50f) * 0.85f * volGain * FireManager.FireLevel;
             crackleBig.pitch = 0.9f + 0.15f * k;
         }
         Rain(h);
