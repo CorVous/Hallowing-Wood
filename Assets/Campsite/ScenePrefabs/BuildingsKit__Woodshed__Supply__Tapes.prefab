@@ -473,6 +473,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7763110156664613533
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -938,6 +940,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1315153003798337583
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1258,6 +1262,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6353615254064184917
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1744,6 +1750,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7441551117054861850
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2396,6 +2404,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2478703104076634113
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2799,6 +2809,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5759587845808435314
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3950,6 +3962,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8842540013029920308
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4965,6 +4979,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3819875663945296907
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5950,6 +5966,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7067994072076827577
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6353,6 +6371,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2989165275368731330
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7451,6 +7471,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2414727302846822481
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7854,6 +7876,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4666146159150376462
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8589,6 +8613,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4887915466666705484
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8992,6 +9018,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3351598891874350083
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9312,6 +9340,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3445028031195693904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9798,6 +9828,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2734334174748356628
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10201,6 +10233,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6982155820831416501
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10583,6 +10617,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5037192929083211456
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11483,6 +11519,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3225807033430979170
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13237,6 +13275,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &560064439492881633
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13640,6 +13680,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7208702008586379758
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14209,6 +14251,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7251296723157950838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14529,6 +14573,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2448976740519047809
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14849,6 +14895,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2112510448368416833
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15750,6 +15798,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7225466041485583686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16402,6 +16452,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5169916139809759228
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17228,6 +17280,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &623613387371787168
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17714,6 +17768,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7265770718871029593
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18280,6 +18336,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4768094155821627721
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19098,6 +19156,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7976257624132234810
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19916,6 +19976,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3185197726947295135
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20319,6 +20381,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5933938229143979500
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20722,6 +20786,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4498072698643648745
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21125,6 +21191,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1065243536122321572
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21694,6 +21762,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3746356635560343162
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22014,6 +22084,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8127994717142733321
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22417,6 +22489,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4069783758289214938
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22904,6 +22978,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6864969764909360851
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23307,6 +23383,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3317305803922682665
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24212,6 +24290,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5793055123396869260
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25000,6 +25080,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7798084086635354741
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25320,6 +25402,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1825272002910304038
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26833,6 +26917,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1317941818020582190
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27316,6 +27402,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1261196354409453161
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27636,6 +27724,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &691329244369948139
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28039,6 +28129,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3720499699864191791
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28359,6 +28451,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3856858497816638104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28981,6 +29075,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8614719618129182982
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29550,6 +29646,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1057578403527762517
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29984,6 +30082,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5581565320155163175
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30089,12 +30189,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5774974785819441999}
+  - component: {fileID: 6114233309560967434}
+  - component: {fileID: 6157529927216979328}
   m_Layer: 0
   m_Name: Shelf
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4
   m_IsActive: 1
 --- !u!4 &5774974785819441999
 Transform:
@@ -30111,8 +30213,6 @@ Transform:
   m_Children:
   - {fileID: 745595542934401461}
   - {fileID: 4538306370793849450}
-  - {fileID: 9033017590977141433}
-  - {fileID: 4840079436445662398}
   - {fileID: 1765626825602091204}
   - {fileID: 2399849622088300929}
   - {fileID: 4141359487071786909}
@@ -30140,6 +30240,56 @@ Transform:
   - {fileID: 7457912411186445407}
   m_Father: {fileID: 8388434354437978798}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &6114233309560967434
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 888534706564375692}
+  m_Mesh: {fileID: -6825244737489050896, guid: da9d625a8d601d049806c881474c7bd7, type: 3}
+--- !u!23 &6157529927216979328
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 888534706564375692}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 4331adb370aac454aba9a8b8b21374bd, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &889331931599950579
 GameObject:
   m_ObjectHideFlags: 0
@@ -30727,6 +30877,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &748269991286411158
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31874,6 +32026,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2449132533958538526
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32692,6 +32846,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5307413061582051839
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33012,6 +33168,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1510418913145112658
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33332,6 +33490,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3167637696393955044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33652,6 +33812,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7228573473692181739
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34169,6 +34331,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8084831044308851641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34489,6 +34653,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &9070027226158049949
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35058,6 +35224,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7811142808267123985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36209,6 +36377,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2244016112780061658
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36529,6 +36699,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4744312075832450635
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36932,6 +37104,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3015801882618683003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37501,6 +37675,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3627289390098695183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38150,6 +38326,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1960727519647742324
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38907,6 +39085,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6728821841196759107
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39424,6 +39604,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3684322164694203728
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39910,6 +40092,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8453267721134548476
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40396,6 +40580,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4475028895009720657
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41131,6 +41317,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4690542453005416524
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41451,6 +41639,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1674957252630190425
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41939,6 +42129,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6087256923084102822
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42674,6 +42866,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7055184405315931648
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43243,6 +43437,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &452615312360478418
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43563,6 +43759,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6227654770976634585
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44464,6 +44662,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1546877065672923746
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45199,6 +45399,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7328488473676698500
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46100,6 +46302,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2825362059672920461
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46583,6 +46787,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7165289006707125360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47152,6 +47358,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2174705751721896168
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47638,6 +47846,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1552796286377497636
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48290,6 +48500,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1698736732471263492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49191,6 +49403,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3257035064313629541
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49926,6 +50140,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5877160872847139354
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50661,6 +50877,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7595529505328869540
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51667,6 +51885,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1294466559628441525
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52070,6 +52290,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4832734239508394221
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52473,6 +52695,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7657083997952883235
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53231,6 +53455,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &213788517043774004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53634,6 +53860,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8364788278851907335
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54037,6 +54265,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8699732435302922396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54606,6 +54836,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6805109133401708749
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55175,6 +55407,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6808318273752714208
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55827,6 +56061,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1967218665364185972
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56230,6 +56466,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1956162348290835635
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56633,6 +56871,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3323022824973838345
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57368,6 +57608,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5278011554291312712
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57938,6 +58180,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2786096647270408963
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58341,6 +58585,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6660430898761204996
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58661,6 +58907,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &301616070370623958
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -59230,6 +59478,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6761422302125671274
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60517,6 +60767,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1670797842419235510
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61252,6 +61504,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3851044803983956307
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61655,6 +61909,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7942534701835530652
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62387,6 +62643,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4253235525041191834
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62790,6 +63048,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8555288312469661665
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63193,6 +63453,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2406397782432350866
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63513,6 +63775,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5043971324299857524
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -64362,6 +64626,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4797849596688898959
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65599,6 +65865,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7789371551312039616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66085,6 +66353,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5685414656855730884
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66488,6 +66758,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6413841109547067659
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67586,6 +67858,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4686197165478654431
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67989,6 +68263,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1956376805757877374
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68475,6 +68751,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1879326644660319680
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68961,6 +69239,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8917558658267864009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69447,6 +69727,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8332403344514960506
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70096,6 +70378,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8017272906284529707
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70582,6 +70866,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6301213081438675571
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70985,6 +71271,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4527840957242261391
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71690,6 +71978,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &565905272269966743
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72840,6 +73130,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1570899992587306183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73326,6 +73618,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7343246220782277748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73812,6 +74106,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8891778596152104211
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -74630,6 +74926,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1879742858470710287
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -75199,6 +75497,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1366836701100712088
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -75602,6 +75902,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4191042546368077703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -76507,6 +76809,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8284595486571175567
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -77190,6 +77494,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7070087984806109531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -77927,6 +78233,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2264786276426975023
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -78247,6 +78555,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1199119473834386627
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -78567,6 +78877,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8778763821650561461
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79053,6 +79365,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6119408407712435833
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79788,6 +80102,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &643333685183898514
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -80274,6 +80590,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7126628132217819921
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -80760,6 +81078,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8184436136597502342
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81414,6 +81734,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3563919926913877588
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82232,6 +82554,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8067272422326330100
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82635,6 +82959,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8739751463115461291
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -83536,6 +83862,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6765229417058935543
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -84219,6 +84547,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5994563326183907825
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -84871,6 +85201,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5210444704589103783
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -85440,6 +85772,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1949929241894888735
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86341,6 +86675,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6871388118213260568
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86744,6 +87080,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7857465266274218128
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87479,6 +87817,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6380742763611816172
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88297,6 +88637,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1836398394900424153
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88783,6 +89125,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &636075416935836975
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -89269,6 +89613,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8047681327343588874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -89943,6 +90289,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2298535471961363893
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -90346,6 +90694,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &343511775791269668
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -91164,6 +91514,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1123967575748510979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -92397,6 +92749,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8489784180792440627
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -93049,6 +93403,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4289616073591589691
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -93618,6 +93974,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5629957113569195205
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -94021,6 +94379,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3084587943708321028
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -94341,6 +94701,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4998596645256635763
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95325,6 +95687,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &744878602249035243
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95645,6 +96009,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4877818150028541711
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -96048,6 +96414,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2817860768936753268
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -96534,6 +96902,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6531992737489998995
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -97518,6 +97888,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1002954605203188618
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -98170,6 +98542,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7605016290559300309
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -98653,6 +99027,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5258616951005190473
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -99554,6 +99930,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5822571926349090596
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -100339,6 +100717,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1363166010543860133
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -100742,6 +101122,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8156551216169676111
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -102089,6 +102471,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7948376931705613839
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -102575,6 +102959,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2434403646685336378
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -102978,6 +103364,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1605925347805508666
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -103464,6 +103852,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1194889451124549591
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104116,6 +104506,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &350777906889305647
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104436,6 +104828,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1618390951919054710
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104922,6 +105316,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8892258567532102481
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -105937,6 +106333,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8113334780854709140
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -106838,6 +107236,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &182309651539903530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -107407,6 +107807,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7875421892782064030
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -107727,6 +108129,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6257306511917201662
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -108047,6 +108451,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6317667223829005120
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -109779,6 +110185,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7042745455298807661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -110265,6 +110673,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4177117875632649841
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111001,6 +111411,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &9120221787273493260
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111321,6 +111733,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8642182342347576961
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111892,6 +112306,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3405354147899452317
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -112295,6 +112711,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8937400761033699439
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113113,6 +113531,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3620615081775260510
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113433,6 +113853,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1757173525265014734
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113753,6 +114175,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8522457304301984523
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -114851,6 +115275,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4227054446168642849
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -115669,6 +116095,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7508672805701687341
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -116352,6 +116780,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5761871707408398114
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -116672,6 +117102,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8129405050457203965
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -117158,6 +117590,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1652013947320048286
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -117644,6 +118078,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8636103881221049541
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -118352,89 +118788,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &3762225122763981407
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 9033017590977141433}
-  - component: {fileID: 6692475434633667594}
-  - component: {fileID: 3848345273584127077}
-  m_Layer: 0
-  m_Name: bracket
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4
-  m_IsActive: 1
---- !u!4 &9033017590977141433
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3762225122763981407}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.4, y: -0.06, z: 0.02}
-  m_LocalScale: {x: 0.03, y: 0.1, z: 0.09}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 5774974785819441999}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &6692475434633667594
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3762225122763981407}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &3848345273584127077
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3762225122763981407}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 4331adb370aac454aba9a8b8b21374bd, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 1
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &3766498821262810560
 GameObject:
   m_ObjectHideFlags: 0
@@ -118991,6 +119344,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1571181642582020507
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -119560,6 +119915,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1083085581055183320
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -120575,6 +120932,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8698894999031413885
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -120978,6 +121337,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5855291915212037841
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121464,6 +121825,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2311415523141126860
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -122510,6 +122873,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8549334547759386530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -122830,6 +123195,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7134007284406135111
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123565,6 +123932,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1740993748871792486
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123885,6 +124254,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6260729828463941501
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -124288,6 +124659,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2989512530293194733
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -124608,6 +124981,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1014474148705111911
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -125011,6 +125386,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1426848440468918439
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -125414,6 +125791,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1063457489743306978
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -125931,6 +126310,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7636039537595767069
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -126497,6 +126878,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4768111500123726715
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -127232,6 +127615,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4701344566503479928
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -127552,6 +127937,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4979843345332477089
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -128291,6 +128678,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1647385361785433935
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -129306,6 +129695,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &193268201209595127
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -129626,6 +130017,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8714853915148504728
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -129946,6 +130339,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1714894032424737044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -131597,6 +131992,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6427373343877151496
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -133027,6 +133424,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1740010910022514441
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -133347,6 +133746,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2945086922690473745
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -133667,6 +134068,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &782926553659331918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -133855,9 +134258,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4538306370793849450}
-  - component: {fileID: 4479472299938082620}
   - component: {fileID: 4031257406305402822}
-  - component: {fileID: 5222587682047469295}
   m_Layer: 0
   m_Name: lip
   m_TagString: Untagged
@@ -133880,14 +134281,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5774974785819441999}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &4479472299938082620
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4277740062276257118}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!65 &4031257406305402822
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -133909,48 +134302,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &5222587682047469295
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4277740062276257118}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 4331adb370aac454aba9a8b8b21374bd, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 1
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &4278808553088650819
 GameObject:
   m_ObjectHideFlags: 0
@@ -134258,6 +134609,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5347499599549361842
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134661,6 +135014,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6043069499545113219
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135265,6 +135620,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4983865360327697784
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135585,6 +135942,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7032811367771561470
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135988,6 +136347,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1420674629990036124
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -136806,6 +137167,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &470778080555326686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -137126,6 +137489,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2675400621756234560
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -137529,6 +137894,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1673333910072469664
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -137849,6 +138216,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3856684494110216736
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138169,6 +138538,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6788177264869134753
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138818,6 +139189,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4257159897536123735
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -139221,6 +139594,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &612826121654671423
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -139710,6 +140085,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2125233860683910344
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -140362,6 +140739,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3640569433490034485
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -140765,6 +141144,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &855939886837741287
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -141811,6 +142192,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &678423789986075468
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142463,6 +142846,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5840272755635510990
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142866,6 +143251,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6863888123595566112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -143352,6 +143739,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &586479906723716530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -143755,6 +144144,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3086128341183819499
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -144324,6 +144715,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3826212827407120709
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -144727,6 +145120,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4850343465707355058
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146327,6 +146722,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3113011879655670095
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146813,6 +147210,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8083085845864948330
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147300,6 +147699,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7084037046397071702
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147703,6 +148104,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &116656236812677723
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -148023,6 +148426,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8417811244552676887
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -148343,6 +148748,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8435775444101618214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -148746,6 +149153,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &434170265779135961
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -149232,6 +149641,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2426680702474612888
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150216,6 +150627,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8118217708354607046
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150702,6 +151115,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &231927771326846254
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -151437,6 +151852,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3745113465003515477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -151840,6 +152257,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &39313525368152603
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -152492,6 +152911,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3354587164095527082
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -152812,6 +153233,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &9080469923009931736
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -153215,6 +153638,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7069623284502112392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -153618,6 +154043,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7419072001013249487
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -154685,6 +155112,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2976358502204766040
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -155254,6 +155683,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &630368541527089774
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -155989,6 +156420,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1293958626396067572
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -156890,6 +157323,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4645962687815112138
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -158145,6 +158580,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5797419009229534097
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -158714,6 +159151,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2262860321385898067
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -159366,6 +159805,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6413216501255562247
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -160101,6 +160542,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8226333611055625457
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -160504,6 +160947,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8429954130315327625
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -160824,6 +161269,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2998426374138228615
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -161227,6 +161674,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4601216133732773354
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162046,6 +162495,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8897440578964051722
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162480,6 +162931,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1071036026230970066
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162966,6 +163419,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3038650976962949156
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -163981,6 +164436,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6525303406078488211
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164716,6 +165173,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3011333068492608218
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -165202,6 +165661,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1641947864444940270
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -166352,6 +166813,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3262448455078482126
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -166755,6 +167218,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1878176151875403556
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -167324,6 +167789,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8081474058962159193
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -167893,6 +168360,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8385404381767059913
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -168462,6 +168931,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7447929242491951506
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -168948,6 +169419,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2424246845578184954
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -169351,6 +169824,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8872143388637787028
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -169920,6 +170395,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2926970780889757391
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -170406,6 +170883,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3317621837122293679
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -171058,6 +171537,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3696782480948216709
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -171461,6 +171942,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &247106844057411890
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -171864,6 +172347,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6228912572074076504
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -172184,6 +172669,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4055558714448541654
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -172504,6 +172991,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8694236789638090286
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -172990,6 +173479,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2400586260017513639
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -173559,6 +174050,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3373799019812941050
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -173962,6 +174455,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7937582117561867909
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -174365,6 +174860,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4316754188985940026
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -175412,6 +175909,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8365548713605540706
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -175732,6 +176231,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5576705608965506129
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -176301,6 +176802,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6972288558462386291
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -177202,6 +177705,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2797805292825654184
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -177605,6 +178110,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4335755044938620288
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178113,6 +178620,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &350034049086470426
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178850,6 +179359,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7173067653017606174
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -179336,6 +179847,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3465873400417533714
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180024,6 +180537,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &250723744529208360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180427,6 +180942,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5749018189166450749
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180913,6 +181430,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2403686182228229393
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -181820,6 +182339,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8225818414635397178
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183140,6 +183661,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4696406106056177142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183875,6 +184398,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5963678415854963399
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184697,6 +185222,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1225401786024681490
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -185017,6 +185544,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1438794606910966725
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -185588,6 +186117,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5746717567170900882
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -185991,6 +186522,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1200301441019017695
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -187232,6 +187765,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5556908464558649554
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -187552,6 +188087,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8254334032521281540
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -187648,89 +188185,6 @@ MonoBehaviour:
   serializedPublicVariablesBytesString: Ai8AAAAAATIAAABWAFIAQwAuAFUAZABvAG4ALgBDAG8AbQBtAG8AbgAuAFUAZABvAG4AVgBhAHIAaQBhAGIAbABlAFQAYQBiAGwAZQAsACAAVgBSAEMALgBVAGQAbwBuAC4AQwBvAG0AbQBvAG4AAAAAAAYBAAAAAAAAACcBBAAAAHQAeQBwAGUAAWgAAABTAHkAcwB0AGUAbQAuAEMAbwBsAGwAZQBjAHQAaQBvAG4AcwAuAEcAZQBuAGUAcgBpAGMALgBMAGkAcwB0AGAAMQBbAFsAVgBSAEMALgBVAGQAbwBuAC4AQwBvAG0AbQBvAG4ALgBJAG4AdABlAHIAZgBhAGMAZQBzAC4ASQBVAGQAbwBuAFYAYQByAGkAYQBiAGwAZQAsACAAVgBSAEMALgBVAGQAbwBuAC4AQwBvAG0AbQBvAG4AXQBdACwAIABtAHMAYwBvAHIAbABpAGIAAQEJAAAAVgBhAHIAaQBhAGIAbABlAHMALwEAAAABaAAAAFMAeQBzAHQAZQBtAC4AQwBvAGwAbABlAGMAdABpAG8AbgBzAC4ARwBlAG4AZQByAGkAYwAuAEwAaQBzAHQAYAAxAFsAWwBWAFIAQwAuAFUAZABvAG4ALgBDAG8AbQBtAG8AbgAuAEkAbgB0AGUAcgBmAGEAYwBlAHMALgBJAFUAZABvAG4AVgBhAHIAaQBhAGIAbABlACwAIABWAFIAQwAuAFUAZABvAG4ALgBDAG8AbQBtAG8AbgBdAF0ALAAgAG0AcwBjAG8AcgBsAGkAYgABAAAABhQAAAAAAAAAAi8CAAAAAUkAAABWAFIAQwAuAFUAZABvAG4ALgBDAG8AbQBtAG8AbgAuAFUAZABvAG4AVgBhAHIAaQBhAGIAbABlAGAAMQBbAFsAUwB5AHMAdABlAG0ALgBJAG4AdAAzADIALAAgAG0AcwBjAG8AcgBsAGkAYgBdAF0ALAAgAFYAUgBDAC4AVQBkAG8AbgAuAEMAbwBtAG0AbwBuAAIAAAAGAgAAAAAAAAAnAQQAAAB0AHkAcABlAAEXAAAAUwB5AHMAdABlAG0ALgBTAHQAcgBpAG4AZwAsACAAbQBzAGMAbwByAGwAaQBiACcBCgAAAFMAeQBtAGIAbwBsAE4AYQBtAGUAAR8AAABfAF8AXwBVAGQAbwBuAFMAaABhAHIAcABCAGUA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
   publicVariablesUnityEngineObjects: []
   publicVariablesSerializationDataFormat: 0
---- !u!1 &5954199462132547831
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4840079436445662398}
-  - component: {fileID: 6412408831869680651}
-  - component: {fileID: 3084032734197876549}
-  m_Layer: 0
-  m_Name: bracket
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4
-  m_IsActive: 1
---- !u!4 &4840079436445662398
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5954199462132547831}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.4, y: -0.06, z: 0.02}
-  m_LocalScale: {x: 0.03, y: 0.1, z: 0.09}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 5774974785819441999}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &6412408831869680651
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5954199462132547831}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &3084032734197876549
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5954199462132547831}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 4331adb370aac454aba9a8b8b21374bd, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 1
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &5956943669914189676
 GameObject:
   m_ObjectHideFlags: 0
@@ -187955,6 +188409,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5729969123895002380
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188275,6 +188731,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &991361395124511697
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188761,6 +189219,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2644546190345275878
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -189081,6 +189541,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5264374936187202599
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -189650,6 +190112,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1504933434111716998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190216,6 +190680,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &960574836145746250
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190619,6 +191085,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5566238325448991398
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -192372,6 +192840,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8390142249065843992
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -192692,6 +193162,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1446431484324484739
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193261,6 +193733,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8468353236409365967
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193830,6 +194304,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4997899167995225576
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -194899,6 +195375,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1740081308951639961
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -195302,6 +195780,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5120672689479528912
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -195705,6 +196185,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6491912179339318808
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -196554,6 +197036,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2690821067055100076
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -197040,6 +197524,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5227842439774651592
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -197609,6 +198095,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2294148117740793891
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -197929,6 +198417,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6656447621103745541
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -198415,6 +198905,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &659954543803272947
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199679,6 +200171,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7872046199909537879
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -200196,6 +200690,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8260424979525290833
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -200682,6 +201178,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6281781583088739383
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -201365,6 +201863,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2904054437128200763
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202546,6 +203046,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6638650432410677379
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203364,6 +203866,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3957129808423805718
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203964,6 +204468,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1741644922148605451
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -204699,6 +205205,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1971370266637000735
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205351,6 +205859,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2665433540481454318
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -206003,6 +206513,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6364785413701082172
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -206489,6 +207001,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &755501981776968869
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -206809,6 +207323,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4914886392086174997
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207129,6 +207645,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6049336116879054227
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207702,6 +208220,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1117396720579341612
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208634,6 +209154,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5938477770705273162
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209037,6 +209559,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7276965524414992673
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209520,6 +210044,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1854598171813033779
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210006,6 +210532,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1448332170339534796
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210681,6 +211209,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7186761546525353757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -211418,6 +211948,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7301611372537020664
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -211821,6 +212353,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6269183510511032733
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212141,6 +212675,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8258915611938792594
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212461,6 +212997,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2053210574656201869
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212864,6 +213402,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1967657336468492638
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213184,6 +213724,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8950652130732597398
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213919,6 +214461,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5546288138145378952
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -214239,6 +214783,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4611345356838960979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -214559,6 +215105,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8755701354488815314
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -214962,6 +215510,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &593393672411593726
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -215782,6 +216332,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &776602882341792236
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216268,6 +216820,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1868134495670561257
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216588,6 +217142,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8631991522408651521
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216908,6 +217464,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &797344152934344993
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217809,6 +218367,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8659937729464125606
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217914,9 +218474,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 745595542934401461}
-  - component: {fileID: 3455612869907090590}
   - component: {fileID: 8437680669047790418}
-  - component: {fileID: 1681968150318121751}
   m_Layer: 0
   m_Name: plank
   m_TagString: Untagged
@@ -217939,14 +218497,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5774974785819441999}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &3455612869907090590
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6830659132864691035}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!65 &8437680669047790418
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -217968,48 +218518,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &1681968150318121751
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6830659132864691035}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 4331adb370aac454aba9a8b8b21374bd, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 1
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &6831512779517704071
 GameObject:
   m_ObjectHideFlags: 0
@@ -218319,6 +218827,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4832970156657502559
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -218827,6 +219337,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8358209810287898995
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219898,6 +220410,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4498606886070395953
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220633,6 +221147,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6762917045645593222
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220953,6 +221469,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4973504051405764057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221519,6 +222037,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6636839199802592334
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221926,6 +222446,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1252055444986555517
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222517,6 +223039,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &378159550376654464
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -223173,6 +223697,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2631735170702956188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -223742,6 +224268,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5216937920631202941
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -224311,6 +224839,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &9173780844425413558
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225046,6 +225576,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3057988901213672774
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225563,6 +226095,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7777901771968363800
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225966,6 +226500,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &9117572936118739370
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -226618,6 +227154,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5803982599201008745
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227271,6 +227809,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4902992554759489521
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227591,6 +228131,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5934261251265146763
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227994,6 +228536,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &9007280457378193338
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228399,6 +228943,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2446958802189678465
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228719,6 +229265,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2449088199881520009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -229039,6 +229587,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6275463860945368435
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -229359,6 +229909,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1437886305582112408
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -230043,6 +230595,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &507306538627050833
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -230529,6 +231083,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &260125225969800909
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -230932,6 +231488,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5070950985203098616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -231667,6 +232225,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1687051543673262612
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -232101,6 +232661,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7134944392593940698
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -232609,6 +233171,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6557613840772038409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -232929,6 +233493,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8110036003573771967
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -233249,6 +233815,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6397575945293582805
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -233818,6 +234386,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7442271457410054576
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -234138,6 +234708,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7310366619099449146
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -234458,6 +235030,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8471203359682924251
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -234861,6 +235435,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7849722521347915003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -235596,6 +236172,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8661120766726067325
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -236196,6 +236774,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7731744570826789965
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -236682,6 +237262,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7523432614300844639
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237168,6 +237750,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8804739216205368595
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237571,6 +238155,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2009128092998069654
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237974,6 +238560,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1068855783016628371
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -238294,6 +238882,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4762150007816180985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -239029,6 +239619,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1701225918095373668
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -239961,6 +240553,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &19692254695365395
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -240281,6 +240875,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3955697073729431616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -240767,6 +241363,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2706065204024601073
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -241201,6 +241799,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6726219230024489827
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -241521,6 +242121,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7744747812708053338
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -241928,6 +242530,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &831950609773476475
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242580,6 +243184,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &544449880910475285
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242900,6 +243506,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6588085032243984966
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -243386,6 +243994,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1171891430767211246
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -243872,6 +244482,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &726999892234868742
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -244441,6 +245053,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &432780398634051838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -244761,6 +245375,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6175725214217717207
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245081,6 +245697,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4223542489965403301
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245401,6 +246019,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1202376133281256091
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245721,6 +246341,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8208632776142111756
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -247286,6 +247908,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2727234194440799771
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -247772,6 +248396,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &489760288806202943
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248341,6 +248967,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3608774660174965902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -249190,6 +249818,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1078480674804183084
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -249676,6 +250306,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1306301312957126001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -250359,6 +250991,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6577097809790741116
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -250679,6 +251313,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &207141519058716570
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -251082,6 +251718,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8034843608771233401
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -251485,6 +252123,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4441995357333535826
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -251971,6 +252611,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3090315520648362555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -252457,6 +253099,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3927323524939269334
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -252777,6 +253421,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1426070498278553559
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -253675,6 +254321,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5472830151030688335
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -254275,6 +254923,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6252492890367878410
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -254927,6 +255577,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4930999870820394271
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -255330,6 +255982,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2363595137988807809
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -255899,6 +256553,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6225272292398631842
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -256219,6 +256875,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2493314469724054917
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -257038,6 +257696,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &947765329366555239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -257524,6 +258184,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1272783460118722540
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -258261,6 +258923,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7076704261806974598
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -259079,6 +259743,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5923233631445590883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -259648,6 +260314,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5889746814952463456
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -259968,6 +260636,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5047071894605571889
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -260288,6 +260958,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7251224737320670932
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -261020,6 +261692,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4204612439576048506
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -261423,6 +262097,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6133239441628324178
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -261992,6 +262668,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8209848835405243295
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -262478,6 +263156,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8974518142943097614
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -263481,6 +264161,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3910073458774785183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -263801,6 +264483,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6580858000064663497
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -264121,6 +264805,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &161533888007963460
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -264607,6 +265293,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3619833031868763333
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -264927,6 +265615,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7564701578428886228
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -265496,6 +266186,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6350231601450489537
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -266812,6 +267504,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6123584588013361898
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -267215,6 +267909,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1114746034158436004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -267618,6 +268314,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8297988340852616651
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -268022,6 +268720,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2450465085930038100
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -268342,6 +269042,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3802096200407933529
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -268662,6 +269364,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8018417159794668095
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -269065,6 +269769,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4142433901679680704
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -270133,6 +270839,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &409410860391446516
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -270704,6 +271412,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6939314709098501051
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -271522,6 +272232,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &28283457567976316
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -271842,6 +272554,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1426698989445998791
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -272245,6 +272959,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &958729415017200046
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -273063,6 +273779,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4411276149640386295
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -273632,6 +274350,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &313210984034754056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -274035,6 +274755,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3987273216598869779
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -275269,6 +275991,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4342959343963447988
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -276087,6 +276811,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3556665670788401030
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -276739,6 +277465,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6238287065526882376
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -277059,6 +277787,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7332825241935608133
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -277628,6 +278358,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4317100809962183447
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -278199,6 +278931,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5052095705844395282
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -279936,6 +280670,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &933773098140713341
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -280505,6 +281241,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6760175973801217113
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -280908,6 +281646,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3466424132279477649
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -281311,6 +282051,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5459349767329740307
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -281776,6 +282518,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3779411882856941870
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -282096,6 +282840,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1882079895282018389
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -282748,6 +283494,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3578135686728177044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -283680,6 +284428,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2007706965710707270
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -284249,6 +284999,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &9086463912025328278
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -285849,6 +286601,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &855289323623614610
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -286252,6 +287006,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7365299249257365069
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -286904,6 +287660,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8898873014725427501
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -287556,6 +288314,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2613355584893067379
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -288129,6 +288889,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6139509856168853820
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -288449,6 +289211,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1227100241294372931
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -288769,6 +289533,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7189116612769170413
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -289089,6 +289855,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3228699155357981354
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -289835,6 +290603,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3032809704670427237
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -290404,6 +291174,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8353866739758578920
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -291222,6 +291994,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1659969907235572852
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -291730,6 +292504,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5904759904410088567
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -294021,6 +294797,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8576130227876891737
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -294424,6 +295202,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6278941353803809592
 MonoBehaviour:
   m_ObjectHideFlags: 0

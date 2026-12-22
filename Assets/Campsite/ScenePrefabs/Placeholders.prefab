@@ -3231,6 +3231,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5348728205384356140
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3308,6 +3310,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8390657
   fixedTick: {fileID: 1356523589883909732}
+  watchRange: 60
 --- !u!114 &2273997444668795660
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3365,6 +3368,7 @@ MonoBehaviour:
   halfLen: 0.75
   endZone: 0.3
   stillSeconds: 2.5
+  farFreeze: 30
   stillGo: {fileID: 6959311959922862354}
   stillFilter: {fileID: 5693066394128234931}
 --- !u!114 &9051885663256539129
@@ -6641,6 +6645,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4075020339237697759
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6733,6 +6739,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8390657
   fixedTick: {fileID: 627128899825132165}
+  watchRange: 60
 --- !u!114 &5688998075792736090
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7431,7 +7438,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6671206836266331457}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: -6698788794022497825, guid: da9d625a8d601d049806c881474c7bd7, type: 3}
 --- !u!23 &4049455814240222643
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -7545,7 +7552,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6747017941951626770}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: -6698788794022497825, guid: da9d625a8d601d049806c881474c7bd7, type: 3}
 --- !u!23 &7799936390443092283
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -8481,7 +8488,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7921884162300367550}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: -6698788794022497825, guid: da9d625a8d601d049806c881474c7bd7, type: 3}
 --- !u!23 &2758532057547383416
 MeshRenderer:
   m_ObjectHideFlags: 0

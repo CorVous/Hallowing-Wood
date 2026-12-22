@@ -570,6 +570,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2964253407546751915
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3462,6 +3464,8 @@ MonoBehaviour:
   near: 20
   parts: []
   partsNear: 20
+  blocked: 0
+  boardMat: {fileID: 0}
 --- !u!114 &7384198510176189678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7340,7 +7344,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 877360106941579314}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 1403881602340314749, guid: da9d625a8d601d049806c881474c7bd7, type: 3}
 --- !u!23 &6814969226242082897
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -10234,6 +10238,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7966387577478548471
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11336,7 +11342,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1253825214548889696}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 8397338241253183651, guid: da9d625a8d601d049806c881474c7bd7, type: 3}
 --- !u!23 &8068862642560755964
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -12175,6 +12181,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6821391480906715803
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13179,6 +13187,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4944262138081828476
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13574,6 +13584,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5114524811538999687
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13894,6 +13906,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8849159033205492674
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14830,6 +14844,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8150247974862145483
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16141,6 +16157,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6781441442693700019
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17906,6 +17924,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2617636236478626985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19964,6 +19984,8 @@ MonoBehaviour:
   near: 20
   parts: []
   partsNear: 20
+  blocked: 0
+  boardMat: {fileID: 0}
 --- !u!114 &8245882370358984117
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22221,6 +22243,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &959167489295860517
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23095,6 +23119,8 @@ MonoBehaviour:
   near: 20
   parts: []
   partsNear: 20
+  blocked: 0
+  boardMat: {fileID: 0}
 --- !u!114 &1950048559037548329
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23761,6 +23787,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5227914741537507716
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24329,6 +24357,8 @@ MonoBehaviour:
   near: 20
   parts: []
   partsNear: 20
+  blocked: 0
+  boardMat: {fileID: 0}
 --- !u!114 &127626948633015193
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27440,6 +27470,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6382254891765563563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29914,6 +29946,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6756914101036470976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33027,6 +33061,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5955769791010461687
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33536,6 +33572,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6897022784970967011
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34738,7 +34776,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3695136869466051761}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 6621979258094461379, guid: da9d625a8d601d049806c881474c7bd7, type: 3}
 --- !u!23 &7964973864260707234
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -39393,6 +39431,8 @@ MonoBehaviour:
   near: 20
   parts: []
   partsNear: 20
+  blocked: 0
+  boardMat: {fileID: 0}
 --- !u!114 &3067011624411942087
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39590,6 +39630,7 @@ MonoBehaviour:
   fogLightDistanceNight: 260
   fogTopDensityDay: 0.011
   fogTopDensityNight: 0.011
+  wrapper: {fileID: 0}
   fogPointLightsDay: 0.5
   fogPointLightsNight: 0.25
   fogVolumesDay: 1
@@ -39597,6 +39638,8 @@ MonoBehaviour:
   fogNoiseScroll: {x: 0.02, y: 0.035, z: 0.012}
   rainManagers:
   - {fileID: 0}
+  tents: []
+  hookReach: 0.35
   fire: {fileID: 0}
   rainSkyNight: 0.3
   rainThresholdDay: 0
@@ -41227,6 +41270,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7224044969249108188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41547,6 +41592,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &174326651796760276
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43138,6 +43185,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7510468441089009169
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46655,6 +46704,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &2967594417201861360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47028,6 +47079,8 @@ MonoBehaviour:
   near: 20
   parts: []
   partsNear: 20
+  blocked: 0
+  boardMat: {fileID: 0}
 --- !u!114 &2460065929866302439
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47814,6 +47867,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7330787146506564456
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49090,7 +49145,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5131641304557008547}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 4504745790224152620, guid: da9d625a8d601d049806c881474c7bd7, type: 3}
 --- !u!23 &1971695745576207022
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -50048,6 +50103,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &8177704250527957377
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50593,6 +50650,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1250421262520587790
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51786,6 +51845,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6116130421096274704
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53057,6 +53118,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &363403617967878364
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53620,6 +53683,8 @@ MonoBehaviour:
   near: 20
   parts: []
   partsNear: 20
+  blocked: 0
+  boardMat: {fileID: 0}
 --- !u!114 &62886969117449155
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56331,6 +56396,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5405060959749838163
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58310,6 +58377,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &906308686325155681
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58630,6 +58699,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &9134617446868783033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -59869,6 +59940,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4589643326348560182
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60268,6 +60341,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3572049084692076549
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62960,6 +63035,8 @@ MonoBehaviour:
   near: 20
   parts: []
   partsNear: 20
+  blocked: 0
+  boardMat: {fileID: 0}
 --- !u!114 &1510809296059443362
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67376,6 +67453,8 @@ MonoBehaviour:
   near: 20
   parts: []
   partsNear: 20
+  blocked: 0
+  boardMat: {fileID: 0}
 --- !u!114 &6323173087647410112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67518,7 +67597,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7239638027875347745}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 4977282042215029326, guid: da9d625a8d601d049806c881474c7bd7, type: 3}
 --- !u!23 &885784440670738504
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -68022,6 +68101,8 @@ MonoBehaviour:
   near: 20
   parts: []
   partsNear: 20
+  blocked: 0
+  boardMat: {fileID: 0}
 --- !u!114 &6159101971151796106
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69589,6 +69670,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &4134045181788994641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71897,6 +71980,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1727434489940276287
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72363,6 +72448,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6421443084594873444
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72683,6 +72770,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7187607066309153832
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73585,7 +73674,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7959437004918231255}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 5577267809173896773, guid: da9d625a8d601d049806c881474c7bd7, type: 3}
 --- !u!23 &795306876137250859
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -77114,6 +77203,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &6737795910577245812
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79892,6 +79983,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &433823974644325481
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81688,6 +81781,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7111533675342485994
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82355,6 +82450,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1590690898746937652
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -83430,6 +83527,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &5396176595656815687
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -84627,6 +84726,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &354192530248495355
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -84947,6 +85048,8 @@ MonoBehaviour:
     m_Bits: 8521729
   all: []
   perFrame: 3
+  okHere: 0
+  okPos: {x: 0, y: 0, z: 0}
 --- !u!114 &7278238291454781523
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87242,6 +87345,8 @@ MonoBehaviour:
   near: 20
   parts: []
   partsNear: 20
+  blocked: 0
+  boardMat: {fileID: 0}
 --- !u!114 &2564457493411958633
 MonoBehaviour:
   m_ObjectHideFlags: 0
