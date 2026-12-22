@@ -1,760 +1,468 @@
-# Builds the 4-person dome tent for Assets/CampfireTent (all geometry procedural, see tent_geo.py) and renders previews.
-#   tent_pitch.fbx  body (outer+inner skin, lift loops; blend shapes "mid" and "down"), door panel (same shapes),
-#                   pole arcs 0/1 (segmented with ferrules + body clips; same shapes), fly back/front (static, with
-#                   guy-out loops, guy lines and stakes), corner hardware (webbing, grommet, buckle, stake loop),
-#                   rolled-up door, floor slab
-#   tent_parts.fbx  shepherd's-hook stake, stuff sack, folded pole, straight pole, folded fly, zip pull, lift tab
-# Unity: blend shape 0 "mid" = raise 0.5, 1 "down" = raise 0 (poles in, lying); base mesh = standing.
-# Axis: built in Unity coordinates. FBX forward -Z up Y + bake_space_transform, Unity bakeAxisConversion: Blender
-# (x, y, z) arrives in Unity as (x, z, y) (seen in Cor's 12-03 VR run: with the old Blender point (-X, -Z, Y) the whole
-# tent arrived turned 180 degrees, door at -Z, so the door tab, the doorway collider and the corner loops were on the
-# wrong side). Blender point = (X, Z, Y) now (round 13).
-# Usage: blender -b --factory-startup -P make_tent.py -- <models out> <textures dir> <renders dir> [render]
-import bpy, bmesh, sys, os, json, math
+# Models the two-pole dome tent for Assets/CampfireTent from code (12-21 redesign; shape in tent_geo.py).
+#   tent_pitch.fbx  tent_body (panels, roof cap, windows, zipper, pockets; blend shapes "mid" raise 0.5 and "down"
+#                   raise 0), tent_door (same shapes), tent_pole_0/1 (same shapes), tent_corner, tent_door_roll, tent_floor
+#   tent_parts.fbx  tent_stake, tent_sack, tent_pole_straight, tent_pole_folded, tent_zip, tent_hook, tent_roll
+# Each model is split into one mesh per material, <model>__<material>. The TentKits prefab points at these mesh names, so
+# keep the names and the pivots. Grab points, grommets, the stake hole and the pole length are TentManager's numbers.
+# Built in Unity coordinates; Blender point = (x, z, y) with bake_space_transform and Unity's bakeAxisConversion.
+# Usage: blender -b --factory-startup -P make_tent.py -- <models dir>
+import bpy, sys, os, json, math
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tent_geo import *
-
-argv = sys.argv[sys.argv.index("--") + 1:]
-OUT, TEX, REN = argv[0], argv[1], argv[2]
-RENDER = len(argv) > 3 and argv[3] == "render"
-os.makedirs(OUT, exist_ok=True); os.makedirs(REN, exist_ok=True)
-RS = (1.0, 0.5, 0.0)          # base, mid, down
+OUT = sys.argv[sys.argv.index("--") + 1]
+RS = (1.0, 0.5, 0.0)
 report = {}
-
-
-def to_b(P): P = np.asarray(P, float); return np.stack([P[:, 0], P[:, 2], P[:, 1]], 1)
-
-
-def clear():
-    for o in list(bpy.data.objects): bpy.data.objects.remove(o)
-    for m in list(bpy.data.meshes): bpy.data.meshes.remove(m)
-
-
-def mat(name):
-    return bpy.data.materials.get(name) or bpy.data.materials.new(name)
+DARK = (0.5, 0.012)            # a charcoal spot of the body texture (the tub), for trim that must ride in the body mesh
+V3 = lambda *a: np.array(a, float)
+unit = lambda v: v / max(np.linalg.norm(v), 1e-9)
 
 
 class MB:
-    """mesh builder in Unity coordinates; shapes = one vertex list per raise state"""
-    def __init__(self, nshapes=1):
-        self.S = [[] for _ in range(nshapes)]; self.F = []; self.M = []; self.uv0 = []; self.uv1 = []
+    """mesh builder; every vertex has one position per shape"""
+    def __init__(self, n=1): self.n = n; self.S = [[] for _ in range(n)]; self.F = []; self.M = []; self.u0 = []; self.u1 = []
 
-    def nv(self): return len(self.S[0])
+    def v(self, ps, uv=(.5, .5), uv1=None):
+        ps = list(ps) if isinstance(ps, (list, tuple)) else [ps]
+        for k in range(self.n): self.S[k].append(np.asarray(ps[k if len(ps) > 1 else 0], float))
+        self.u0.append(uv); self.u1.append(uv if uv1 is None else uv1); return len(self.u0) - 1
 
-    def add_v(self, ps, uv0=(0, 0), uv1=None):
-        for k in range(len(self.S)): self.S[k].append(tuple(float(t) for t in ps[k if len(ps) > 1 else 0]))
-        self.uv0.append(tuple(uv0)); self.uv1.append(tuple(uv1 if uv1 is not None else uv0))
-        return self.nv() - 1
-
-    def tri(self, a, b, c, m=0): self.F.append((a, b, c)); self.M.append(m)
-
-    def quad(self, a, b, c, d, m=0): self.F.append((a, b, c, d)); self.M.append(m)
-
-    def ntris(self): return sum(len(f) - 2 for f in self.F)
+    def f(self, *ids, m=0): 
+        if len(set(ids)) > 2: self.F.append(ids); self.M.append(m)
 
 
-def build(name, mb, matnames, shape_names=("mid", "down"), recalc=False):
-    me = bpy.data.meshes.new(name)
-    vb = to_b(mb.S[0])
-    faces = [tuple(reversed(f)) for f in mb.F]          # the axis swap mirrors: keep outward winding
-    me.from_pydata(vb.tolist(), [], faces); me.update()
-    for n in matnames: me.materials.append(mat(n))
-    me.polygons.foreach_set("material_index", mb.M)
-    me.polygons.foreach_set("use_smooth", [True] * len(faces))
-    for lname, uvs in (("UV0", mb.uv0), ("UV1", mb.uv1)):
-        lay = me.uv_layers.new(name=lname)
-        vi = np.zeros(len(me.loops), int); me.loops.foreach_get("vertex_index", vi)
-        arr = np.asarray(uvs, float)[vi]
-        lay.data.foreach_set("uv", arr.ravel())
-    if recalc:
-        bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
-    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
-    if len(mb.S) > 1:
-        o.shape_key_add(name="Basis")
-        for k, sn in enumerate(shape_names):
-            sk = o.shape_key_add(name=sn, from_mix=False)
-            sk.data.foreach_set("co", to_b(mb.S[k + 1]).ravel())
-    report[name] = {"tris": mb.ntris(), "verts": mb.nv()}
-    print("MESH", name, mb.ntris(), "tris")
-    return o
+# ---------------------------------------------------------------- general pieces
+def frames(cs, ref=None):
+    """parallel-transported frames along a polyline"""
+    cs = [np.asarray(c, float) for c in cs]; out = []; n = None
+    for i in range(len(cs)):
+        t = unit(cs[min(i + 1, len(cs) - 1)] - cs[max(i - 1, 0)])
+        if n is None: n = np.asarray(ref, float) if ref is not None else (V3(0, 1, 0) if abs(t[1]) < .9 else V3(1, 0, 0))
+        n = unit(n - t * n.dot(t)); out.append((cs[i], t, n, np.cross(t, n)))
+    return out
 
 
-# ================================================= body ===========================================================
-NG = 40
-ga = np.linspace(-1, 1, NG + 1)
+def tube(mb, paths, radii, sides, m=0, cap=True, uvl=0.1, uv=None, flat=1.0, ref=None):
+    """paths: one polyline per shape (or one); radii: number or per point"""
+    paths = [paths] if not isinstance(paths[0][0], (list, tuple, np.ndarray)) else paths
+    fr = [frames(p, ref) for p in paths]; n = len(paths[0]); rings = []; l = 0
+    rad = [radii] * n if np.isscalar(radii) else list(radii)
+    for i in range(n):
+        if i: l += np.linalg.norm(fr[0][i][0] - fr[0][i - 1][0])
+        ring = []
+        for j in range(sides + 1):
+            a = 2 * math.pi * j / sides
+            ring.append(mb.v([c + (nn * math.cos(a) * flat + b * math.sin(a)) * rad[i] for c, t, nn, b in (x[i] for x in fr)],
+                             uv or (j / sides, l / uvl), (j / sides * 2, l / uvl)))
+        rings.append(ring)
+    for i in range(n - 1):
+        for j in range(sides): mb.f(rings[i][j], rings[i][j + 1], rings[i + 1][j + 1], rings[i + 1][j], m=m)
+    if cap:
+        for e, sg in ((0, 1), (n - 1, -1)):
+            ids = [mb.v([mb.S[k][q] for k in range(mb.n)], uv or (.5, .5)) for q in rings[e][:-1]]
+            mb.f(*(ids[::-1] if sg > 0 else ids), m=m)
 
 
-def snap_door(a, b):
-    """moves grid points close to the D outline onto it (smooth door edge)"""
-    A2, B2 = np.meshgrid(a, b, indexing="ij")
-    X, Y, Z = body(A2, B2, 1.0)
-    cell = 1.6 / NG
-    for _ in range(8):
-        X, Y, Z = body(A2, B2, 1.0)
-        sd = door_sd(X, Y)
-        near = (Z > 0.35 * H) & (np.abs(sd) < 0.06) & (np.abs(A2) < 0.999) & (np.abs(B2) < 0.999)
-        e = 1e-4
-        Xa, Ya, _ = body(A2 + e, B2, 1.0); Xb, Yb, _ = body(A2, B2 + e, 1.0)
-        ga_ = (door_sd(Xa, Ya) - sd) / e; gb_ = (door_sd(Xb, Yb) - sd) / e
-        g2 = ga_ ** 2 + gb_ ** 2 + 1e-12
-        step_a = -sd * ga_ / g2; step_b = -sd * gb_ / g2
-        ok = near & (np.abs(step_a) < cell * 0.6) & (np.abs(step_b) < cell * 0.6)
-        A2 = np.where(ok, A2 + step_a, A2); B2 = np.where(ok, B2 + step_b, B2)
-    return A2, B2
+def box(mb, c, size, m=0, ax=None, uv=(.5, .5), bev=0.0):
+    """box with split edges; ax = three axes; bev chamfers the four edges along the third axis"""
+    ax = np.eye(3) if ax is None else np.array([unit(np.asarray(a, float)) for a in ax]); hx, hy, hz = np.asarray(size, float) / 2
+    b = min(bev, hx * .9, hy * .9)
+    pr = [(-hx + b, -hy), (hx - b, -hy), (hx, -hy + b), (hx, hy - b), (hx - b, hy), (-hx + b, hy), (-hx, hy - b), (-hx, -hy + b)] if b else [(-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy)]
+    P = lambda x, y, z: np.asarray(c, float) + ax[0] * x + ax[1] * y + ax[2] * z
+    n = len(pr); flip = np.dot(np.cross(ax[0], ax[1]), ax[2]) < 0
+    def face(ps): 
+        ids = [mb.v(p, uv) for p in ps]; mb.f(*(ids[::-1] if flip else ids), m=m)
+    for i in range(n):
+        a, d = pr[i], pr[(i + 1) % n]; face([P(*a, -hz), P(*d, -hz), P(*d, hz), P(*a, hz)])
+    face([P(*a, hz) for a in pr]); face([P(*a, -hz) for a in pr[::-1]])
 
 
-A2, B2 = np.meshgrid(ga, ga, indexing="ij")   # plain grid: the D door is cut exactly by clip_skin (round 13, #12)
-SHAPES = [np.array(body(A2, B2, r)) for r in RS]                        # 3 x (3, n, n)
-NORMS = [body_normal(A2, B2, r) for r in RS]
-sdv = door_sd(SHAPES[0][0], SHAPES[0][1])
-frontv = SHAPES[0][2] > 0.35 * H
-
-
-def uv1_metric(P):
-    """cumulative arc length along the grid lines of the standing shape, in 5 cm ripstop tiles"""
-    X, Y, Z = P
-    da = np.sqrt(np.diff(X, axis=0) ** 2 + np.diff(Y, axis=0) ** 2 + np.diff(Z, axis=0) ** 2)
-    db = np.sqrt(np.diff(X, axis=1) ** 2 + np.diff(Y, axis=1) ** 2 + np.diff(Z, axis=1) ** 2)
-    ua = np.concatenate([np.zeros((1, P.shape[2])), np.cumsum(da, 0)], 0)
-    vb = np.concatenate([np.zeros((P.shape[1], 1)), np.cumsum(db, 1)], 1)
-    return ua / 0.05, vb / 0.05
-
-
-U1a, U1b = uv1_metric(SHAPES[0])
-
-
-def skin(mb, pick_face, inset=0.004, matidx=0):
-    """outer and inner skin over the grid quads pick_face(i, j) accepts"""
-    idx = {}
-    for side in (0, 1):
-        ids = -np.ones((NG + 1, NG + 1), int)
-        for i in range(NG):
-            for j in range(NG):
-                if not pick_face(i, j): continue
-                for (ii, jj) in ((i, j), (i + 1, j), (i, j + 1), (i + 1, j + 1)):
-                    if ids[ii, jj] >= 0: continue
-                    ps = []
-                    for k in range(3):
-                        p = SHAPES[k][:, ii, jj] - (NORMS[k][:, ii, jj] * inset if side else 0)
-                        ps.append(p)
-                    ids[ii, jj] = mb.add_v(ps, ((A2[ii, jj] + 1) / 2, (B2[ii, jj] + 1) / 2), (U1a[ii, jj], U1b[ii, jj]))
-        for i in range(NG):
-            for j in range(NG):
-                if not pick_face(i, j): continue
-                v00, v10, v01, v11 = ids[i, j], ids[i + 1, j], ids[i, j + 1], ids[i + 1, j + 1]
-                ac, bc = (ga[i] + ga[i + 1]) / 2, (ga[j] + ga[j + 1]) / 2
-                if ac * bc > 0: tris = [(v00, v01, v11), (v00, v11, v10)]     # split along the a=b diagonal
-                else: tris = [(v00, v01, v10), (v10, v01, v11)]
-                for t in tris:
-                    if side: t = (t[0], t[2], t[1])
-                    mb.tri(*t, m=matidx)
-
-
-def face_in_door(i, j):
-    c = [(i, j), (i + 1, j), (i, j + 1), (i + 1, j + 1)]
-    if not all(frontv[q] for q in c): return False
-    sdc = door_sd(np.mean([SHAPES[0][0][q] for q in c]), np.mean([SHAPES[0][1][q] for q in c]))
-    return sdc < 0
-
-
-def sd_ab(a, b):
-    """door signed distance at body parameter (a, b) (standing shape); off the front wall: far outside"""
-    X, Y, Z = body(np.array(a, float), np.array(b, float), 1.0)
-    return float(door_sd(X, Y)) if float(Z) > 0.35 * H else 9.0
-
-
-def clip_skin(mb, want_door, inset=0.004, matidx=0):
-    """outer and inner skin of the whole grid cut exactly along the D door outline (Cor 12-03 #12: the old whole-quad
-    split left a stray body triangle in the doorway and a gap at its top). Triangles crossing the outline are split at
-    sd = 0 (found by bisection in (a, b)); the new vertices are evaluated on the surface for every raise shape, so the
-    body (want_door False) and the door panel (True) meet edge to edge in all three shapes."""
-    eps = 2e-4
-    SD = np.vectorize(sd_ab)(A2, B2)
-    for side in (0, 1):
-        cache = {}
-
-        def vert(key, a, b, u1):
-            if key in cache: return cache[key]
-            ps = []
-            for k in range(3):
-                p = np.array(body(np.array(a), np.array(b), RS[k]), float)
-                if side: p = p - np.array(body_normal(np.array(a), np.array(b), RS[k]), float) * inset
-                ps.append(p)
-            cache[key] = mb.add_v(ps, ((a + 1) / 2, (b + 1) / 2), u1)
-            return cache[key]
-
-        def gv(i, j):
-            return {"key": ("g", i, j), "a": A2[i, j], "b": B2[i, j], "s": SD[i, j], "u1": (U1a[i, j], U1b[i, j])}
-
-        def cut(p, q):
-            key = ("e",) + tuple(sorted((p["key"], q["key"])))
-            lo, hi = 0.0, 1.0
-            sp = p["s"]
-            for _ in range(40):
-                t = (lo + hi) / 2
-                st = sd_ab(p["a"] + (q["a"] - p["a"]) * t, p["b"] + (q["b"] - p["b"]) * t)
-                if (st < 0) == (sp < 0): lo = t
-                else: hi = t
-            t = (lo + hi) / 2
-            return {"key": key, "a": p["a"] + (q["a"] - p["a"]) * t, "b": p["b"] + (q["b"] - p["b"]) * t, "s": 0.0,
-                    "u1": tuple(p["u1"][m] + (q["u1"][m] - p["u1"][m]) * t for m in range(2))}
-
-        def emit(poly):
-            if len(poly) < 3: return
-            ids = [vert(v["key"], v["a"], v["b"], v["u1"]) for v in poly]
-            for k in range(1, len(ids) - 1):
-                t = (ids[0], ids[k], ids[k + 1])
-                if len(set(t)) < 3: continue
-                if side: t = (t[0], t[2], t[1])
-                mb.tri(*t, m=matidx)
-
-        for i in range(NG):
-            for j in range(NG):
-                v00, v10, v01, v11 = gv(i, j), gv(i + 1, j), gv(i, j + 1), gv(i + 1, j + 1)
-                ac, bc = (ga[i] + ga[i + 1]) / 2, (ga[j] + ga[j + 1]) / 2
-                tris = [(v00, v01, v11), (v00, v11, v10)] if ac * bc > 0 else [(v00, v01, v10), (v10, v01, v11)]
-                for tri in tris:
-                    cls = [0 if abs(v["s"]) <= eps else (1 if v["s"] > 0 else -1) for v in tri]
-                    if -1 not in cls:
-                        if not want_door: emit(list(tri))
-                        continue
-                    if 1 not in cls:
-                        if want_door: emit(list(tri))
-                        continue
-                    pos, neg = [], []
-                    for k in range(3):
-                        p, q = tri[k], tri[(k + 1) % 3]
-                        cp, cq = cls[k], cls[(k + 1) % 3]
-                        if cp >= 0: pos.append(p)
-                        if cp <= 0: neg.append(p)
-                        if cp * cq < 0:
-                            c = cut(p, q); pos.append(c); neg.append(c)
-                    emit(neg if want_door else pos)
-
-
-def frame(k, a, b):
-    p = np.array(body(np.array(a), np.array(b), RS[k]), float)
-    n = body_normal(np.array(a), np.array(b), RS[k]); n = np.array(n, float)
-    e = 1e-3
-    ta = np.array(body(np.array(a + e), np.array(b), RS[k])) - np.array(body(np.array(a - e), np.array(b), RS[k]))
-    ta = ta / np.linalg.norm(ta)
-    tb = np.cross(n, ta); tb /= np.linalg.norm(tb)
-    return p, n, ta, tb
-
-
-def ribbon_loop(mb, k_frames, radius, width, m, segs=8, sweep=math.pi):
-    """a webbing loop standing out of the surface: semicircle in the (ta, n) plane, width along tb"""
-    base = mb.nv()
-    rows = []
-    for s in range(segs + 1):
-        th = sweep * s / segs
-        row = []
-        for side in (-1, 1):
-            ps = []
-            for (p, n, ta, tb) in k_frames:
-                ps.append(p + ta * radius * math.cos(th) + n * (radius * math.sin(th) + 0.002) + tb * side * width / 2)
-            row.append(mb.add_v(ps, (0.5, 0.5)))
-        rows.append(row)
-    for s in range(segs):
-        a0, a1 = rows[s]; b0, b1 = rows[s + 1]
-        mb.quad(a0, b0, b1, a1, m); mb.quad(a1, b1, b0, a0, m)     # both sides
-
-
-body_mb = MB(3)
-clip_skin(body_mb, False)
-lift_report = []
-for (la, lb) in LIFT:
-    fr = [frame(k, la, lb) for k in range(3)]
-    ribbon_loop(body_mb, fr, 0.03, 0.025, 1)
-    lift_report.append([[round(float(t), 4) for t in (fr[k][0] + fr[k][1] * 0.045)] for k in range(3)])
-report["lift"] = lift_report       # tab grab point at raise 1, 0.5, 0 (local)
-door_mb = MB(3)
-clip_skin(door_mb, True)
-
-# ================================================= poles ==========================================================
-def arc_s(d, r=1.0, n=2001):
-    s = np.linspace(-1, 1, n); P = np.array(pole(d, s, r))
-    L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=1), axis=0))])
-    return s, L
-
-
-def ring(mb, centers, tangents, nP, radius, sides, uvv, m):
-    ids = []
-    for q in range(sides):
-        th = 2 * math.pi * q / sides
-        ps = []
-        for c, t in zip(centers, tangents):
-            e2 = np.cross(t, nP); e2 /= np.linalg.norm(e2)
-            ps.append(c + (nP * math.cos(th) + e2 * math.sin(th)) * radius)
-        ids.append(mb.add_v(ps, (q / sides, uvv)))
-    return ids
-
-
-def tube(mb, rings, m_of, sides, cap=False):
-    """rings: list of id lists; m_of(segment index) material"""
-    for k in range(len(rings) - 1):
-        a, b = rings[k], rings[k + 1]
-        for q in range(sides):
-            q2 = (q + 1) % sides
-            mb.quad(a[q], a[q2], b[q2], b[q], m_of(k))
-
-
-def pole_mesh(d):
-    mb = MB(3)
-    s, L = arc_s(d)
-    total = L[-1]
-    sec = total / 9
-    nP = np.array([1.0, 0, 1.0]) / math.sqrt(2) if d == 0 else np.array([1.0, 0, -1.0]) / math.sqrt(2)
-    def s_at(l): return float(np.interp(l, L, s))
-    marks = []                                  # (length, radius, material)
-    base = list(np.linspace(0, total, 90))
-    fer = [sec * k for k in range(1, 9)]
-    ev = []
-    for l in base: ev.append((l, POLE_R, 0))
-    for f in fer:
-        ev += [(f - 0.02, POLE_R, 1), (f - 0.019, POLE_R + 0.0011, 1), (f + 0.019, POLE_R + 0.0011, 1), (f + 0.02, POLE_R, 0)]
-    for e_ in (0.0, total):
-        sgn = 1 if e_ == 0 else -1
-        ev += [(e_ + sgn * 0.001, POLE_R + 0.0008, 1), (e_ + sgn * 0.03, POLE_R + 0.0008, 1), (e_ + sgn * 0.031, POLE_R, 0)]
-    ev = sorted([x for x in ev if -1e-6 <= x[0] <= total + 1e-6], key=lambda x: x[0])
-    rings = []; mats = []
-    for (l, rad, m) in ev:
-        sv = s_at(l)
-        cs, ts = [], []
-        for k in range(3):
-            c = np.array(pole(d, np.array(sv), RS[k]), float)
-            c2 = np.array(pole(d, np.array(min(sv + 1e-3, 1.0)), RS[k]), float); c1 = np.array(pole(d, np.array(max(sv - 1e-3, -1.0)), RS[k]), float)
-            t = c2 - c1; t /= np.linalg.norm(t)
-            cs.append(c); ts.append(t)
-        rings.append(ring(mb, cs, ts, nP, rad, 8, l / 0.1, 0)); mats.append(m)
-    tube(mb, rings, lambda k: 1 if (mats[k] == 1 and mats[k + 1] == 1) else 0, 8)
-    # body clips every CLIP_STEP (and a hub clip where pole 1 crosses over pole 0)
-    clips = [l for l in np.arange(0.35, total - 0.3, CLIP_STEP)]
-    if d == 1: clips.append(total / 2)
-    for l in clips:
-        hub = d == 1 and abs(l - total / 2) < 1e-6
-        half = 0.022 if hub else 0.016
-        rr = POLE_R + (0.0065 if hub else 0.0035)
-        rs_ = []
-        for dl_, rad in ((-half, POLE_R + 0.0005), (-half + 0.003, rr), (half - 0.003, rr), (half, POLE_R + 0.0005)):
-            sv = s_at(l + dl_)
-            cs, ts = [], []
-            for k in range(3):
-                c = np.array(pole(d, np.array(sv), RS[k]), float)
-                c2 = np.array(pole(d, np.array(min(sv + 1e-3, 1.0)), RS[k]), float); c1 = np.array(pole(d, np.array(max(sv - 1e-3, -1.0)), RS[k]), float)
-                t = c2 - c1; t /= np.linalg.norm(t); cs.append(c); ts.append(t)
-            rs_.append(ring(mb, cs, ts, nP, rad, 6, 0, 2))
-        tube(mb, rs_, lambda k: 2, 6)
-    report["pole_length_standing"] = round(float(total), 3)
-    return mb
-
-
-# ================================================== fly ===========================================================
-NF = 40
-fa = np.linspace(-1, 1, NF + 1)
-FA, FB = np.meshgrid(fa, fa, indexing="ij")
-FP = np.array(fly(FA, FB))
-e = 1e-3
-FPa = np.array(fly(np.clip(FA + e, -1, 1), FB)) - np.array(fly(np.clip(FA - e, -1, 1), FB))
-FPb = np.array(fly(FA, np.clip(FB + e, -1, 1))) - np.array(fly(FA, np.clip(FB - e, -1, 1)))
-FN = np.cross(FPa, FPb, axis=0); FN /= np.maximum(np.linalg.norm(FN, axis=0), 1e-9)
-FN *= np.sign(np.sum(FN * FP, axis=0))
-FU1a, FU1b = uv1_metric(FP)
-
-
-def fly_front_face(i, j):
-    c = FP[:, i:i + 2, j:j + 2].reshape(3, -1).mean(1)
-    return c[2] > H * 0.62 and abs(c[0]) < 0.5
-
-
-def fly_skin(mb, pick):
-    for side in (0, 1):
-        ids = -np.ones((NF + 1, NF + 1), int)
-        for i in range(NF):
-            for j in range(NF):
-                if not pick(i, j): continue
-                for (ii, jj) in ((i, j), (i + 1, j), (i, j + 1), (i + 1, j + 1)):
-                    if ids[ii, jj] < 0:
-                        p = FP[:, ii, jj] - (FN[:, ii, jj] * 0.003 if side else 0)
-                        ids[ii, jj] = mb.add_v([p], ((FA[ii, jj] + 1) / 2, (FB[ii, jj] + 1) / 2), (FU1a[ii, jj], FU1b[ii, jj]))
-        for i in range(NF):
-            for j in range(NF):
-                if not pick(i, j): continue
-                v00, v10, v01, v11 = ids[i, j], ids[i + 1, j], ids[i, j + 1], ids[i + 1, j + 1]
-                ac, bc = (fa[i] + fa[i + 1]) / 2, (fa[j] + fa[j + 1]) / 2
-                tris = [(v00, v01, v11), (v00, v11, v10)] if ac * bc > 0 else [(v00, v01, v10), (v10, v01, v11)]
-                for t in tris:
-                    mb.tri(*((t[0], t[2], t[1]) if side else t), m=0)
-
-
-def cyl(mb, p0, p1, rad, sides, m, uvv=(0, 1)):
-    p0 = np.asarray(p0, float); p1 = np.asarray(p1, float)
-    t = p1 - p0; L = np.linalg.norm(t); t /= L
-    ref = np.array([0, 1.0, 0]) if abs(t[1]) < 0.9 else np.array([1.0, 0, 0])
-    nP = np.cross(t, ref); nP /= np.linalg.norm(nP)
-    r0 = ring(mb, [p0], [t], nP, rad, sides, uvv[0], m); r1 = ring(mb, [p1], [t], nP, rad, sides, uvv[1], m)
-    tube(mb, [r0, r1], lambda k: m, sides)
-
-
-def stake_geo(mb, base, m, up=np.array([0, 1.0, 0]), out=np.array([0, 0, 1.0]), length=0.28, rod=0.0022):
-    """shepherd's hook stake: rod from base (tip) up, hook curling toward `out`"""
-    base = np.asarray(base, float)
-    top = base + up * length
-    pts = [base + up * 0.012, top]
-    tip = ring(mb, [base], [up], out, 0.0004, 6, 0, m)
-    rings = [tip]
-    for p in pts: rings.append(ring(mb, [p], [up], np.cross(up, out), rod, 6, 0, m))
-    R = 0.013
-    c = top + out * R
-    for k in range(1, 10):
-        th = math.pi * k / 9 * 1.15
-        p = c - out * R * math.cos(th) + up * R * math.sin(th)
-        t = out * math.sin(th) + up * math.cos(th)
-        rings.append(ring(mb, [p], [t], np.cross(up, out), rod, 6, 0, m))
-    tube(mb, rings, lambda k: m, 6)
-
-
-def fly_back_mesh():
-    mb = MB(1)
-    fly_skin(mb, lambda i, j: not fly_front_face(i, j))
-    # guy-out loops, lines and stakes; mats: 0 fly, 1 cord, 2 alu, 3 webbing
-    guys = []
-    for ga_, gb_ in GUY:
-        g = np.array([float(t) for t in fly(np.array(ga_), np.array(gb_))])
-        out = np.array([g[0], 0, g[2]]); out /= np.linalg.norm(out)
-        ground = g + out * 0.95; ground[1] = 0.0
-        a = g + out * 0.02
-        cyl(mb, a, ground + np.array([0, 0.06, 0]), 0.0018, 4, 1)
-        cyl(mb, g, a, 0.006, 4, 3)
-        stake_geo(mb, ground + np.array([0, -0.2, 0]) - out * 0.02, 2, out=-out)
-        guys.append([round(float(t), 3) for t in ground])
-    vt = np.array([float(t) for t in fly(np.array(0.0), np.array(1.0))])
-    stake_geo(mb, vt + np.array([0, -0.22, 0.03]), 2, out=np.array([0, 0, -1.0]))
-    report["guy_ground"] = guys
-    return mb
-
-
-def fly_roll_mesh():
-    """the vestibule's front panel rolled back to both sides of its opening (shown while the door is open)"""
-    mb = MB(1)
-    for sx in (-1, 1):
-        cs = []
-        for j in range(NF // 2, NF + 1):
-            X, Z = FP[0, :, j], FP[2, :, j]
-            i = int(np.argmin(np.abs(X - sx * 0.5)))
-            if Z[i] <= H * 0.62: continue
-            cs.append(FP[:, i, j] + FN[:, i, j] * 0.03)
-        cs = [np.array(c) for c in cs]
-        rings = []
-        for k, c in enumerate(cs):
-            t = cs[min(k + 1, len(cs) - 1)] - cs[max(k - 1, 0)]; t /= np.linalg.norm(t)
-            ref = np.array([1.0, 0, 0]); nP = ref - t * np.dot(ref, t); nP /= np.linalg.norm(nP)
-            rings.append(ring(mb, [c], [t], nP, 0.028 + 0.004 * math.sin(k * 1.9), 8, 0, 0))
-        tube(mb, rings, lambda k: 0, 8)
-        for k in (len(cs) // 3, 2 * len(cs) // 3):
-            torus(mb, cs[k], cs[k + 1] - cs[k - 1], 0.031, 0.003, 1, 10, 4)
-    mb.uv0 = [(0.5 + 0.03 * (k % 8) / 8, 0.27) for k in range(mb.nv())]
-    mb.uv1 = [(k % 8, k // 8) for k in range(mb.nv())]
-    return mb
-
-
-def fly_front_mesh():
-    mb = MB(1); fly_skin(mb, fly_front_face); return mb
-
-
-# ============================================ small static parts ==================================================
-def box(mb, c, size, m, uv=(0.5, 0.5)):
-    c = np.asarray(c, float); hx, hy, hz = np.asarray(size, float) / 2
-    vs = [mb.add_v([c + np.array([sx * hx, sy * hy, sz * hz])], uv) for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
-    q = lambda a, b, c_, d: mb.quad(vs[a], vs[b], vs[c_], vs[d], m)
-    # index = sx*4 + sy*2 + sz (0/1)
-    q(0, 1, 3, 2); q(4, 6, 7, 5); q(0, 4, 5, 1); q(2, 3, 7, 6); q(0, 2, 6, 4); q(1, 5, 7, 3)
-
-
-def torus(mb, c, axis, R, r, m, n1=12, n2=5):
-    c = np.asarray(c, float); axis = np.asarray(axis, float); axis /= np.linalg.norm(axis)
-    ref = np.array([1.0, 0, 0]) if abs(axis[0]) < 0.9 else np.array([0, 0, 1.0])
-    e1 = np.cross(axis, ref); e1 /= np.linalg.norm(e1); e2 = np.cross(axis, e1)
-    ids = [[mb.add_v([c + (e1 * math.cos(2 * math.pi * i / n1) + e2 * math.sin(2 * math.pi * i / n1)) * (R + r * math.cos(2 * math.pi * j / n2)) + axis * r * math.sin(2 * math.pi * j / n2)], (0.5, 0.5)) for j in range(n2)] for i in range(n1)]
+def torus(mb, c, axis, R, r, m, n1=16, n2=6):
+    axis = unit(np.asarray(axis, float)); e1 = unit(np.cross(axis, V3(1, 0, 0) if abs(axis[0]) < .9 else V3(0, 0, 1))); e2 = np.cross(axis, e1)
+    g = [[mb.v(np.asarray(c, float) + (e1 * math.cos(2 * math.pi * i / n1) + e2 * math.sin(2 * math.pi * i / n1)) * (R + r * math.cos(2 * math.pi * j / n2)) + axis * r * math.sin(2 * math.pi * j / n2)) for j in range(n2)] for i in range(n1)]
     for i in range(n1):
-        for j in range(n2):
-            a, b = ids[i][j], ids[(i + 1) % n1][j]; c_, d = ids[(i + 1) % n1][(j + 1) % n2], ids[i][(j + 1) % n2]
-            mb.quad(a, b, c_, d, m)
+        for j in range(n2): mb.f(g[i][j], g[(i + 1) % n1][j], g[(i + 1) % n1][(j + 1) % n2], g[i][(j + 1) % n2], m=m)
 
 
-CORNER_STAKE = 0.075   # the stake grommet: this far out along the diagonal from the corner (TentManager.stakeOut)
+# ---------------------------------------------------------------- fabric
+def uvs(p, s, q):
+    u, v = turn(p, s * q, s); y = float(pt(p, s, q)[1])
+    return ((float(winv(u)) + 1) / 2, (float(winv(v)) + 1) / 2), (H * s * q / .05, (y if s > .55 else 2 - H * s) / .05)
 
 
+_pt, _nrm, _C = pt, nrm, {}
+
+
+def _memo(fn, tag):
+    def g(p, s, q, r=1.0):
+        k = (tag, int(p), float(s), float(q), r)
+        if k not in _C: _C[k] = fn(p, s, q, r)
+        return _C[k]
+    return g
+
+
+pt, nrm = _memo(_pt, 0), _memo(_nrm, 1)
+
+
+def surf(p, s, q, off):
+    return [pt(p, s, q, r) + nrm(p, s, q, r) * off for r in RS]
+
+
+def grid(mb, p, S_, Q_, off, inward=False, cut=None, m=0):
+    """panel p over rows S_ x columns Q_, off = metres outward; cut = (sd(x, y), keep_inside) trims it along sd = 0"""
+    cache = {}; sd = cut[0] if cut else None
+    def V(s, q):
+        k = (round(s, 7), round(q, 7))
+        if k not in cache: cache[k] = mb.v(surf(p, s, q, off), *uvs(p, s, q))
+        return cache[k]
+    def val(s, q):
+        P = pt(p, s, q); return float(sd(P[0], P[1]))
+    def emit(poly):
+        ids = [V(*a) for a in poly]
+        for i in range(1, len(ids) - 1): mb.f(*((ids[0], ids[i + 1], ids[i]) if inward else (ids[0], ids[i], ids[i + 1])), m=m)
+    for i in range(len(S_) - 1):
+        for j in range(len(Q_) - 1):
+            c = [(S_[i], Q_[j]), (S_[i + 1], Q_[j]), (S_[i + 1], Q_[j + 1]), (S_[i], Q_[j + 1])]
+            if not cut: emit(c); continue
+            for tri in ((c[0], c[1], c[2]), (c[0], c[2], c[3])):
+                vs = [val(*a) * (-1 if cut[1] else 1) for a in tri]             # keep vs > 0
+                if min(vs) >= -1e-6: emit(tri); continue
+                if max(vs) <= 1e-6: continue
+                out = []
+                for a in range(3):
+                    b = (a + 1) % 3
+                    if vs[a] >= 0: out.append(tri[a])
+                    if vs[a] * vs[b] < 0:
+                        A_, B_ = np.array(tri[a]), np.array(tri[b]); lo, hi = 0., 1.
+                        if tri[a] > tri[b]: A_, B_ = B_, A_                     # same cut from both neighbours
+                        sg = val(*A_)
+                        for _ in range(26):
+                            mid = (lo + hi) / 2
+                            if val(*(A_ + (B_ - A_) * mid)) * sg > 0: lo = mid
+                            else: hi = mid
+                        out.append(tuple(A_ + (B_ - A_) * (lo + hi) / 2))
+                emit(out)
+
+
+def sq(x, y):
+    """front-style panel point at (across, height) -> (s, q)"""
+    s = float(finv(y)); return s, float(np.clip(x / (H * s), -.999, .999))
+
+
+def ribbon(mb, p, line, width, m, lift=.003, side=1, uv=(.5, .5), crown=.0015, closed=False, base=0.006, shift=0):
+    """a flat tape along line = [(s, q)] on panel p, outside (side 1) or inside (-1); crown raises its middle"""
+    n = len(line); rows = []
+    for i, (s, q) in enumerate(line):
+        a, b = (line[(i - 1) % n], line[(i + 1) % n]) if closed else (line[max(i - 1, 0)], line[min(i + 1, n - 1)])
+        ps = [[] for _ in range(4)]
+        for r in RS:
+            c = pt(p, s, q, r); nn = nrm(p, s, q, r); t = pt(p, *b, r) - pt(p, *a, r); t = unit(t - nn * nn.dot(t)); w_ = np.cross(nn, t)
+            o = nn * side; h0 = 0 if side > 0 else base + .0035      # the inner skin is coarser: clear its flats
+            for k, (e, h) in enumerate(((-.5, .0006 if side > 0 else -.003), (-.22, lift + crown), (.22, lift + crown), (.5, .0006 if side > 0 else -.003))): ps[k].append(c + o * (h0 + h) + w_ * (e * width + shift))
+        rows.append([mb.v(x, uv, (k * width / .15, i * .2)) for k, x in enumerate(ps)])
+    for i in range(n if closed else n - 1):
+        for k in range(3):
+            a = rows[i][k], rows[i][k + 1], rows[(i + 1) % n][k + 1], rows[(i + 1) % n][k]
+            mb.f(*(a if side < 0 else a[::-1]), m=m)
+
+
+def arc_door(n=30, grow=0.0):
+    th = np.linspace(-math.pi / 2, math.pi / 2, n)
+    return [sq(DX0 + (DRX + grow) * math.cos(a), DY0 + (DRY + grow) * math.sin(a)) for a in th]
+
+
+BODY, WEB = 0, 1
+Sr = lambda n: [float(x) for x in w(np.linspace(0, 1, n + 1))]
+Ql = lambda n: [float(x) for x in np.linspace(-1, 1, n + 1)]
+body = MB(3); door = MB(3)
+for p in range(4):
+    cut = (door_sd, False) if p == 0 else None
+    grid(body, p, Sr(24), Ql(22 if p == 0 else 14), 0, cut=cut)
+    grid(body, p, Sr(20 if p == 0 else 12), Ql(18 if p == 0 else 10), -.006, inward=True, cut=cut)
+grid(door, 0, Sr(24), Ql(22), 0, cut=(door_sd, True)); grid(door, 0, Sr(24), Ql(22), -.006, inward=True, cut=(door_sd, True))
+
+# roof cap: a second skin over the poles, brow over the door, vent at the back
+for p in range(4):
+    NR, NQ = 9, 16; sk = []
+    for side, d in ((1, 0), (-1, -.004)):
+        g = []
+        for i in range(NR + 1):
+            row = []
+            for q in Ql(NQ):
+                s = float(cap_edge(p, q)) * (i / NR); o = float(cap_off(p, s, q)) + d
+                ps = []
+                for r in RS:
+                    n = nrm(p, s, q, r); up = V3(0, 1, 0); n = unit(n * min(1, s * 4) + up * max(0, 1 - s * 4) + up * .0)
+                    if abs(q) > .98: n = unit(nrm(p, s, q, r) + nrm((p + (1 if q > 0 else 3)) % 4, s, -q, r) + up * .02)   # both panels meet on the ridge
+                    ps.append(pt(p, s, q, r) + n * o * (.45 + .55 * r))
+                row.append(body.v(ps, *uvs(p, s, q)))
+            g.append(row)
+        for i in range(NR):
+            for j in range(NQ):
+                a = g[i][j], g[i + 1][j], g[i + 1][j + 1], g[i][j + 1]; body.f(*(a if side > 0 else a[::-1]))
+        sk.append(g)
+    # bound edge: a dark hem wrapped round both skins
+    rows = []
+    for j in range(NQ + 1):
+        a, b = sk[0][NR][j], sk[1][NR][j]; up = sk[0][NR - 1][j]; ps = [[] for _ in range(4)]
+        for k in range(3):
+            A_, B_, U_ = body.S[k][a], body.S[k][b], unit(body.S[k][up] - body.S[k][a]); n = unit(A_ - B_)
+            for e, x in enumerate((A_ + U_ * .016 + n * .0012, A_ - U_ * .003 + n * .0022, B_ - U_ * .003 - n * .0022, B_ + U_ * .016 - n * .0012)): ps[e].append(x)
+        rows.append([body.v(x) for x in ps])
+    for j in range(NQ):
+        for e in range(3): body.f(rows[j][e], rows[j][e + 1], rows[j + 1][e + 1], rows[j + 1][e], m=WEB)
+
+# windows: bound edges, a rolled-up storm flap under each sill with three ties
+y0, y1, qm = WIN
+for p in (1, 2, 3):
+    col = lambda y, k: (float(finv(y)), k * qm)
+    loop = [col(y0, k) for k in np.linspace(-1, 1, 11)] + [col(y, 1) for y in np.linspace(y0, y1, 7)[1:]] + [col(y1, k) for k in np.linspace(1, -1, 9)[1:]] + [col(y, -1) for y in np.linspace(y1, y0, 7)[1:-1]]
+    ribbon(body, p, loop, .024, WEB, lift=.0016, crown=.0004, closed=True); ribbon(body, p, loop, .024, WEB, lift=.0016, crown=.0004, side=-1, closed=True)
+    ss = float(finv(y0 - .045)); ks = np.linspace(-.97, .97, 15)
+    path = [[pt(p, ss, k * qm, r) + nrm(p, ss, k * qm, r) * .024 for k in ks] for r in RS]
+    rad = [.012] + [.021 + .0025 * math.sin(i * 2.1 + p) for i in range(1, 14)] + [.012]
+    tube(body, path, rad, 8, BODY, uv=uvs(p, float(finv(.34)), .3)[0])
+    for i in (2, 7, 12):
+        tube(body, [[P[i] + unit(P[i + 1] - P[i - 1]) * e for e in (-.007, .007)] for P in path], .0255, 9, WEB)
+
+# door: zipper round the curve, seam at the hinge, bound window, ties for the rolled door
+for sd in (1, -1):
+    ribbon(body, 0, arc_door(34, .008), .034, WEB, side=sd, lift=.0014, crown=.0004)
+    zp = arc_door(40, .003); zo = .0035 if sd > 0 else -.0125            # the coil on its tape
+    tube(body, [[pt(0, s, q, r) + nrm(0, s, q, r) * zo for s, q in zp] for r in RS], .0034, 6, WEB)
+    ribbon(body, 0, [sq(DX0 - .008, y) for y in np.linspace(DY0 - DRY, DY0 + DRY, 10)], .020, WEB, side=sd, lift=.0014, crown=.0004)
+    x0, wy0, rx, ry = DX0 + .09, .62, DRX - .21, .26
+    loop = [sq(x0 + rx * math.cos(a), wy0 + ry * math.sin(a)) for a in np.linspace(0, math.pi / 2, 14)] + [sq(x0, y) for y in np.linspace(wy0 + ry, wy0, 6)[1:]] + [sq(x, wy0) for x in np.linspace(x0, x0 + rx, 8)[1:-1]]
+    ribbon(door, 0, loop, .020, BODY, side=sd, uv=DARK, lift=.0016, crown=.0004, closed=True)
+
+# gear pockets inside the side walls
+for p in (1, 3):
+    for q0 in (-.52, .06):
+        top, bot = float(finv(.36)), float(finv(.17)); qs = np.linspace(q0, q0 + .46, 9); g = []
+        for i, s in enumerate((bot, (bot * 2 + top) / 3, top)):
+            g.append([body.v([pt(p, s, q, r) - nrm(p, s, q, r) * (.007 + (0, .02, .022)[i] * math.sin(math.pi * k / 8) ** .5 * (.4 + .6 * r)) for r in RS], DARK, (k, i * 3)) for k, q in enumerate(qs)])
+        for i in range(2):
+            for k in range(8): body.f(g[i][k], g[i][k + 1], g[i + 1][k + 1], g[i + 1][k])
+        for i in range(2):
+            for k in range(8): body.f(*[body.v([body.S[r][x] for r in range(3)], DARK) for x in (g[i][k], g[i + 1][k], g[i + 1][k + 1], g[i][k + 1])])
+        rim = [[body.S[r][x] for x in g[2]] for r in range(3)]
+        tube(body, rim, .004, 5, WEB)
+
+# ---------------------------------------------------------------- poles
+def pole_mesh(d):
+    mb = MB(3); ts = np.linspace(-1, 1, 1601); P = pole(d, ts, 1.0)
+    L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=1), axis=0))]); tot = L[-1]; sec = tot / 9
+    at = lambda l: float(np.interp(l, L, ts))
+    path = lambda ls: [[pole(d, at(l), r) for l in ls] for r in RS]
+    ref = V3(1, 0, 1 if d == 0 else -1) / math.sqrt(2)
+    for k in range(9):                                                   # sections, ferrules, end tips
+        tube(mb, path(np.linspace(k * sec, (k + 1) * sec, 9)), POLE_R, 8, 0, cap=False, ref=ref)
+        if k: c = k * sec; tube(mb, path([c - .034, c - .032, c + .032, c + .034]), [POLE_R, POLE_R + .0013, POLE_R + .0013, POLE_R], 8, 1, ref=ref)
+    for a, b in ((0, 1), (tot, -1)):
+        tube(mb, path([a, a + b * .003, a + b * .045, a + b * .048]), [.004, POLE_R + .0014, POLE_R + .0014, POLE_R], 8, 1, ref=ref)
+    for l in [x for e in (.22, .5, .78) for x in (e, tot - e)] + ([tot / 2] if d else []):
+        hub = l == tot / 2; hw = .024 if hub else .015
+        tube(mb, path([l - hw, l - hw + .004, l + hw - .004, l + hw]), [POLE_R + .001, POLE_R + .0045, POLE_R + .0045, POLE_R + .001], 8, 2, ref=ref)
+        if not hub:                                                      # the clip's hook down onto the seam
+            t = at(l); rows = []
+            for e in (-.009, .009):
+                for o in (0, 1):
+                    ps = []
+                    for r in RS:
+                        c = pole(d, at(l + e), r); tg = unit(pole(d, at(l + .01), r) - pole(d, at(l - .01), r)); n = np.cross(tg, ref); n *= np.sign(n[1] + 1e-9)
+                        ps.append((c, n))
+                    rows.append([[c + ref * sx * .004 - n * (.013 * o) for c, n in ps] for sx in (-1, 1)])
+            q = [mb.v(x) for r_ in rows for x in r_]
+            for a in ((0, 2, 6, 4), (1, 5, 7, 3), (0, 1, 3, 2), (4, 6, 7, 5)): mb.f(*a, m=2); mb.f(*a[::-1], m=2)
+    return mb
+
+
+# ---------------------------------------------------------------- small pitched parts
 def corner_mesh():
-    """local frame: origin at the body corner on the ground, +Z out along the diagonal. 0 webbing, 1 metal rings
-    (TentSetup gives the corners a brighter grommet material), 2 plastic.
-    Round 13 (Cor 12-03 #9, #10): one short webbing tab sewn to the corner, lying on the ground, with two big metal
-    grommets: the pole grommet right at the corner (on a dark plastic washer so the ring stands out) and, just past it,
-    the stake hole the stake goes straight down through. No pull tab, stake loop or fly buckle any more."""
-    mb = MB(1)
-    box(mb, (0, 0.0035, 0.035), (0.05, 0.004, 0.15), 0)                  # webbing tab, -0.04 .. 0.11 along the diagonal
-    box(mb, (0, 0.0035, -0.035), (0.075, 0.003, 0.035), 0)               # where it is sewn under the corner, wider
-    cyl(mb, (0, 0.0045, 0.0), (0, 0.0075, 0.0), 0.024, 16, 2)            # washer under the pole grommet
-    c0 = mb.add_v([(0, 0.0075, 0)], (0.5, 0.5))                          # its top
-    rim = [mb.add_v([(0.024 * math.cos(2 * math.pi * q / 16), 0.0075, 0.024 * math.sin(2 * math.pi * q / 16))], (0.5, 0.5)) for q in range(16)]
-    for q in range(16): mb.tri(c0, rim[(q + 1) % 16], rim[q], 2)
-    torus(mb, (0, 0.010, 0.0), (0, 1, 0), 0.015, 0.0045, 1, 20, 8)       # pole grommet (pole tip seats here)
-    torus(mb, (0, 0.007, CORNER_STAKE), (0, 1, 0), 0.0115, 0.0035, 1, 18, 8)   # stake grommet (the stake goes down through it)
+    """origin at the body corner on the ground, +Z out along the diagonal: pole grommet at 0, stake hole at 0.075"""
+    mb = MB()
+    box(mb, (0, .0035, .032), (.040, .004, .150), 0, bev=.001); box(mb, (0, .0060, .032), (.032, .0025, .146), 0, bev=.0008)
+    for a in (-1, 1): box(mb, (a * .040, .0045, -.045), (.026, .003, .115), 0, ax=((math.cos(a * .78), 0, math.sin(a * .78)), (0, 1, 0), (-math.sin(a * .78), 0, math.cos(a * .78))))
+    tube(mb, [V3(0, .006, 0), V3(0, .0090, 0), V3(0, .0098, 0)], [.024, .024, .022], 20, 2)
+    torus(mb, (0, .0105, 0), (0, 1, 0), .0145, .0042, 1, 22, 8); torus(mb, (0, .0085, .075), (0, 1, 0), .0115, .0034, 1, 20, 8)
+    tube(mb, [V3(0, .0098, 0), V3(0, .0102, 0)], .0120, 16, 2)
+    # ladder-lock buckle between them, strap tail through it
+    for x in (-.021, .021): box(mb, (x, .010, .040), (.006, .007, .030), 2, bev=.0015)
+    for z in (.028, .040, .052): box(mb, (0, .0105, z), (.040, .005, .005), 2, bev=.0012)
     return mb
 
 
 def door_roll_mesh():
-    """the opened D door, rolled up along its straight left edge and tied"""
-    mb = MB(1)
-    ys = np.linspace(0.16, 0.97, 10)
-    cs = []
-    for y in ys:
-        best = None
-        aa, bb = np.meshgrid(np.linspace(-0.6, 0.0, 121), np.linspace(0.3, 1.0, 141), indexing="ij")
-        X, Y, Z = body(aa, bb, 1.0)
-        d = (X - (DX0 - 0.03)) ** 2 + (Y - y) ** 2
-        k = np.unravel_index(np.argmin(d), d.shape)
-        n = body_normal(aa[k], bb[k], 1.0)
-        cs.append(np.array([X[k], Y[k], Z[k]]) + np.array(n, float) * 0.035)
-    rings = []
-    for i, c in enumerate(cs):
-        t = (cs[min(i + 1, len(cs) - 1)] - cs[max(i - 1, 0)]); t /= np.linalg.norm(t)
-        rings.append(ring(mb, [c], [t], np.array([1.0, 0, 0]), 0.032 + 0.004 * math.sin(i * 1.7), 8, 0, 0))
-    tube(mb, rings, lambda k: 0, 8)
-    for q in mb.uv0: pass
-    mb.uv0 = [(0.5 + 0.08 * (k % 8) / 8, 0.3 + 0.05 * (k // 8) / 10) for k in range(mb.nv())]   # plain fabric patch
-    mb.uv1 = [(k % 8, k // 8) for k in range(mb.nv())]
-    for y in (0.35, 0.8):                                                                     # ties
-        i = int(np.argmin(np.abs(ys - y)))
-        torus(mb, cs[i], (cs[i + 1] - cs[i - 1]), 0.035, 0.004, 1, 10, 4)
+    mb = MB(); ys = np.linspace(.155, .985, 18); cs = []
+    for y in ys: s, q = sq(DX0 - .035, y); cs.append(pt(0, s, q) + nrm(0, s, q) * .037)
+    rad = [.030 + .003 * math.sin(i * 1.7) + .002 * math.sin(i * 4.1) for i in range(18)]; rad[0] = rad[-1] = .026
+    c0 = uvs(0, *sq(.0, .42))[0]
+    tube(mb, cs, rad, 12, 0, uv=c0)
+    for e, sg in ((0, -1), (17, 1)):                                     # the rolled layers at the ends
+        t = unit(cs[1] - cs[0]) if e == 0 else unit(cs[-1] - cs[-2]); b1 = unit(np.cross(t, V3(0, 0, 1))); b2 = np.cross(t, b1)
+        tube(mb, [cs[e] + t * sg * .002 + (b1 * math.cos(a) + b2 * math.sin(a)) * (.005 + a * .0013) for a in np.linspace(0, 14, 34)], .0021, 4, 0, uv=c0)
+    for i in (4, 13):
+        t = unit(cs[i + 1] - cs[i - 1]); tube(mb, [cs[i] - t * .009, cs[i] - t * .008, cs[i] + t * .008, cs[i] + t * .009], [.033, .0365, .0365, .033], 14, 1)
+        tube(mb, [cs[i] + V3(.012, 0, .034), cs[i] + V3(-.022, -.006, .036)], .005, 7, 1)
     return mb
 
 
 def floor_mesh():
-    """unit floor slab (TentManager scales it to the footprint): top at +0.5, UV tiles every 0.25 m of 2.6 m"""
-    mb = MB(1)
-    t = 2 * H / 0.25
-    vs = [mb.add_v([(x, 0.5, z)], ((x + 0.5) * t, (z + 0.5) * t)) for x in (-0.5, 0.5) for z in (-0.5, 0.5)]
-    mb.quad(vs[0], vs[1], vs[3], vs[2], 0)
-    box(mb, (0, 0, 0), (1, 0.98, 1), 0, (0, 0))
+    mb = MB(); t = 2 * H / .25                                           # unit slab, top at +0.5; TentManager scales it
+    mb.f(*[mb.v(V3(x, .5, z), ((x + .5) * t, (z + .5) * t)) for x, z in ((-.5, -.5), (-.5, .5), (.5, .5), (.5, -.5))])
+    for (x0, z0), (x1, z1) in (((-.5, -.5), (.5, -.5)), ((.5, -.5), (.5, .5)), ((.5, .5), (-.5, .5)), ((-.5, .5), (-.5, -.5))):
+        mb.f(*[mb.v(V3(*a), (0, 0)) for a in ((x0, -.5, z0), (x0, .5, z0), (x1, .5, z1), (x1, -.5, z1))])
     return mb
 
 
 def zip_mesh():
-    """zipper slider + pull cord with a toggle; pivot at the slider, +Z out of the door"""
-    mb = MB(1)
-    box(mb, (0, 0, 0.003), (0.012, 0.022, 0.006), 0)
-    box(mb, (0, -0.016, 0.008), (0.008, 0.02, 0.003), 0)
-    cyl(mb, (0, -0.026, 0.008), (0, -0.07, 0.01), 0.0015, 4, 1)
-    cyl(mb, (0, -0.07, 0.01), (0, -0.09, 0.01), 0.0045, 6, 2)
-    return mb
-
-
-def lift_tab_mesh():
-    """orange pull tab hanging from the lift loop; pivot at its top"""
-    mb = MB(1)
-    box(mb, (0, -0.04, 0), (0.026, 0.08, 0.003), 0)
-    torus(mb, (0, -0.075, 0.0), (0, 0, 1), 0.007, 0.002, 1, 8, 4)
+    """slider and pull on the door's edge; pivot at the slider, +Z out"""
+    mb = MB()
+    box(mb, (0, 0, .004), (.013, .024, .007), 0, bev=.003); box(mb, (0, .002, .009), (.005, .015, .004), 0, bev=.001)
+    torus(mb, (0, -.012, .009), (0, .3, 1), .006, .0014, 0, 12, 5)
+    tube(mb, [V3(0, -.017, .009), V3(.002, -.035, .012), V3(-.001, -.055, .011)], .0016, 6, 1)
+    tube(mb, [V3(-.001, -.052, .011), V3(-.001, -.056, .011), V3(0, -.088, .011), V3(0, -.092, .011)], [.004, .0062, .0052, .003], 10, 2)
     return mb
 
 
 def hook_mesh():
-    mb = MB(1)
-    box(mb, (0, 0.02, 0), (0.02, 0.02, 0.012), 0)
-    torus(mb, (0, -0.005, 0), (1, 0, 0), 0.012, 0.0025, 1, 10, 4)
+    """webbing from the ceiling (0.124 above the pivot) down to a ring for a lantern"""
+    mb = MB()
+    box(mb, (0, .066, 0), (.020, .118, .002), 0); box(mb, (0, .062, .0035), (.020, .100, .002), 0); box(mb, (0, .122, 0), (.055, .003, .030), 0, bev=.001)
+    box(mb, (0, .014, .0015), (.022, .010, .007), 0, bev=.002)
+    torus(mb, (0, -.004, .0015), (0, 0, 1), .0135, .0024, 1, 18, 7)
     return mb
 
 
-# ============================================== pickup parts ======================================================
+# ---------------------------------------------------------------- pickup parts
 def stake_mesh():
-    mb = MB(1)
-    stake_geo(mb, (0, -0.15, 0), 0, length=0.28)       # tip at -0.15, top of hook ~ +0.145
-    return mb
+    """shepherd's hook, tip at -0.15, hook toward +Z"""
+    mb = MB(); r = .0029; R = .0135; top = .128
+    pts = [V3(0, -.15, 0), V3(0, -.128, 0), V3(0, -.05, 0), V3(0, .05, 0), V3(0, top, 0)] + [V3(0, top + R * math.sin(a), R - R * math.cos(a)) for a in np.linspace(.3, 3.75, 13)]
+    tube(mb, pts, [.0005, r, r, r, r] + [r] * 12 + [r * .75], 10, 0, ref=(1, 0, 0)); return mb
 
 
 def sack_mesh():
-    """stuff sack along X: 0.5 m, radius 0.1, closed round at -X, drawstring at +X. 0 fabric, 1 webbing, 2 plastic"""
-    mb = MB(1)
-    nx, nr = 24, 16
-    rings = []
-    for i in range(nx + 1):
-        t = i / nx
-        x = -0.25 + 0.5 * t
-        if t < 0.12: rad = 0.1 * math.sqrt(1 - ((0.12 - t) / 0.12) ** 2) + 0.002
-        elif t > 0.86: rad = 0.1 - 0.075 * ((t - 0.86) / 0.14) ** 1.5
-        else: rad = 0.1
-        row = []
-        for q in range(nr):
-            th = 2 * math.pi * q / nr
-            wob = 1 + 0.03 * math.sin(th * 3 + t * 9) + 0.02 * math.sin(th * 5 - t * 17)
-            if t > 0.86: wob *= 1 + 0.12 * ((t - 0.86) / 0.14) * math.sin(th * 8)
-            row.append(mb.add_v([(x, rad * wob * math.cos(th), rad * wob * math.sin(th))], (q / nr * 2.5, t * 2)))
-        rings.append(row)
-    for i in range(nx):
-        for q in range(nr):
-            q2 = (q + 1) % nr
-            mb.quad(rings[i][q], rings[i + 1][q], rings[i + 1][q2], rings[i][q2], 0)
-    c0 = mb.add_v([(-0.25, 0, 0)], (0, 0)); c1 = mb.add_v([(0.25, 0, 0)], (0, 0))
-    for q in range(nr):
-        q2 = (q + 1) % nr
-        mb.tri(c0, rings[0][q2], rings[0][q], 0); mb.tri(c1, rings[-1][q], rings[-1][q2], 0)
-    for x in (-0.1, 0.1):
-        torus(mb, (x, 0, 0), (1, 0, 0), 0.103, 0.0025, 1, 16, 4)
-    cyl(mb, (0.25, 0.0, 0.0), (0.29, 0.012, 0.0), 0.002, 4, 1)
-    box(mb, (0.295, 0.014, 0), (0.016, 0.022, 0.012), 2)
-    cyl(mb, (0.3, 0.02, 0.0), (0.33, 0.0, 0.01), 0.002, 4, 1)
+    """compression sack along X, 0.5 m: 0 cloth, 1 webbing, 2 plastic"""
+    mb = MB(); nx, nr = 26, 20
+    prof = lambda t: (.100 * (1 - max(0, (.10 - t) / .10) ** 2.6) ** .5 if t < .10 else (.100 - .074 * ((t - .84) / .16) ** 1.4 if t > .84 else .100))
+    P = lambda t, a: (lambda x, rr: V3(x, rr * math.cos(a) * .97, rr * math.sin(a)))(-.25 + .5 * t,
+        max(prof(t), .004) * (1 + .018 * math.sin(3 * a + 8 * t) + .012 * math.sin(7 * a - 21 * t)) * (1 - .055 * sum(math.exp(-((t - c) / .035) ** 2) for c in (.28, .68))) * (1 + (.16 * (t - .84) / .16 * math.sin(10 * a) if t > .84 else 0)))
+    tt = [0, .012, .035, .065] + list(np.linspace(.10, .84, nx - 9)) + [.88, .92, .96, .985, 1.0]
+    g = [[mb.v(P(t, 2 * math.pi * j / nr), (j / nr * 2.5, t * 2)) for j in range(nr + 1)] for t in tt]
+    for i in range(len(g) - 1):
+        for j in range(nr): mb.f(g[i][j], g[i][j + 1], g[i + 1][j + 1], g[i + 1][j])
+    for e, x in ((0, -.25), (-1, .247)):
+        c = mb.v(V3(x, 0, 0), (0, 0)); 
+        for j in range(nr): mb.f(*((c, g[e][j + 1], g[e][j]) if e == 0 else (c, g[e][j], g[e][j + 1])))
+    for t in (.28, .68):                                                 # compression straps with buckles
+        x = -.25 + .5 * t; rows = []
+        for j in range(nr + 1):
+            a = 2 * math.pi * j / nr; b = P(t, a); o = unit(V3(0, b[1], b[2])); rows.append([mb.v(b * V3(0, 1, 1) + V3(x + dx, 0, 0) + o * h, (dx * 20, j)) for dx, h in ((-.0125, -.001), (-.0115, .0032), (.0115, .0032), (.0125, -.001))])
+        for j in range(nr):
+            for k in range(3): mb.f(rows[j][k], rows[j + 1][k], rows[j + 1][k + 1], rows[j][k + 1], m=1)
+        b = P(t, 1.05); o = unit(V3(0, b[1], b[2])); s = np.cross(V3(1, 0, 0), o)
+        box(mb, b * V3(0, 1, 1) + V3(x, 0, 0) + o * .005, (.030, .007, .030), 2, ax=(V3(1, 0, 0), o, s), bev=.003)
+        box(mb, b * V3(0, 1, 1) + V3(x, 0, 0) + o * .0055 - s * .021, (.022, .005, .020), 2, ax=(V3(1, 0, 0), o, s), bev=.002)
+        for e in (-.0125, .0125): box(mb, b * V3(0, 1, 1) + V3(x + e, 0, 0) + o * .0055 - s * .016, (.005, .006, .018), 2, ax=(V3(1, 0, 0), o, s), bev=.0015)   # side release
+    hy = lambda x: .097 + .013 * math.sin(math.pi * (x + .11) / .20)     # grab handle between them
+    hp = [V3(x, hy(x), 0) for x in np.linspace(-.11, .09, 11)]; rows = []
+    for c in hp: rows.append([mb.v(c + V3(0, dy, dz)) for dz, dy in ((-.012, 0), (.012, 0), (.012, -.003), (-.012, -.003))])
+    for i in range(10):
+        for k in range(4): mb.f(rows[i][k], rows[i][(k + 1) % 4], rows[i + 1][(k + 1) % 4], rows[i + 1][k], m=1)
+    torus(mb, (.232, 0, 0), (1, 0, 0), .036, .0032, 1, 18, 6)            # drawcord, lock and tails
+    tube(mb, [V3(.236, .034, .008), V3(.252, .030, .010), V3(.262, .018, .012)], .0022, 5, 1)
+    box(mb, (.266, .012, .013), (.014, .022, .014), 2, bev=.004)
+    for z in (-.004, .006): tube(mb, [V3(.267, .002, .013 + z), V3(.272, -.022, .016 + z * 2), V3(.268, -.045, .018 + z * 4)], .0019, 5, 1)
     return mb
 
 
 def pole_straight_mesh():
-    """the 3.7 m pole snapped straight, along Unity Y, centred. 0 anodized, 1 ferrule alu"""
-    mb = MB(1)
-    Lp = 3.7; sec = Lp / 9
-    ev = [(l, POLE_R, 0) for l in np.linspace(0, Lp, 2)]
-    for k in range(1, 9):
-        f = sec * k
-        ev += [(f - 0.02, POLE_R, 1), (f - 0.019, POLE_R + 0.0011, 1), (f + 0.019, POLE_R + 0.0011, 1), (f + 0.02, POLE_R, 0)]
-    ev += [(0.001, POLE_R + 0.0008, 1), (0.03, POLE_R + 0.0008, 1), (0.031, POLE_R, 0), (Lp - 0.031, POLE_R, 0), (Lp - 0.03, POLE_R + 0.0008, 1), (Lp - 0.001, POLE_R + 0.0008, 1)]
-    ev = sorted(ev, key=lambda x: x[0])
-    up = np.array([0, 1.0, 0]); nP = np.array([1.0, 0, 0])
-    rings = []; mats = []
-    for l, rad, m in ev:
-        rings.append(ring(mb, [np.array([0, l - Lp / 2, 0])], [up], nP, rad, 8, l / 0.1, 0)); mats.append(m)
-    tube(mb, rings, lambda k: 1 if (mats[k] == 1 and mats[k + 1] == 1) else 0, 8)
+    mb = MB(); Lp = 3.7; sec = Lp / 9; P = lambda *l: [V3(0, x - Lp / 2, 0) for x in l]
+    tube(mb, P(0, Lp), POLE_R, 10, 0, cap=False, ref=(1, 0, 0))
+    for k in range(1, 9): c = k * sec; tube(mb, P(c - .034, c - .032, c + .032, c + .034), [POLE_R, POLE_R + .0013, POLE_R + .0013, POLE_R], 10, 1, ref=(1, 0, 0))
+    for a, b in ((0, 1), (Lp, -1)): tube(mb, P(*sorted((a, a + b * .003, a + b * .045, a + b * .048))), [.004, POLE_R + .0014, POLE_R + .0014, POLE_R][::b], 10, 1, ref=(1, 0, 0))
     return mb
 
 
 def pole_folded_mesh():
-    """nine 0.42 m sections bundled on their shock cord, along Unity Y, centred"""
-    mb = MB(1)
-    sec = 0.42
-    pts = [(0, 0)] + [(0.0125 * math.cos(2 * math.pi * k / 6), 0.0125 * math.sin(2 * math.pi * k / 6)) for k in range(6)] + [(0.025, 0.0), (-0.025, 0.0)]
-    up = np.array([0, 1.0, 0])
+    """nine 0.42 m sections in a hexagonal bundle on their shock cord, along Y, two straps"""
+    mb = MB(); d = .0137; pts = [(0, 0)] + [(d * math.cos(a), d * math.sin(a)) for a in np.arange(6) * math.pi / 3 + .2] + [(d * 1.75 * math.cos(a), d * 1.75 * math.sin(a)) for a in (.72, 1.77)]
+    lo, hi = [], []
     for k, (x, z) in enumerate(pts):
-        off = 0.004 * math.sin(k * 2.3)
-        b0 = np.array([x, -sec / 2 + off, z]); b1 = np.array([x, sec / 2 + off, z])
-        cyl(mb, b0, b1 - up * 0.04, POLE_R, 8, 0)
-        cyl(mb, b1 - up * 0.04, b1, POLE_R + 0.0011, 8, 1)
-    for y in (-0.22, 0.22):
-        for k in range(3):
-            cyl(mb, (pts[k][0], y, pts[k][1]), (pts[k + 1][0], y + 0.01, pts[k + 1][1]), 0.0012, 4, 2)
+        o = .005 * math.sin(k * 2.3); a, b = V3(x, -.21 + o, z), V3(x, .21 + o, z); lo.append(a); hi.append(b); u = V3(0, 1, 0)
+        tube(mb, [a, b], POLE_R, 9, 0, ref=(1, 0, 0)); e, s = (b, -1) if k % 2 else (a, 1)
+        tube(mb, [e + u * s * y for y in ((-.002, 0, .055, .057) if s > 0 else (.057, .055, 0, -.002))], [POLE_R, POLE_R + .0013, POLE_R + .0013, POLE_R], 9, 1, ref=(1, 0, 0))
+    for k in range(8):                                                   # cord loops from section to section
+        a, b, s = (hi[k], hi[k + 1], 1) if k % 2 == 0 else (lo[k], lo[k + 1], -1)
+        tube(mb, [a, a + V3(0, s * .010, 0), (a + b) / 2 + V3(0, s * .017, 0), b + V3(0, s * .010, 0), b], .0014, 5, 2)
+    c = V3(.006, 0, .009)
+    for y in (-.11, .10): tube(mb, [c + V3(0, y + e, 0) for e in (-.010, -.009, .009, .010)], [.027, .0295, .0295, .027], 14, 2, cap=True)
     return mb
 
 
-def fly_folded_mesh():
-    """the fly folded into a soft bundle 0.35 x 0.08 x 0.28 with a strap"""
-    mb = MB(1)
-    n = 10
-    size = np.array([0.35, 0.08, 0.28])
-    idx = {}
-    def P(i, j, k):
-        p = np.array([i / n - 0.5, j / n - 0.5, k / n - 0.5]) * 2
-        q = p / max(np.abs(p).max(), 1e-9)
-        sq = q * (np.abs(q) ** 0.15)
-        out = sq * size / 2
-        out[1] *= 1 + 0.08 * math.sin(out[0] * 40) * math.cos(out[2] * 30)
-        if abs(out[0]) < 0.17 and out[1] > 0: out[1] -= 0.004 * math.cos(out[0] * 60)
-        return out
-    # six faces as grids
-    faces = []
-    for axis in range(3):
-        for sgn in (-1, 1):
-            grid_ = []
-            for u in range(n + 1):
-                row = []
-                for v in range(n + 1):
-                    ijk = [0, 0, 0]
-                    oth = [a for a in range(3) if a != axis]
-                    ijk[axis] = n if sgn > 0 else 0
-                    ijk[oth[0]] = u; ijk[oth[1]] = v
-                    key = tuple(ijk)
-                    if key not in idx: idx[key] = mb.add_v([P(*ijk)], (u / n, v / n))
-                    row.append(idx[key])
-                grid_.append(row)
-            for u in range(n):
-                for v in range(n):
-                    a, b, c, d = grid_[u][v], grid_[u + 1][v], grid_[u + 1][v + 1], grid_[u][v + 1]
-                    if (sgn > 0) == (axis == 1): mb.quad(a, b, c, d, 0)
-                    else: mb.quad(a, d, c, b, 0)
-    torus(mb, (0, 0, 0), (1, 0, 0), 0.001, 0.0, 1, 3, 3) if False else None
-    box(mb, (0.0, 0.0, 0.0), (0.03, 0.086, 0.286), 1)
+def roll_mesh():
+    """the tent still rolled up, in the space of Unity's cylinder (radius 0.5, y -1..1): TentManager stretches it"""
+    mb = MB(); ny, nr = 36, 20; rs = np.random.RandomState(3); ph = rs.uniform(0, 6.28, 8)
+    def R(y, a): return .488 + .012 * math.sin(y * 21 + ph[0] + 1.2 * math.sin(a + ph[1])) * math.sin(2 * a + ph[2]) - .02 * sum(math.exp(-((y - c) / .02) ** 2) for c in (-.55, .55)) - (.03 if abs(y) > .995 else 0)
+    a0 = .6
+    ys = np.linspace(-1, 1, ny + 1); g = [[mb.v(V3(R(y, a) * math.cos(a), y, R(y, a) * math.sin(a)), (a / 2.1, y * 5.2)) for a in np.linspace(0, 2 * math.pi, nr + 1)] for y in ys]
+    for i in range(ny):
+        for j in range(nr): mb.f(g[i][j], g[i + 1][j], g[i + 1][j + 1], g[i][j + 1])
+    for e, s in ((0, -1), (ny, 1)):                                      # spiral of layers at both ends
+        turns = 4.0; n = 72; o = []
+        for k in range(n + 1):
+            a = 2 * math.pi * turns * k / n; r0 = .04 + .42 * k / n; r1 = r0 + .105
+            o.append([mb.v(V3(r * math.cos(a), s * y, r * math.sin(a)), (a / 2.1, y)) for r, y in ((r0, .985), (r0 + .012, .999), (min(r1 - .035, .47), .999), (min(r1, .475), .985))])
+        for k in range(n):
+            for j in range(3): q = (o[k][j], o[k + 1][j], o[k + 1][j + 1], o[k][j + 1]); mb.f(*(q if s < 0 else q[::-1]))
+        c = mb.v(V3(0, s * .984, 0)); ring = [mb.v(V3(.47 * math.cos(a), s * .984, .47 * math.sin(a))) for a in np.linspace(0, 2 * math.pi, nr + 1)]
+        for j in range(nr): mb.f(*((c, ring[j], ring[j + 1]) if s < 0 else (c, ring[j + 1], ring[j])))
     return mb
 
 
-# ================================================ build + export ==================================================
-def split(o):
-    """one object per material, named <mesh>__<material without tent_>: Unity gets single-material meshes, so no
-    submesh order to rely on (the FBX exporter does not keep the slot order)"""
-    out = []
-    for k, m in enumerate(o.data.materials):
-        o2 = o.copy(); o2.data = o.data.copy(); bpy.context.scene.collection.objects.link(o2)
-        o2.name = o.name + "__" + m.name.replace("tent_", "")
-        bm = bmesh.new(); bm.from_mesh(o2.data)
-        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index != k], context="FACES")
-        bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
-        for f in bm.faces: f.material_index = 0
-        bm.to_mesh(o2.data); bm.free()
-        o2.data.materials.clear(); o2.data.materials.append(m)
-        o2.hide_render = True
-        out.append(o2)
+# ---------------------------------------------------------------- build and export
+def build(name, mb, mats, recalc=False):
+    """one object per material; normals stay split where the builder split the vertices"""
+    out = []; tris = 0
+    for k, mn in enumerate(mats):
+        fs = [f for f, m in zip(mb.F, mb.M) if m == k]
+        if not fs: print("EMPTY", name, mn); continue
+        ids = sorted({i for f in fs for i in f}); ix = {v: i for i, v in enumerate(ids)}
+        B = lambda S: [(float(S[i][0]), float(S[i][2]), float(S[i][1])) for i in ids]
+        nm = name + "__" + mn; me = bpy.data.meshes.new(nm); me.from_pydata(B(mb.S[0]), [], [tuple(ix[i] for i in f)[::-1] for f in fs])
+        me.materials.append(bpy.data.materials.get("tent_" + mn) or bpy.data.materials.new("tent_" + mn))
+        for ln, uv in (("UV0", mb.u0), ("UV1", mb.u1)):
+            la = me.uv_layers.new(name=ln)
+            for lp in me.loops: la.data[lp.index].uv = [float(x) for x in uv[ids[lp.vertex_index]]]
+        me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+        o = bpy.data.objects.new(nm, me); bpy.context.scene.collection.objects.link(o)
+        if recalc:
+            import bmesh
+            bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+        if mb.n > 1:
+            o.shape_key_add(name="Basis")
+            for q, sn in ((1, "mid"), (2, "down")):
+                kb = o.shape_key_add(name=sn, from_mix=False); kb.data.foreach_set("co", np.array(B(mb.S[q])).ravel())
+        n = sum(len(f) - 2 for f in fs); tris += n; out.append(o); print("  %-32s %6d tris %6d verts" % (nm, n, len(ids)))
+    co = np.array(mb.S[0]); report[name] = {"tris": tris, "min": co.min(0).round(3).tolist(), "max": co.max(0).round(3).tolist()}
     return out
 
 
 def export(objs, name):
-    objs = [p for o in objs for p in split(o)]
     for o in bpy.data.objects: o.select_set(o in objs)
-    for o in objs: o.data.name = o.name
-    path = os.path.join(OUT, name + ".fbx")
-    bpy.ops.export_scene.fbx(filepath=path, use_selection=True, apply_scale_options="FBX_SCALE_ALL", axis_forward="-Z", axis_up="Y",
-                             mesh_smooth_type="OFF", add_leaf_bones=False, bake_anim=False, path_mode="STRIP", object_types={"MESH"},
-                             bake_space_transform=True, use_mesh_modifiers=False)
-    print("EXPORT", path)
+    bpy.ops.export_scene.fbx(filepath=os.path.join(OUT, name + ".fbx"), use_selection=True, apply_scale_options="FBX_SCALE_ALL", axis_forward="-Z", axis_up="Y",
+                             mesh_smooth_type="OFF", add_leaf_bones=False, bake_anim=False, path_mode="STRIP", object_types={"MESH"}, bake_space_transform=True, use_mesh_modifiers=False)
 
 
-clear()
-O = {}
-O["tent_body"] = build("tent_body", body_mb, ["tent_body", "tent_webbing"])
-O["tent_door"] = build("tent_door", door_mb, ["tent_body"])
-for d in (0, 1): O["tent_pole_%d" % d] = build("tent_pole_%d" % d, pole_mesh(d), ["tent_pole", "tent_alu", "tent_plastic"])
-O["tent_fly_back"] = build("tent_fly_back", fly_back_mesh(), ["tent_fly", "tent_cord", "tent_alu", "tent_webbing"])
-O["tent_fly_front"] = build("tent_fly_front", fly_front_mesh(), ["tent_fly"])
-O["tent_fly_roll"] = build("tent_fly_roll", fly_roll_mesh(), ["tent_fly", "tent_webbing"])
-O["tent_corner"] = build("tent_corner", corner_mesh(), ["tent_webbing", "tent_alu", "tent_plastic"], recalc=True)
-O["tent_door_roll"] = build("tent_door_roll", door_roll_mesh(), ["tent_body", "tent_webbing"], recalc=True)
-O["tent_floor"] = build("tent_floor", floor_mesh(), ["tent_floor"], recalc=True)
-pitch = list(O.values())
-P_ = {}
-P_["tent_stake"] = build("tent_stake", stake_mesh(), ["tent_alu"])
-P_["tent_sack"] = build("tent_sack", sack_mesh(), ["tent_fly_tile", "tent_webbing", "tent_plastic"], recalc=True)
-P_["tent_pole_straight"] = build("tent_pole_straight", pole_straight_mesh(), ["tent_pole", "tent_alu"])
-P_["tent_pole_folded"] = build("tent_pole_folded", pole_folded_mesh(), ["tent_pole", "tent_alu", "tent_cord"])
-P_["tent_fly_folded"] = build("tent_fly_folded", fly_folded_mesh(), ["tent_fly_tile", "tent_webbing"], recalc=True)
-P_["tent_zip"] = build("tent_zip", zip_mesh(), ["tent_alu", "tent_cord", "tent_plastic"], recalc=True)
-P_["tent_lift_tab"] = build("tent_lift_tab", lift_tab_mesh(), ["tent_grip", "tent_alu"], recalc=True)
-P_["tent_hook"] = build("tent_hook", hook_mesh(), ["tent_webbing", "tent_alu"], recalc=True)
-me = O["tent_body"].data
-outer = [p for p in me.polygons if p.center.z > 0.5 and p.material_index == 0]
-print("ORIENT body outward fraction", sum(1 for p in outer if p.normal.dot(p.center) > 0) / max(1, len(outer)))
-export(pitch, "tent_pitch")
-export(list(P_.values()), "tent_parts")
-
-# key points for TentSetup / TentManager (Unity local)
-zp = []
-for th in np.linspace(math.radians(-70), math.radians(85), 8):
-    x = DX0 + DRX * math.cos(th); y = DY0 + DRY * math.sin(th)
-    aa, bb = np.meshgrid(np.linspace(-0.7, 0.7, 141), np.linspace(0.3, 1.0, 141), indexing="ij")
-    X, Y, Z = body(aa, bb, 1.0)
-    k = np.unravel_index(np.argmin((X - x) ** 2 + (Y - y) ** 2), X.shape)
-    n = np.array(body_normal(aa[k], bb[k], 1.0), float)
-    zp.append([round(float(t), 4) for t in np.array([X[k], Y[k], Z[k]]) + n * 0.012])
-report["zip_path"] = zp
-report["fly_corner"] = [[round(t, 4) for t in fly_corner(c)] for c in range(4)]
-report["fly_apex"] = round(float(fly(np.array(0.0), np.array(0.0))[1]), 4)
-report["tris_pitched"] = sum(report[n]["tris"] for n in O)
-report["tris_parts"] = sum(report[n]["tris"] for n in P_)
-json.dump(report, open(os.path.join(OUT, "tent_report.json"), "w"), indent=1)
-print("REPORT", json.dumps({k: v for k, v in report.items() if not isinstance(v, dict)}))
-
-if RENDER:
-    exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tent_render.py")).read())
+for o in list(bpy.data.objects): bpy.data.objects.remove(o)
+pitch = build("tent_body", body, ["body", "webbing"]) + build("tent_door", door, ["body"])
+for d in (0, 1): pitch += build("tent_pole_%d" % d, pole_mesh(d), ["pole", "alu", "plastic"])
+pitch += build("tent_corner", corner_mesh(), ["webbing", "alu", "plastic"], True) + build("tent_door_roll", door_roll_mesh(), ["body", "webbing"], True) + build("tent_floor", floor_mesh(), ["floor"])
+parts = build("tent_stake", stake_mesh(), ["alu"], True) + build("tent_sack", sack_mesh(), ["fly_tile", "webbing", "plastic"], True) + build("tent_pole_straight", pole_straight_mesh(), ["pole", "alu"], True)
+parts += build("tent_pole_folded", pole_folded_mesh(), ["pole", "alu", "cord"], True) + build("tent_zip", zip_mesh(), ["alu", "cord", "plastic"], True) + build("tent_hook", hook_mesh(), ["webbing", "alu"], True) + build("tent_roll", roll_mesh(), ["roll"])
+export(pitch, "tent_pitch"); export(parts, "tent_parts")
+tab = lambda x, y, o: [x, y, round(float(pt(0, *sq(x, y))[2]) + o, 3)]
+report["doorTabShut"] = tab(.27, .554, .014); report["doorTabOpen"] = tab(-.42, .52, .07)
+json.dump(report, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tent_report.json"), "w"), indent=1)
+print({k: (v["tris"], v["min"], v["max"]) if isinstance(v, dict) else v for k, v in report.items()})

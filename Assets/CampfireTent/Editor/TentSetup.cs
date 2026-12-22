@@ -338,15 +338,13 @@ public static class TentSetup
     public const float FenceFrom = 0.45f, FenceTop = 1.25f;   // round 13 #13: the player fence, straight up from the dome's 0.45 m contour
     const float DoorX0 = -0.44f, DoorX1 = 0.32f;   // the doorway column (the D door: straight edge x -0.40, out to 0.35)
 
-    static float Prof(float s) { float s2 = Mathf.Clamp01(s * s); return (1f - s2) * (1f + 0.6f * s2); }
-    static float Hh(float t) => Mathf.Sqrt(Mathf.Max(Prof(t), 0f));
+    static float Prof(float s) { float s2 = Mathf.Clamp01(s * s); return (1f - s2) * (1f + 0.95f * s2); }
 
     public static Vector3 StandingBody(float a, float b)
     {
         const float H = 1.3f, Apex = 1.3f;
         float u = Mathf.Sin(Mathf.PI * 0.5f * a), v = Mathf.Sin(Mathf.PI * 0.5f * b);
-        float dn = Mathf.Min(Mathf.Abs(u - v), Mathf.Abs(u + v));
-        float y = Apex * Hh(u) * Hh(v) * (1f - 0.07f * Mathf.Pow(dn, 1.3f));
+        float y = Apex * Prof(Mathf.Max(Mathf.Abs(u), Mathf.Abs(v)));   // four panels between the poles (12-21), without their 3 cm sag
         return new Vector3(H * u, Mathf.Max(y, 0.004f), H * v);
     }
 

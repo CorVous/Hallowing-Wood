@@ -25,7 +25,7 @@ public class TentManager : UdonSharpBehaviour
     public Transform doorPivot;           // the door panel's parent at the D door's straight edge: X scale rolls it open
     public GameObject[] stakeGhosts;      // per corner: faint ghost stake [c], bright one [4 + c]
     // the door tab: on the flap's free edge while shut, at the rolled flap while open
-    public Vector3 doorTabShut = new Vector3(0.27f, 0.554f, 1.235f), doorTabOpen = new Vector3(-0.42f, 0.52f, 1.3f);
+    public Vector3 doorTabShut = new Vector3(0.27f, 0.554f, 1.124f), doorTabOpen = new Vector3(-0.42f, 0.52f, 1.196f);
     public Transform[] poleArch;          // per diagonal (0-2, 1-3), children of body
     public Transform[] poleBend;          // per pole: the bent pole drawn while latched and held, 9 section children
     public Transform[] poleGrips;         // per pole: its VRCPickup.ExactGrip (pole centre while folded, base end while straight)
