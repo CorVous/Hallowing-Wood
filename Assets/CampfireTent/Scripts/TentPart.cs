@@ -19,6 +19,7 @@ public class TentPart : UdonSharpBehaviour
     [HideInInspector] public VRCPickup pickup;
     [HideInInspector] public ItemSync sync;
     [HideInInspector] public Rigidbody rb;
+    [HideInInspector] public Vector3 letGo;   // where the hand let go of it, before PopUp lifts it out of the ground
     Collider col;
     Collider[] solid;                     // the part's own non-trigger colliders (made triggers while held)
     int shownLook = -2; bool shownHidden, glowShown;
@@ -156,6 +157,6 @@ public class TentPart : UdonSharpBehaviour
     }
 
     public override void OnPickup() { Take(); Ghost(true); Glow(false); tent.PartPickup(this); }
-    public override void OnDrop() { PopUp(); Ghost(false); tent.PartDrop(this); }
+    public override void OnDrop() { letGo = transform.position; PopUp(); Ghost(false); tent.PartDrop(this); }
     public override void OnPickupUseDown() { tent.PartUse(this); }
 }

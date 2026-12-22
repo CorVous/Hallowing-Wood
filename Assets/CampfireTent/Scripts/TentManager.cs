@@ -23,6 +23,9 @@ public class TentManager : UdonSharpBehaviour
     public Transform vis, footprint, rollMesh, bagStub, body, doorRoll, hook, partsSpot;
     public Transform sheet;               // the unrolling body fabric: strip children along local Z (sheetStrips), each 0..stripLen
     public Transform doorPivot;           // the door panel's parent at the D door's straight edge: X scale rolls it open
+    public Transform[] poleMarks;         // per corner: a floating marker, shown where the pole in the local player's hand can go
+    public Renderer[] poleMarkLooks;      // their renderers
+    public Material markFaint, markBright;
     public GameObject[] stakeGhosts;      // per corner: faint ghost stake [c], bright one [4 + c]
     // the door tab: on the flap's free edge while shut, at the rolled flap while open
     public Vector3 doorTabShut = new Vector3(0.27f, 0.554f, 1.124f), doorTabOpen = new Vector3(-0.42f, 0.52f, 1.196f);
@@ -67,18 +70,20 @@ public class TentManager : UdonSharpBehaviour
     public float apex = 1.3f;
     public float maxSlope = 12f;          // degrees
     public float maxRise = 0.35f;         // metres between the highest and lowest sample
-    public float shakeSpeed = 3f;         // m/s hand flick that snaps a pole straight
-    public float sleeveReach = 0.15f;     // pole tip this close to a grommet latches; base end this close to the diagonal grommet seats
+    public float shakeSpeed = 3f;         // m/s hand flick (measured in the play space, so walking and turning don't count) that snaps a pole straight
+    public float sleeveReach = 0.3f;      // pole tip this close to a grommet latches; base end this close to the diagonal grommet seats
     public float popOut = 0.45f;          // a latched pole's base pulled this far past its length from the grommet: the tip comes out
     public float gripIn = 0.1f;           // the hand sits this far in from the base end
     public float oneBendCap = 0.25f;      // how far one bent pole lifts the body
     public float bothBendCap = 0.45f;     // with the other pole bent or seated too
-    public float stakeReach = 0.2f;
+    public float stakeReach = 0.35f;     // let go this close to a free loop (or bumped this little out of one): the stake stands there
     public float ghostReach = 2f;         // a held stake this close to a free loop shows the ghost stakes
     public float glowReach = 0.3f;        // a hand this close to a grab handle lights its glow
     public float stakeFull = 0.245f;      // driven depth that counts as in: all the way, the hook at the ground
     public float stakeSet = 0.12f;        // a set stake's origin this far above the ground (its tip just in)
     public float stakeOut = 0.075f;       // the stake hole: this far out from the corner along the diagonal (make_tent.py CORNER_STAKE)
+    public float unrollKeep = 0.3f;       // let go of the pull tab past this much unrolled: the tent rolls out by itself
+    public float stakeBump = 0.12f;       // a set stake grabbed and let go within this distance keeps its depth
     public float hitMin = 1f;             // m/s downward head speed that counts as a hit
     public float poleLength = 3.7f;
     public float soloCap = 0.45f;         // how far one person alone can lift it
@@ -116,7 +121,12 @@ public class TentManager : UdonSharpBehaviour
     bool dirty, rollingOut, rollingBack, dragging, bedsOn = true, wasRaised, phantomShown;
     float dragYaw0, handYaw0;
     Vector3[] lastHead; bool[] headLive;
-    Vector3[] lastPolePos; float[] poleFlick;
+    Vector3[] lastPolePos; float[] poleFlick;   // held poles: last place and speed in the play space
+    float rollFrom;                       // how far it was unrolled when the pull tab was taken
+    Vector3 dragPos0; float dragYawWas;   // where the tent lay before the corner handle moved it
+    int[] pulledCorner; float[] pulledDepth;   // per stake: the loop and depth it was just pulled from
+    float seenUnroll;                     // the unroll as drawn: follows the synced one smoothly when someone else pulls
+    int markKey = -1;                     // which pole markers show: bit per corner, + 16 * (nearest corner + 1)
     bool ready;
     float[] heardDepth;
     Transform[] bendSegs;                 // poleBend children, BendN per pole
@@ -146,6 +156,8 @@ public class TentManager : UdonSharpBehaviour
         ready = true;
         lastHead = new Vector3[hammerHeads.Length]; headLive = new bool[hammerHeads.Length];
         lastPolePos = new Vector3[2]; poleFlick = new float[2];
+        pulledCorner = new int[] { -1, -1, -1, -1 }; pulledDepth = new float[4]; seenUnroll = unroll;
+        if (poleMarks != null) for (int i = 0; i < poleMarks.Length; i++) if (poleMarks[i] != null) poleMarks[i].gameObject.SetActive(false);
         bendLift = new float[2]; bendTick = new float[2]; bendShown = new bool[2];
         poleKey = new int[] { -1, -1 }; gripKey = new int[] { -1, -1 }; heardPole = new int[] { -1, -1 };
         arcPts = new Vector3[BendN + 1];
@@ -243,6 +255,7 @@ public class TentManager : UdonSharpBehaviour
     // samples the ground under the corners and the middle; flat enough and it lies flat, otherwise it rolls back
     bool LayFlat()
     {
+        bool wasFlat = dragging;   // moved by its corner, not just unrolled
         float lo = 999f, hi = -999f; float[] h = new float[5]; bool missed = false;
         for (int c = 0; c < 5; c++)
         {
@@ -258,6 +271,14 @@ public class TentManager : UdonSharpBehaviour
         if (missed) Debug.Log("[Tent] no ground found under part of the footprint");
         if (missed || slope > maxSlope || diff > maxRise)
         {
+            if (wasFlat)
+            {
+                pos = dragPos0; yaw = dragYawWas;
+                corner.Haptic(0.3f, 0.4f);
+                Debug.Log("[Tent] too steep there: back to where it lay");
+                Send();
+                return false;
+            }
             Debug.Log("[Tent] too steep to lie flat: rolling back");
             rollingOut = false; rollingBack = true;
             roll.Haptic(0.3f, 0.4f);
@@ -592,7 +613,15 @@ public class TentManager : UdonSharpBehaviour
 
     void SetStake(int s, int c)
     {
-        stakeCorner[s] = c; stakeDepth[s] = 0f;
+        // only bumped (grabbed by mistake while hammering): it goes back as deep as it was
+        float was = 0f;
+        if (pulledCorner[s] == c)
+        {
+            Vector3 g = StakeAt(c); g.y = GroundAt(g) + stakeSet - pulledDepth[s];
+            if (Vector3.Distance(stakes[s].letGo, g) < stakeBump) was = pulledDepth[s];
+        }
+        pulledCorner[s] = -1;
+        stakeCorner[s] = c; stakeDepth[s] = was;
         stakes[s].Kinematic(true);
         PlaceStake(s);
         stakes[s].Haptic(0.08f, 0.6f);
@@ -623,6 +652,7 @@ public class TentManager : UdonSharpBehaviour
 
     void PullStake(int s)
     {
+        pulledCorner[s] = stakeCorner[s]; pulledDepth[s] = stakeDepth[s];
         stakeCorner[s] = -1; stakeDepth[s] = 0f;
         stakes[s].Kinematic(false);
         stakes[s].Haptic(0.15f, 0.8f);
@@ -653,8 +683,9 @@ public class TentManager : UdonSharpBehaviour
             t.pickup.Drop();
         }
         else if (k == KStake && stakeCorner[t.index] >= 0) PullStake(t.index);
-        else if (k == KCorner && Movable()) { dragging = true; dragYaw0 = yaw; handYaw0 = t.transform.eulerAngles.y; }
-        lastPolePos[0] = poles[0].transform.position; lastPolePos[1] = poles[1].transform.position;
+        else if (k == KCorner && Movable()) { dragging = true; dragPos0 = pos; dragYawWas = yaw; dragYaw0 = yaw; handYaw0 = t.transform.eulerAngles.y; }
+        else if (k == KRoll) rollFrom = placed ? unroll : 0f;
+        if (k == KPole) { lastPolePos[t.index] = InPlaySpace(t.transform.position); poleFlick[t.index] = 0f; }
     }
 
     public void PartDrop(TentPart t)
@@ -664,11 +695,14 @@ public class TentManager : UdonSharpBehaviour
         int k = t.kind;
         if (k == KRoll && placed && !rollingBack && !rollingOut)
         {
+            // it carries on the way it was going: out once well started, back up once well rolled in
+            bool rollingIn = rollFrom >= 0.99f;
             if (unroll >= 0.85f) LayFlat();
+            else if (!rollingIn && unroll >= unrollKeep) { rollingOut = true; Debug.Log("[Tent] let go at " + unroll.ToString("F2") + ": it rolls out by itself"); SendSoon(); }
             else if (unroll <= 0.15f || !PolesOut() || StakesSet() > 0) { if (PolesOut() && StakesSet() == 0) Packed(); }
-            else { rollingBack = true; Debug.Log("[Tent] let go half way: it rolls back up"); SendSoon(); }
+            else { rollingBack = true; Debug.Log("[Tent] let go at " + unroll.ToString("F2") + ": it rolls back up"); SendSoon(); }
         }
-        else if (k == KCorner && dragging) { dragging = false; LayFlat(); }
+        else if (k == KCorner && dragging) { LayFlat(); dragging = false; }
         else if (k == KPole)
         {
             // let go while bending: it stays latched, lying straight across the tent; a loose shifted pole lies where it was drawn
@@ -677,7 +711,7 @@ public class TentManager : UdonSharpBehaviour
         }
         else if (k == KStake && stakeCorner[t.index] < 0)
         {
-            int c = FreeStakeNear(t.transform.position, stakeReach);
+            int c = FreeStakeNear(t.letGo, stakeReach);
             if (c >= 0) SetStake(t.index, c);
         }
     }
@@ -722,7 +756,7 @@ public class TentManager : UdonSharpBehaviour
         else if (k == KStake)
         {
             int c = FreeStakeNear(t.transform.position, 1.5f);
-            if (c >= 0) { t.pickup.Drop(); SetStake(t.index, c); }
+            if (c >= 0) { t.pickup.Drop(); if (stakeCorner[t.index] < 0) SetStake(t.index, c); }   // the drop may have set it already
         }
         else if (k == KMallet) UseHammer(0);
         else if (k == KZip) SetDoor(door > 0.5f ? 0f : 1f);
@@ -777,7 +811,7 @@ public class TentManager : UdonSharpBehaviour
     {
         if (demo || heldN > 0 || rollingOut || rollingBack || dirty || dragging || Time.time < busyUntil) return false;
         if (outShown != 1 || !kitOut || outT < 3f || bag == null) return false;   // bag out, unpacked, settled
-        if (rise != drawnTarget || shownDoor != door) return false;                // still animating
+        if (rise != drawnTarget || shownDoor != door || seenUnroll != unroll) return false;                // still animating
         if (poleEndsIn[0] == PBend || poleEndsIn[1] == PBend) return false;
         if (!placed && Stowed() && bag.rb != null && bag.rb.velocity.sqrMagnitude < 0.01f && roll.Hidden()) return true;   // on its shelf, its tab hidden: nothing to draw
         VRCPlayerApi me = Networking.LocalPlayer;
@@ -821,6 +855,17 @@ public class TentManager : UdonSharpBehaviour
         }
         Draw(dt);
         if (demo && Networking.IsMaster) RunDemo(dt);
+    }
+
+    // a world point relative to the local player's play space, so their walking, falling and turning drop out of hand speeds
+    Quaternion origin = Quaternion.identity;
+    Vector3 InPlaySpace(Vector3 w)
+    {
+        VRCPlayerApi me = Networking.LocalPlayer;
+        if (!Utilities.IsValid(me)) return w;
+        VRCPlayerApi.TrackingData o = me.GetTrackingData(VRCPlayerApi.TrackingDataType.Origin);
+        origin = o.rotation;
+        return Quaternion.Inverse(origin) * (w - o.position);
     }
 
     // what the local player's hands are doing with the parts they hold
@@ -875,10 +920,12 @@ public class TentManager : UdonSharpBehaviour
                 continue;
             }
             if (!t.Mine() || st != PLoose) continue;
-            Vector3 now = t.transform.position;
+            Vector3 now = InPlaySpace(t.transform.position);
             float speed = (now - lastPolePos[p]).magnitude / dt;
             lastPolePos[p] = now;
-            if (!poleStraight[p]) { if (speed > shakeSpeed) Straighten(p, true); continue; }
+            bool flick = speed > shakeSpeed && poleFlick[p] > shakeSpeed;   // two fast frames in a row: one jumpy frame alone is not a flick
+            poleFlick[p] = speed;
+            if (!poleStraight[p]) { if (flick) Straighten(p, true); continue; }
             int c = FreeSleeveNear(p, PoleTip(p), sleeveReach);
             if (c >= 0) Latch(p, c);
         }
@@ -914,22 +961,66 @@ public class TentManager : UdonSharpBehaviour
             bool held = hp != null && hp.IsHeld && hp.currentPlayer == Networking.LocalPlayer;
             if (!held) { headLive[h] = false; continue; }
             Vector3 a = hammerHeads[h].position;
-            if (!headLive[h]) { headLive[h] = true; lastHead[h] = a; continue; }
-            Vector3 v = (a - lastHead[h]) / dt;
-            lastHead[h] = a;
+            Vector3 local = InPlaySpace(a);
+            if (!headLive[h]) { headLive[h] = true; lastHead[h] = local; continue; }
+            Vector3 v = (local - lastHead[h]) / dt;   // the arm's own speed: jumping or stepping down is no hit
+            lastHead[h] = local;
+            Vector3 mid = a - (origin * (v * (dt * 0.5f)));   // half a frame back, so a fast swing can't pass the stake between frames
             if (hitCool > 0f || v.y > -hitMin) continue;
             for (int s = 0; s < 4; s++)
             {
                 if (stakeCorner[s] < 0 || stakeDepth[s] >= stakeFull || stakes[s].Held()) continue;
                 Vector3 top = stakes[s].transform.position + Vector3.up * 0.15f;
-                if (Vector3.Distance(a, top) < 0.15f) { HitStake(s, -v.y, h); break; }
+                if (Vector3.Distance(a, top) < 0.15f || Vector3.Distance(mid, top) < 0.15f) { HitStake(s, -v.y, h); break; }
             }
         }
         StakeGhosts();
+        PoleMarks();
         Glows();
     }
 
-    // while the local player holds a loose stake near the laid-out tent: ghost stakes at the free loops, nearest brighter
+    // while the local player holds a straight pole: markers over the grommets it can go into (its tip while loose, the
+    // far corner once latched), the nearest one bright; they bob so they read in fog
+    void PoleMarks()
+    {
+        if (poleMarks == null || poleMarks.Length < 4 || poleMarkLooks == null || poleMarkLooks.Length < 4) return;
+        int key = 0;
+        if (placed && unroll >= 1f)
+            for (int p = 0; p < 2; p++)
+            {
+                if (!poles[p].Mine() || !poleStraight[p]) continue;
+                if (poleEndsIn[p] == PBend) { int o = Opposite(poleCorner[p]); key = (1 << o) + 16 * (o + 1); break; }
+                if (poleEndsIn[p] != PLoose) continue;
+                Vector3 tip = PoleTip(p);
+                int best = -1; float bd = 999f;
+                for (int c = 0; c < 4; c++)
+                {
+                    if (!SleeveFree(p, c)) continue;
+                    key |= 1 << c;
+                    float d = Vector3.Distance(tip, SleeveAt(c));
+                    if (d < bd) { bd = d; best = c; }
+                }
+                key += 16 * (best + 1);
+                break;
+            }
+        if (key != markKey)
+        {
+            markKey = key;
+            int bright = key / 16 - 1;
+            for (int c = 0; c < 4; c++)
+            {
+                bool on = (key & (1 << c)) != 0;
+                if (on) poleMarkLooks[c].sharedMaterial = c == bright ? markBright : markFaint;
+                poleMarks[c].gameObject.SetActive(on);
+            }
+        }
+        if (key == 0) return;
+        Vector3 up = Vector3.up * (0.03f * Mathf.Sin(Time.time * 4f));
+        for (int c = 0; c < 4; c++) if ((key & (1 << c)) != 0) poleMarks[c].SetPositionAndRotation(SleeveAt(c) + up, Rot());
+    }
+
+    // while the local player holds a loose stake near the laid-out tent: ghost stakes at the free loops; one turns bright when letting go
+    // (desktop: Use) would set the stake there
     void StakeGhosts()
     {
         if (stakeGhosts == null || stakeGhosts.Length < 8) return;
@@ -950,7 +1041,10 @@ public class TentManager : UdonSharpBehaviour
                     float d = Vector3.Distance(a, StakeAt(c));
                     if (d < bd) { bd = d; best = c; }
                 }
-                key = best < 0 ? 0 : key + 16 * (best + 1);
+                VRCPlayerApi me = Networking.LocalPlayer;
+                float set = Utilities.IsValid(me) && !me.IsUserInVR() ? 1.5f : stakeReach;
+                if (best < 0) key = 0;
+                else if (Vector3.Distance(a, StakeAt(best) + Vector3.up * stakeSet) < set) key += 16 * (best + 1);
             }
         }
         if (key == ghostKey) return;
@@ -970,6 +1064,12 @@ public class TentManager : UdonSharpBehaviour
             if (f != null) f.SetActive(free && c != bright);
             if (b != null) b.SetActive(free && c == bright);
         }
+    }
+
+    void HideMarks()
+    {
+        markKey = -1;
+        if (poleMarks != null) for (int i = 0; i < poleMarks.Length; i++) if (poleMarks[i] != null) poleMarks[i].gameObject.SetActive(false);
     }
 
     // grab handles light up while one of the local player's hands is near
@@ -1105,6 +1205,7 @@ public class TentManager : UdonSharpBehaviour
         DrawSolid();
         if (!placed)
         {
+            seenUnroll = unroll;
             // only the roll handle shows, at the bag, once the bag lies still on the ground
             bool resting = !bag.Held() && bag.rb != null && bag.rb.velocity.sqrMagnitude < 0.01f;
             roll.Hide((!resting || Stowed()) && !roll.Mine());
@@ -1114,7 +1215,9 @@ public class TentManager : UdonSharpBehaviour
             return;
         }
         vis.SetPositionAndRotation(pos, Rot());
-        float u = Mathf.Clamp01(unroll);
+        // the owner sees the pull as it is; everyone else gets it 5 times a second, so theirs glides there
+        seenUnroll = Networking.IsOwner(gameObject) || roll.Mine() ? unroll : Mathf.MoveTowards(seenUnroll, unroll, dt * Mathf.Max(0.9f, Mathf.Abs(unroll - seenUnroll) * 6f));
+        float u = Mathf.Clamp01(seenUnroll);
         footprint.localScale = new Vector3(2f * half, 0.01f, Mathf.Max(0.02f, 2f * half * u));
         footprint.localPosition = new Vector3(0f, 0.005f, -half + half * u);
         float rr = 0.13f * (1f - u) + 0.03f;
@@ -1246,7 +1349,7 @@ public class TentManager : UdonSharpBehaviour
         rollingOut = false; rollingBack = false; dragging = false; demoBend = false;
         placed = false; unroll = 0f; raised = false; door = 0f; shownParts = 0;
         for (int p = 0; p < 2; p++) { poleCorner[p] = -1; poleEndsIn[p] = PLoose; poleStraight[p] = false; poleHolder[p] = -1; poleShift[p] = false; }
-        for (int s = 0; s < 4; s++) { stakeCorner[s] = -1; stakeDepth[s] = 0f; }
+        for (int s = 0; s < 4; s++) { stakeCorner[s] = -1; stakeDepth[s] = 0f; pulledCorner[s] = -1; }
         resetN++; heardReset = resetN;
         DropLocalGrabs(!kitOut || pool == null);
     }
@@ -1373,6 +1476,7 @@ public class TentManager : UdonSharpBehaviour
         if (vis != null) vis.gameObject.SetActive(false);
         if (solid != null) solid.gameObject.SetActive(false);
         if (stakeGhosts != null) for (int i = 0; i < stakeGhosts.Length; i++) if (stakeGhosts[i] != null) stakeGhosts[i].SetActive(false);
+        HideMarks();
         if (poleBend != null) for (int p = 0; p < poleBend.Length; p++) if (poleBend[p] != null) poleBend[p].gameObject.SetActive(false);
         if (bendShown != null) for (int p = 0; p < bendShown.Length; p++) { bendShown[p] = false; bendLift[p] = 0f; }
         solidKey = -1; ghostKey = -1;
@@ -1450,6 +1554,7 @@ public class TentManager : UdonSharpBehaviour
             vis.gameObject.SetActive(false);
             if (solid != null) solid.gameObject.SetActive(false);
             if (stakeGhosts != null) for (int i = 0; i < stakeGhosts.Length; i++) if (stakeGhosts[i] != null) stakeGhosts[i].SetActive(false);
+            HideMarks();
             for (int p = 0; p < 2; p++)
             {
                 if (bendSegs != null) poleBend[p].gameObject.SetActive(false);

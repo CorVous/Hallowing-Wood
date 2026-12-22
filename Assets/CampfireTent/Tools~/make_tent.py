@@ -1,7 +1,7 @@
 # Models the two-pole dome tent for Assets/CampfireTent from code (12-21 redesign; shape in tent_geo.py).
 #   tent_pitch.fbx  tent_body (panels, roof cap, windows, zipper, pockets; blend shapes "mid" raise 0.5 and "down"
 #                   raise 0), tent_door (same shapes), tent_pole_0/1 (same shapes), tent_corner, tent_door_roll, tent_floor
-#   tent_parts.fbx  tent_stake, tent_sack, tent_pole_straight, tent_pole_folded, tent_zip, tent_hook, tent_roll
+#   tent_parts.fbx  tent_stake, tent_sack, tent_pole_straight, tent_pole_folded, tent_zip, tent_hook, tent_roll, tent_mark
 # Each model is split into one mesh per material, <model>__<material>. The TentKits prefab points at these mesh names, so
 # keep the names and the pivots. Grab points, grommets, the stake hole and the pole length are TentManager's numbers.
 # Built in Unity coordinates; Blender point = (x, z, y) with bake_space_transform and Unity's bakeAxisConversion.
@@ -377,6 +377,12 @@ def sack_mesh():
     return mb
 
 
+def mark_mesh():
+    """floats over a grommet a held pole can go into: a ring round it and an arrow down to it"""
+    mb = MB(); torus(mb, (0, .012, 0), (0, 1, 0), .075, .007, 0, 24, 6)
+    tube(mb, [V3(0, y, 0) for y in (.09, .19, .192, .34)], [.001, .042, .014, .014], 10, 0, ref=(1, 0, 0)); return mb
+
+
 def pole_straight_mesh():
     mb = MB(); Lp = 3.7; sec = Lp / 9; P = lambda *l: [V3(0, x - Lp / 2, 0) for x in l]
     tube(mb, P(0, Lp), POLE_R, 10, 0, cap=False, ref=(1, 0, 0))
@@ -460,7 +466,7 @@ pitch = build("tent_body", body, ["body", "webbing"]) + build("tent_door", door,
 for d in (0, 1): pitch += build("tent_pole_%d" % d, pole_mesh(d), ["pole", "alu", "plastic"])
 pitch += build("tent_corner", corner_mesh(), ["webbing", "alu", "plastic"], True) + build("tent_door_roll", door_roll_mesh(), ["body", "webbing"], True) + build("tent_floor", floor_mesh(), ["floor"])
 parts = build("tent_stake", stake_mesh(), ["alu"], True) + build("tent_sack", sack_mesh(), ["fly_tile", "webbing", "plastic"], True) + build("tent_pole_straight", pole_straight_mesh(), ["pole", "alu"], True)
-parts += build("tent_pole_folded", pole_folded_mesh(), ["pole", "alu", "cord"], True) + build("tent_zip", zip_mesh(), ["alu", "cord", "plastic"], True) + build("tent_hook", hook_mesh(), ["webbing", "alu"], True) + build("tent_roll", roll_mesh(), ["roll"])
+parts += build("tent_pole_folded", pole_folded_mesh(), ["pole", "alu", "cord"], True) + build("tent_zip", zip_mesh(), ["alu", "cord", "plastic"], True) + build("tent_hook", hook_mesh(), ["webbing", "alu"], True) + build("tent_roll", roll_mesh(), ["roll"]) + build("tent_mark", mark_mesh(), ["ghost"], True)
 export(pitch, "tent_pitch"); export(parts, "tent_parts")
 tab = lambda x, y, o: [x, y, round(float(pt(0, *sq(x, y))[2]) + o, 3)]
 report["doorTabShut"] = tab(.27, .554, .014); report["doorTabOpen"] = tab(-.42, .52, .07)
