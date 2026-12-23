@@ -10,5 +10,6 @@ public class LabKind : UdonSharpBehaviour
     public float[] planeX, planeZ; public Vector3 bodyHalf;
     public bool falls, hasLoose, cracks, tears, starch, onTop, flatCut, soup, core;   // flatCut: opens like a bun
     public int sound;                       // 0 crisp, 1 firm, 2 soft, 3 wet
+    [Tooltip("the kind (index in LabKitchen.kinds) that comes away as a food of its own when this is cut: the cob, the top of a bun")] public int leaves = -1; public string label = ""; public float mass = .1f;
     public float cookSeconds = 18; public Color juice; public float juiciness;
 }

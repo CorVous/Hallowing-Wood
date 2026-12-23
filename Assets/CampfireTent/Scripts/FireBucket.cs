@@ -58,6 +58,9 @@ public class FireBucket : UdonSharpBehaviour
 
     public Vector3 Rim() { return transform.position + transform.up * height; }
 
+    // water runs out of it, and it is this client that pours (LabKitchen: it fills the pot under it)
+    public bool _PoursWater() { return pouring && content == 1 && IOwn(); }
+
     public override void OnPickup() { napUntil = 0f; ITake(); }
     public override void OnPickupUseDown() { useHeld = true; }
     public override void OnPickupUseUp() { useHeld = false; }

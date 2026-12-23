@@ -23,9 +23,9 @@ public class LabKnife : UdonSharpBehaviour
     LabFood a, b, c; float da, db, dc;
     void Look(Vector3 at)
     {
-        LabFood[] all = kitchen.foods; if (look == 0) { a = null; b = null; c = null; da = .05f; db = .05f; dc = .05f; } int to = Mathf.Min(all.Length, look + 9);
+        LabFood[] all = kitchen.nearF; int most = kitchen.nNearF; if (look == 0) { a = null; b = null; c = null; da = .05f; db = .05f; dc = .05f; } int to = Mathf.Min(most, look + 9);
         for (int i = look; i < to; i++) { LabFood f = all[i]; if (f.hidden || f.Held() || f.kind.whole == null || (f.dish >= 0 && (kitchen.dishes[f.dish].packs || kitchen.dishes[f.dish].locked || kitchen.dishes[f.dish].stand))) continue; float d = (f.transform.position - at).sqrMagnitude; if (d < da) { c = b; dc = db; b = a; db = da; a = f; da = d; } else if (d < db) { c = b; dc = db; b = f; db = d; } else if (d < dc) { c = f; dc = d; } }
-        look = to; if (to < all.Length) return; look = 0; bool a0 = Was(a), a1 = Was(b), a2 = Was(c); near[0] = a; near[1] = b; near[2] = c; armed[0] = a0; armed[1] = a1; armed[2] = a2; nNear = a == null ? 0 : b == null ? 1 : c == null ? 2 : 3;
+        look = to; if (to < most) return; look = 0; bool a0 = Was(a), a1 = Was(b), a2 = Was(c); near[0] = a; near[1] = b; near[2] = c; armed[0] = a0; armed[1] = a1; armed[2] = a2; nNear = a == null ? 0 : b == null ? 1 : c == null ? 2 : 3;
     }
     bool Was(LabFood f) { for (int i = 0; i < nNear; i++) if (near[i] == f) return armed[i]; return true; }
 
@@ -53,8 +53,8 @@ public class LabKnife : UdonSharpBehaviour
     // desktop: the next cut on the food under the blade
     public override void OnPickupUseDown()
     {
-        Vector3 m = (heel.position + point.position) * .5f; LabFood best = null; float bd = .09f; LabFood[] all = kitchen.foods;
-        for (int i = 0; i < all.Length; i++) { LabFood f = all[i]; if (f.hidden || f.Held() || (f.dish >= 0 && (kitchen.dishes[f.dish].packs || kitchen.dishes[f.dish].locked || kitchen.dishes[f.dish].stand))) continue; Vector3 d = f.transform.position - m; if (d.y > .06f || d.y < -.45f) continue; float q = d.x * d.x + d.z * d.z + d.y * d.y * .15f; if (q < bd) { bd = q; best = f; } }
+        Vector3 m = (heel.position + point.position) * .5f; LabFood best = null; float bd = .09f; LabFood[] all = kitchen.nearF;
+        for (int i = 0; i < kitchen.nNearF; i++) { LabFood f = all[i]; if (f.hidden || f.Held() || (f.dish >= 0 && (kitchen.dishes[f.dish].packs || kitchen.dishes[f.dish].locked || kitchen.dishes[f.dish].stand))) continue; Vector3 d = f.transform.position - m; if (d.y > .06f || d.y < -.45f) continue; float q = d.x * d.x + d.z * d.z + d.y * d.y * .15f; if (q < bd) { bd = q; best = f; } }
         if (best != null && best.Next(best.transform.InverseTransformPoint(m).x)) kitchen._Buzz(pick.currentHand, .06f, .8f);
     }
 }

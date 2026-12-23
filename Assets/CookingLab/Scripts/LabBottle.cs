@@ -17,6 +17,7 @@ public class LabBottle : UdonSharpBehaviour
     public override void OnDrop() { held = false; kitchen._Ghost(cols, false); use = false; Flow(false); }
     public override void OnPickupUseDown() { use = true; }
     public override void OnPickupUseUp() { use = false; }
+    public void _Fresh() { on = false; line.enabled = false; Sound(); isync.s0 = 0; isync.Send(); }
     public void _Reset() { if (!on && !pick.IsHeld && kitchen._AtHome(transform, home)) return; if (pick.IsHeld) pick.Drop(); if (on) { on = false; line.enabled = false; Sound(); } isync.s0 = 0; Rigidbody rb = GetComponent<Rigidbody>(); kitchen._Home(isync, rb, home, kitchen._Kin(isync, rb)); }
     void Sound() { if (sound == null) return; if (!on) { if (wet) sound.Stop(); return; } if (squirts.Length > 0) { sound.clip = squirts[Random.Range(0, squirts.Length)]; sound.pitch = Random.Range(.92f, 1.08f); } sound.Play(); }
     void Flow(bool o) { if (o == on) return; on = o; fresh = true; line.enabled = o; isync.s0 = o ? 1 : 0; isync.Send(); Sound(); }
@@ -30,5 +31,5 @@ public class LabBottle : UdonSharpBehaviour
         if (wet) { if (d.holds) d._Fill(liquid); } else if (d.sauce != null) { if (d.sauce._Add(l.x, l.z, sauce, fresh)) { fresh = false; kitchen._Buzz(pick.currentHand, .02f, .2f); } }
     }
     // straight onto food that lies in no dish
-    float looseAt; int looseI; void Loose(Vector3 e) { if (wet || Time.time < looseAt) return; int n = kitchen.foods.Length; if (looseI >= n) looseI = 0; int to = Mathf.Min(n, looseI + 10); for (int i = looseI; i < to; i++) { LabFood f = kitchen.foods[i]; if (f.hidden || f.dish >= 0) continue; Vector3 d = f.transform.position - e; if (d.x * d.x + d.z * d.z < .003f && d.y < .1f && d.y > -.5f) { f.isync.TakeOwn(); f.sauceK = sauce; f.sauceA = Mathf.Min(7, f.sauceA + 1); f._Push(); f._Look(); looseAt = Time.time + .3f; return; } } looseI = to; }
+    float looseAt; int looseI; void Loose(Vector3 e) { if (wet || Time.time < looseAt) return; int n = kitchen.nNearF; if (looseI >= n) looseI = 0; int to = Mathf.Min(n, looseI + 10); for (int i = looseI; i < to; i++) { LabFood f = kitchen.nearF[i]; if (f.hidden || f.dish >= 0) continue; Vector3 d = f.transform.position - e; if (d.x * d.x + d.z * d.z < .003f && d.y < .1f && d.y > -.5f) { f.isync.TakeOwn(); f.sauceK = sauce; f.sauceA = Mathf.Min(7, f.sauceA + 1); f._Push(); f._Look(); looseAt = Time.time + .3f; return; } } looseI = to; }
 }

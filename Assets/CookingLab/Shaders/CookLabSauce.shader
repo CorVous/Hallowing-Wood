@@ -6,12 +6,13 @@ Shader "CookingLab/Sauce"
     {
         Tags { "RenderType" = "Opaque" }
         CGPROGRAM
-        #pragma surface surf Standard fullforwardshadows addshadow vertex:vert nolightmap nodynlightmap
+        #pragma surface surf Standard fullforwardshadows addshadow vertex:vert nolightmap nodynlightmap noambient
         #pragma target 4.0
         #pragma multi_compile_instancing
+        #include "Assets/Campsite/Shaders/CampsiteLV.cginc"
         float _Smooth, _Thick; float4 _PB[64], _RB[64], _BC[64];
         struct appdata { float4 vertex : POSITION; float3 normal : NORMAL; float4 tangent : TANGENT; float4 texcoord : TEXCOORD0; float4 texcoord1 : TEXCOORD1; float4 texcoord2 : TEXCOORD2; UNITY_VERTEX_INPUT_INSTANCE_ID };
-        struct Input { float3 col; };
+        struct Input { float3 col; float3 worldPos; float3 worldNormal; };
         float3 turn(float4 q, float3 v) { return v + 2 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
         void vert(inout appdata v, out Input o)
         {
@@ -23,7 +24,7 @@ Shader "CookingLab/Sauce"
             v.vertex.xyz = turn(_RB[c], l) + p.xyz; v.normal = turn(_RB[c], v.normal); o.col = _BC[c].rgb;
             #endif
         }
-        void surf(Input IN, inout SurfaceOutputStandard o) { o.Albedo = IN.col; o.Smoothness = _Smooth; }
+        void surf(Input IN, inout SurfaceOutputStandard o) { o.Albedo = IN.col; o.Smoothness = _Smooth; o.Emission = CampsiteLVStandard(IN.worldPos, normalize(IN.worldNormal), o.Albedo, 0, _Smooth, 1); }
         ENDCG
     }
     FallBack "Diffuse"

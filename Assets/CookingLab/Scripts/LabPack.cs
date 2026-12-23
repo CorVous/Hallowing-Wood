@@ -9,7 +9,7 @@ using VRC.SDKBase;
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class LabPack : UdonSharpBehaviour
 {
-    public LabKitchen kitchen; public ItemSync isync; public LabFood noodles; public Renderer skin; public Collider box; public Transform home; public bool can;
+    public LabKitchen kitchen; public ItemSync isync; public LabFood noodles; public int fillKind = -1; public Renderer skin; public Collider box; public Transform home; public bool can;
     public Transform mouth; public GameObject full, empty; public ItemTick tick; public Color colour;   // mouth: at the open end, its up pointing out of it
     VRCPickup pick; Collider[] cols; int state; bool held; float outAt;                                 // state: 0 shut, 1 open, 2 empty
     void Start() { cols = GetComponents<Collider>(); pick = (VRCPickup)GetComponent(typeof(VRCPickup)); Show(); }
@@ -29,8 +29,10 @@ public class LabPack : UdonSharpBehaviour
         if (mouth.up.y > -.25f) { outAt = Mathf.Max(outAt, Time.time + .12f); return; } if (Time.time < outAt) return;   // tipped well past level, and held there a moment
         Vector3 p = mouth.position; LabDish d = kitchen._Under(p, .7f, false); state = 2; tick.enabled = false; kitchen._Buzz(pick.currentHand, .08f, .6f);
         if (can) kitchen._Stream(p, mouth.up, d == null ? p.y - .4f : d.anchor.position.y + d._WaterY(), colour);
-        noodles.isync.TakeOwn(); noodles.hidden = false; noodles.pile = true; noodles.gone = 0; noodles.cook = 0; noodles.sauceA = 0; noodles.transform.position = p;
-        if (d != null) noodles._Into(d, p); else noodles._Out(p); isync.TakeOwn(); isync.s0 = 2; isync.Send(); Show();
+        if (noodles == null) kitchen._Give(fillKind, p, Quaternion.identity, d, false);
+        else { noodles.isync.TakeOwn(); noodles.hidden = false; noodles.pile = true; noodles.gone = 0; noodles.cook = 0; noodles.sauceA = 0; noodles.transform.position = p;
+        if (d != null) noodles._Into(d, p); else noodles._Out(p); } isync.TakeOwn(); isync.s0 = 2; isync.Send(); Show();
     }
+    public void _Fresh() { state = 0; isync.s0 = 0; isync.Send(); Show(); }
     public void _Reset() { if (state == 0 && !pick.IsHeld && kitchen._AtHome(transform, home)) return; if (pick.IsHeld) pick.Drop(); state = 0; isync.s0 = 0; Show(); Rigidbody rb = GetComponent<Rigidbody>(); kitchen._Home(isync, rb, home, kitchen._Kin(isync, rb)); }
 }

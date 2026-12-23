@@ -16,6 +16,8 @@ public class LabFood : UdonSharpBehaviour
 
     public LabFood twin; public bool rest_;   // twin: the share of this that goes along when a dish is too small for all of it; rest_: this is such a share
 
+    [HideInInspector] public int kindIdx, reg = -1, liveAt = -1, nearAt = -1; [HideInInspector] public float freeAt = -9, slowT; [HideInInspector] public bool lost, far;   // the kitchen's books; lost: its dish is not there (yet) on this client
+
     // ---- state (packed into ItemSync s0, s1, f0) ----
     [HideInInspector] public int cutX, cutZ, dish = -1, gone;
     [HideInInspector] public int order, sauceK, sauceA, px, pz, yaw; [HideInInspector] public bool pile, hidden, parted;
@@ -33,7 +35,7 @@ public class LabFood : UdonSharpBehaviour
         bMid = new Vector3[64]; bHalf = new Vector3[64]; cellB = new int[64]; PA = new Vector4[64]; RA = new Vector4[64]; PB = new Vector4[64]; RB = new Vector4[64]; CD = new Vector4[64];
         for (int i = 0; i < 64; i++) { RA[i] = new Vector4(0, 0, 0, 1); RB[i] = RA[i]; }
         pick = (VRCPickup)GetComponent(typeof(VRCPickup)); rb = GetComponent<Rigidbody>(); mpb = new MaterialPropertyBlock();
-        dish = homeDish; kitchen.foodVer++; px = homePx; pz = homePz; yaw = homeYaw; hidden = homeHidden;
+        dish = homeDish; px = homePx; pz = homePz; yaw = homeYaw; hidden = homeHidden; kindIdx = kitchen._KindOf(kind); Pack(); kitchen._FoodMoved(this); freeAt = -9;
     }
     void Start() { Init(); if (first) { first = false; _Seat(); } }
 
@@ -41,22 +43,22 @@ public class LabFood : UdonSharpBehaviour
     public void _Push() { Pack(); isync.Send(); }
     void Pack()
     {
-        isync.s0 = (cutX & 1023) | ((cutZ & 1023) << 10) | (((dish + 1) & 63) << 20) | ((gone & 31) << 26);
+        isync.s0 = (cutX & 1023) | ((cutZ & 1023) << 10) | (((dish + 1) & 63) << 20) | ((gone & 31) << 26) | (rest_ ? 1 << 31 : 0);
         isync.s1 = (order & 1023) | ((sauceK & 7) << 10) | ((sauceA & 7) << 13) | ((px & 15) << 16) | ((pz & 15) << 20) | ((yaw & 15) << 24) | (pile ? 1 << 28 : 0) | (hidden ? 1 << 29 : 0) | (parted ? 1 << 30 : 0);
-        isync.f0 = cook; sentCook = cook;
+        isync.f0 = Mathf.Round(cook * 1000) + 4096 * ((dish + 1) >> 6) + 65536 * kindIdx; sentCook = cook;   // a float holds whole numbers up to 16 million exactly: cook, the high bits of the dish, the kind
     }
     public void _ItemOwner() { }
     public void _ItemNet()
     {
         // ItemSync has just laid this at its stored pose, which is where it was let go and not where its dish is now. Back on its seat
         // first, or the pieces count as last seen at that old place and glide in from there (Cor 12-22: food jumped away and back for others)
-        Init(); if (dish >= 0 && into != null) Place();
-        int a = isync.s0, b = isync.s1; if (a == 0 && b == 0 && first) return;
-        int cx = a & 1023, cz = (a >> 10) & 1023, g = (a >> 26) & 31; bool cutNow = cx != cutX || cz != cutZ, npt = (b & (1 << 30)) != 0, ate = g > gone && npt == parted; parted = npt;
-        int nd = ((a >> 20) & 63) - 1; bool moved = nd != dish || cutNow || g != gone;
+        int a = isync.s0, b = isync.s1; float f = isync.f0; Init(); isync.s0 = a; isync.s1 = b; isync.f0 = f; if (dish >= 0 && into != null) Place();
+        if (a == 0 && b == 0 && f == 0) return; int fq = Mathf.RoundToInt(f), nk = fq >> 16; bool other_ = nk != kindIdx; if (other_) _Be(nk); rest_ = a < 0;
+        int cx = a & 1023, cz = (a >> 10) & 1023, g = (a >> 26) & 31; bool cutNow = !other_ && (cx != cutX || cz != cutZ), npt = (b & (1 << 30)) != 0, ate = !other_ && g > gone && npt == parted; parted = npt;
+        int nd = (((a >> 20) & 63) | (((fq >> 12) & 15) << 6)) - 1; bool moved = other_ || nd != dish || cx != cutX || cz != cutZ || g != gone;
         cutX = cx; cutZ = cz; gone = g; int no = b & 1023, nx = (b >> 16) & 15, nz = (b >> 20) & 15, ny = (b >> 24) & 15; bool np = (b & (1 << 28)) != 0, nh = (b & (1 << 29)) != 0;
         moved = moved || no != order || nx != px || nz != pz || ny != yaw || np != pile || nh != hidden || first;
-        sauceK = (b >> 10) & 7; sauceA = (b >> 13) & 7; order = no; px = nx; pz = nz; yaw = ny; pile = np; hidden = nh; cook = isync.f0; dish = nd;
+        sauceK = (b >> 10) & 7; sauceA = (b >> 13) & 7; order = no; px = nx; pz = nz; yaw = ny; pile = np; hidden = nh; cook = (fq & 4095) * .001f; dish = nd < kitchen.dishes.Length ? nd : -1;
         if (!first) { if (cutNow && (cx | cz) != 0) kitchen._CutSound(kind.sound, transform.position); if (ate) kitchen._BiteSound(transform.position); }
         first = false;
         if (dish >= 0 && isync.chunk != null && isync.chunk.rider != null) isync.chunk.rider.Remove(isync);
@@ -64,7 +66,6 @@ public class LabFood : UdonSharpBehaviour
     }
 
     // from a few steps away a mesh with far fewer triangles does
-    bool far;
     public void _Far(bool on) { if (far == on) return; far = on; if (filter.sharedMesh != null) filter.sharedMesh = Shape(shown); }
     Mesh Shape(bool cells) { if (cells || kind.whole == null) return far && kind.cellsFar != null ? kind.cellsFar : kind.cells; return far && kind.wholeFar != null ? kind.wholeFar : kind.whole; }
     public bool Whole() { return cutX == 0 && cutZ == 0; }
@@ -84,13 +85,13 @@ public class LabFood : UdonSharpBehaviour
     // put it where its state says, keep the pieces where they were seen last, and let them glide to their new places
     public void _Seat()
     {
-        Init(); kitchen.foodVer++; Matrix4x4 old = transform.localToWorldMatrix; Quaternion oq = transform.rotation;
-        LabDish was = into; into = dish >= 0 ? kitchen.dishes[dish] : null;
+        Init(); kitchen._FoodMoved(this); Matrix4x4 old = transform.localToWorldMatrix; Quaternion oq = transform.rotation;
+        LabDish was = into; into = dish >= 0 && !hidden ? kitchen.dishes[dish] : null; lost = into != null && !into.gameObject.activeInHierarchy; if (lost) { into = null; lostAt = Time.time; }
         Transform par = into != null ? into.anchor : kitchen.items; if (transform.parent != par) transform.SetParent(par, true);
         if (!PileLay()) pileHalf = kind.bodyHalf;
-        if (into != null || hidden) rb.isKinematic = true;
+        if (into != null || hidden || lost) rb.isKinematic = true;
         Place();
-        skin.enabled = !hidden && (into == null || !into._Shut()); box.enabled = !hidden && (into == null || into.grab || kind.core); box.isTrigger = into != null || inHand || isync.held; pick.pickupable = !hidden && (into == null || kind.core || (into.grab && !into.locked));
+        skin.enabled = !hidden && !lost && (into == null || !into._Shut()); box.enabled = !hidden && !lost && (into == null || into.grab || kind.core); box.isTrigger = into != null || inHand || isync.held; pick.pickupable = !hidden && !lost && (into == null || kind.core || (into.grab && !into.locked));
         bool heap = into != null && into.packs; box.size = pile || heap ? pileHalf * 2 : kind.bodyHalf * 2; if (heap) { box.size = new Vector3(.05f, .04f, .05f); }
         bool cells = !hidden && (Pieces() || gone > 0 || heap);
         if (cells && shown) { Matrix4x4 m = transform.worldToLocalMatrix * old; Quaternion q = Quaternion.Inverse(transform.rotation) * oq; Shift(m, q); }
@@ -102,6 +103,23 @@ public class LabFood : UdonSharpBehaviour
         if (hidden) return;
         if (heap) into._Dirty(); else if (cells) { if (PileLay()) kitchen.packer._Food(this); else Row(); }
     }
+    // its dish is switched off here. Often it is only late in coming on; if not, whoever drives the food lets it drop
+    float lostAt;
+    public void _Lost() { if (dish >= 0 && kitchen.dishes[dish].gameObject.activeInHierarchy) { _Seat(); return; } if (Time.time - lostAt > 4 && isync.Mine()) { if (kind.whole == null || kitchen.dishes[dish].lidClosed != null) _Vanish(); else _Out(transform.position); } }
+    // ---- one food can become any other (kitchen._Give) ---------------------------------------------------------------------
+    public void _Be(int k)
+    {
+        Init(); if (k == kindIdx || k < 0 || k >= kitchen.kinds.Length) return; kindIdx = k; kind = kitchen.kinds[k]; skin.sharedMaterial = kind.material; filter.sharedMesh = null; shown = false; vol = 0; pileHalf = kind.bodyHalf; if (kind.label.Length > 0) pick.InteractionText = kind.label; rb.mass = kind.mass;
+    }
+    public void _Clean(int k) { _Be(k); cutX = 0; cutZ = 0; gone = 0; cook = 0; sauceA = 0; sauceK = 0; order = 0; pile = false; parted = false; rest_ = false; dish = -1; shown = false; filter.sharedMesh = null; vol = 0; hover = false; }
+    public void _Vanish() { isync.TakeOwn(); if (pick.IsHeld) pick.Drop(); inHand = false; kitchen._Unhold(this); hidden = true; dish = -1; gone = 0; Pack(); isync.rest = true; isync.SetKinematic(true); _Seat(); }
+    // as it was put into the world, and nobody has moved it
+    public bool _Untouched() { return !homeHidden && cutX == 0 && cutZ == 0 && gone == 0 && dish == homeDish && home != null && (transform.position - home.position).sqrMagnitude < .01f; }
+    public bool _Still() { return rb.isKinematic || rb.IsSleeping(); }
+    // out of the marshmallow bag it waits in the air for a hand, half a minute at most
+    bool hover;
+    public void _Hover() { hover = true; isync.SetKinematic(true); SendCustomEventDelayedSeconds(nameof(_HoverEnd), 30); }
+    public void _HoverEnd() { if (!hover || hidden || dish >= 0 || inHand || !isync.Mine()) return; hover = false; isync.SetKinematic(false); isync.FlagDiscontinuity(); }
     bool PileLay() { return pile && Pieces(); }
     void Shift(Matrix4x4 m, Quaternion q)
     {
@@ -254,14 +272,14 @@ public class LabFood : UdonSharpBehaviour
     // the part that comes away as a food of its own, beside this one or where this one lay
     void Leave(int cuts, int beside)
     {
-        if (other == null || !other.hidden) return; other.isync.TakeOwn(); other.cutX = cuts; other.cutZ = 0; other.cook = cook; other.gone = 0; other.sauceA = 0; other.pile = false; other.hidden = false; other.dish = dish; other.order = order; other.yaw = yaw; other.pz = pz; other.px = px;
-        Vector3 at = transform.position; if (beside != 0) { float w = kind.bodyHalf.x * 2.1f; if (dish >= 0 && into != null) { int s = Mathf.CeilToInt(w / Mathf.Max(.01f, into.half.x) * 7.5f); other.px = Mathf.Clamp(px + s <= 15 ? px + s : px - s, 0, 15); other.yaw = 0; } else at += Vector3.right * w; }
-        else if (into != null && !into.packs) { other.pz = 14; other.yaw = 0; }   // a cob rolls to the back of the board
-        other.transform.SetPositionAndRotation(at, transform.rotation); other._Shown(at, dish < 0);
+        LabFood o = other != null ? other : kitchen._Spare(kind.leaves); if (o == null || !o.hidden) return; o.isync.TakeOwn(); o.cutX = cuts; o.cutZ = 0; o.cook = cook; o.gone = 0; o.sauceA = 0; o.pile = false; o.hidden = false; o.dish = dish; o.order = order; o.yaw = yaw; o.pz = pz; o.px = px;
+        Vector3 at = transform.position; if (beside != 0) { float w = kind.bodyHalf.x * 2.1f; if (dish >= 0 && into != null) { int s = Mathf.CeilToInt(w / Mathf.Max(.01f, into.half.x) * 7.5f); o.px = Mathf.Clamp(px + s <= 15 ? px + s : px - s, 0, 15); o.yaw = 0; } else at += Vector3.right * w; }
+        else if (into != null && !into.packs) { o.pz = 14; o.yaw = 0; }   // a cob rolls to the back of the board
+        o.transform.SetPositionAndRotation(at, transform.rotation); o._Shown(at, dish < 0);
     }
     public void _Shown(Vector3 at, bool loose) { _Push(); _Seat(); if (loose) { rb.position = at; isync.SetKinematic(false); isync.FlagDiscontinuity(); } else { isync.rest = true; isync.SetKinematic(true); } }
     // all kernels off: the cob stays where it is when they go
-    void Core() { if (other == null || kind.flatCut || !kind.hasLoose || (cutZ & 512) != 0) return; int all = (2 << kind.planeX.Length) - 1; if ((cutZ & all) != all) return; Leave((1 << kind.planeX.Length) - 1, 0); cutZ |= 512; }
+    void Core() { if ((other == null && kind.leaves < 0) || kind.flatCut || !kind.hasLoose || (cutZ & 512) != 0) return; int all = (2 << kind.planeX.Length) - 1; if ((cutZ & all) != all) return; Leave((1 << kind.planeX.Length) - 1, 0); cutZ |= 512; }
 
     // the next cut in order, nearest to x (desktop, and chopping a heap)
     public bool Next(float at)
@@ -289,7 +307,7 @@ public class LabFood : UdonSharpBehaviour
     // ---- moving -------------------------------------------------------------------------------------------------------------
     public override void OnPickup()
     {
-        inHand = true; isync.TakeOwn(); if (dish >= 0 || (!Whole() && !pile)) { Core(); if (!Whole()) pile = true; dish = -1; _Push(); _Seat(); }
+        inHand = true; hover = false; isync.TakeOwn(); if (dish >= 0 || (!Whole() && !pile)) { Core(); if (!Whole()) pile = true; dish = -1; _Push(); _Seat(); }
         rb.isKinematic = false; isync.kin = false; box.isTrigger = true; kitchen._Hold(this);
     }
     public override void OnDrop() { inHand = false; box.isTrigger = dish >= 0; kitchen._Unhold(this); landTries = 0; Land(); }
@@ -297,8 +315,10 @@ public class LabFood : UdonSharpBehaviour
     {
         if (!isync.Mine() || pick.IsHeld || dish >= 0) return; LabDish d = kitchen._At(transform.position, this);
         if (d != null) { _Into(d, transform.position); return; }
+        if (landTries == 0 && kitchen.ground != null) { if (cols == null) { cols = new Collider[1]; cols[0] = box; } kitchen.ground.SettleOnGround(transform, cols); }
         landTries++; if (landTries < 6) SendCustomEventDelayedSeconds(nameof(_Land), .15f);
     }
+    Collider[] cols;
     public void _Land() { Land(); }
     // into a dish (the caller drives this food)
     public void _Into(LabDish d, Vector3 at)
@@ -309,11 +329,11 @@ public class LabFood : UdonSharpBehaviour
         dish = d.id; if (d.packs && !Whole()) pile = true; if (isync.held) { isync.held = false; isync.ride = -1; }
         Pack(); isync.rest = true; isync.SetKinematic(true); _Seat(); kitchen._PlopSound(transform.position);
     }
-    public bool _Splits() { return twin != null && twin.hidden && gone == 0 && pile && bN >= 6; }
+    public bool _Splits() { return !rest_ && (twin != null ? twin.hidden : kitchen._FreeCount() > 0) && gone == 0 && pile && bN >= 6; }
     // s of 31 parts go into another dish as the twin, the rest stays
     public void _Share(LabDish d, Vector3 at, int s)
     {
-        isync.TakeOwn(); LabFood t = twin; t.isync.TakeOwn(); t._From(this); float v = _Vol(); t._SetVol(v * s / 31f); vol = v * (31 - s) / 31f; t.gone = 31 - s; t._Into(d, at); gone = s; parted = true; _Push(); kitchen.foodVer++; if (into != null) into._Dirty();
+        LabFood t = twin != null ? twin : kitchen._Spare(kindIdx); if (t == null) return; isync.TakeOwn(); t.isync.TakeOwn(); t._From(this); t.rest_ = true; float v = _Vol(); t._SetVol(v * s / 31f); vol = v * (31 - s) / 31f; t.gone = 31 - s; t._Into(d, at); gone = s; parted = true; _Push(); kitchen._FoodMoved(this); if (into != null) into._Dirty();
     }
     // the same pieces at the same places
     public void _From(LabFood f)

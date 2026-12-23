@@ -57,7 +57,10 @@ public class ItemSync : UdonSharpBehaviour
     void Start() { Init(); }
 
     // data that came while it was switched off (pooled, parked, a hidden kit)
-    void OnEnable() { Init(); if (chunk != null) chunk.Pull(slot); }
+    void OnEnable() { Init(); if (chunk != null) chunk.Pull(slot); SendCustomEventDelayedFrames(nameof(_Settle), 1); }
+    // The pool switches an item on and only then puts it at its parked place, after the pull above. For a late joiner whose data
+    // came first that was the last word: the item fell from under the map. So lay it once more a frame later (two clients, 12-23)
+    public void _Settle() { if (moved) Apply(); }
 
     // ---- ownership -------------------------------------------------------------------------------------------------------
     public bool Mine()

@@ -90,7 +90,7 @@ public class SwimPlayer : UdonSharpBehaviour
 
     VRCPlayerApi local;
     // where the water is: WaterAt writes these (U# has no out parameters)
-    float atDepth, atLevel;
+    [System.NonSerialized] public float atDepth, atLevel;
     bool atRiver;
     float level;                        // the local swimmer's water surface, this frame
     bool inRiver;

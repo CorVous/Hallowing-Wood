@@ -22,6 +22,7 @@ public class FireManager : UdonSharpBehaviour
     public Transform[] rocks;
     public Transform[] waterSources;
     public float waterRadius = 0.5f;
+    public SwimPlayer swim;                 // knows where the lake and the river are
     public Vector3 pitPos;                // the stone fire pit counts as a rock ring
     public float pitRadius = 1.1f;
     public float rain = 1f;               // 0 dry weather, 1 steady rain
@@ -209,7 +210,9 @@ public class FireManager : UdonSharpBehaviour
     public bool InWater(Vector3 p)
     {
         for (int i = 0; i < waterSources.Length; i++) if (Vector3.Distance(p, waterSources[i].position) < waterRadius) return true;
-        return false;
+        if (swim == null) return false;
+        swim.WaterAt(p);                         // the lake and the river, as deep as the swimmer knows them
+        return swim.atDepth > 0f && p.y < swim.atLevel;
     }
 
     // inside the stone fire pit's ring

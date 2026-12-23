@@ -38,9 +38,10 @@ Shader "CookingLab/Food"
     {
         Tags { "RenderType" = "Opaque" }
         CGPROGRAM
-        #pragma surface surf Standard fullforwardshadows addshadow vertex:vert nolightmap nodynlightmap
+        #pragma surface surf Standard fullforwardshadows addshadow vertex:vert nolightmap nodynlightmap noambient
         #pragma target 4.0
         #pragma multi_compile_instancing
+        #include "Assets/Campsite/Shaders/CampsiteLV.cginc"
         #define CELLS 64
         sampler2D _MainTex, _BumpMap; sampler3D _Mottle;
         half _BumpScale, _Smooth, _SmoothCut, _Brown, _Clear, _Glow, _SmoothDone; half4 _Sear, _RampR; float _Round, _Soft, _Slump;
@@ -54,7 +55,7 @@ Shader "CookingLab/Food"
             float4 texcoord : TEXCOORD0; float4 texcoord1 : TEXCOORD1; float4 texcoord2 : TEXCOORD2;
             UNITY_VERTEX_INPUT_INSTANCE_ID
         };
-        struct Input { float2 uv_MainTex; float3 home; float4 k; float sear; };   // k: cut face, shade under other food, cook added, bit tint
+        struct Input { float2 uv_MainTex; float3 home; float4 k; float sear; float3 worldPos; float3 worldNormal; INTERNAL_DATA };   // k: cut face, shade under other food, cook added, bit tint
 
         float3 turn(float4 q, float3 v) { return v + 2 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
         float hash(float n) { return frac(sin(n * 12.9898) * 43758.5453); }
@@ -130,7 +131,8 @@ Shader "CookingLab/Food"
             o.Smoothness = lerp(saturate(s - .12 * m2.r), .08, ch);
             // raw egg white is see-through: it takes the colour of what it lies on
             o.Albedo = lerp(o.Albedo, o.Albedo * half3(.42, .4, .3), _Clear * (1 - done) * (1 - cut));
-            o.Emission = o.Albedo * _Glow * (1 - b * .7) * (1 - ch) * unity_AmbientSky.rgb * 2;
+            o.Emission = o.Albedo * _Glow * (1 - b * .7) * (1 - ch) * unity_AmbientSky.rgb * 2
+                + CampsiteLVStandard(IN.worldPos, normalize(WorldNormalVector(IN, o.Normal)), o.Albedo, 0, o.Smoothness, o.Occlusion);
         }
         ENDCG
     }

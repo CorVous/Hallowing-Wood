@@ -21,6 +21,11 @@ public class ShackSpawner : UdonSharpBehaviour
     public GameObject[] depItems;
     public GameObject[] depObjs;
     public Vector3[] depHome;                   // where each helper lies stowed (a dormant one has not moved from here)
+    [Header("Food rows: no pool of their own, the kitchen makes one of its spare foods into what is asked for")]
+    public LabKitchen kitchen;
+    public int[] foodFirst;                     // per pool: where its kinds start in foodKinds, -1 for a row that is no food
+    public int[] foodMany;                      // per pool: how many kinds take turns
+    public int[] foodKinds;
     public Transform centre;                    // the middle of the shack
     public float nearDistance = 16f;
 
@@ -61,7 +66,6 @@ public class ShackSpawner : UdonSharpBehaviour
     {
         FireMatch m = d.GetComponent<FireMatch>(); if (m != null) return m.Stowed();
         FireTinder t = d.GetComponent<FireTinder>(); if (t != null) return t.Stowed();
-        CookFood f = d.GetComponent<CookFood>(); if (f != null) return !f.alive;
         return false;
     }
 
@@ -92,7 +96,9 @@ public class ShackSpawner : UdonSharpBehaviour
 
     public GameObject SpawnGet(int i)
     {
-        if (pools == null || i < 0 || i >= pools.Length || pools[i] == null) return null;
+        if (pools == null || i < 0 || i >= pools.Length) return null;
+        if (IsFood(i)) return SpawnFood(i);
+        if (pools[i] == null) return null;
         if (spots == null || i >= spots.Length || spots[i] == null) return null;
         var me = Networking.LocalPlayer;
         if (me == null) return null;
@@ -137,9 +143,33 @@ public class ShackSpawner : UdonSharpBehaviour
             wood.ApplyActive();
             wood.Pushed(Vector3.zero, Vector3.zero);
         }
+        if (wood == null) FreshKitchen(g);
         Debug.Log("[Shack] gave " + g.name);
         _Refresh();
         return g;
+    }
+
+    bool IsFood(int i) { return kitchen != null && foodFirst != null && i < foodFirst.Length && foodFirst[i] >= 0; }
+
+    GameObject SpawnFood(int i)
+    {
+        if (spots == null || i >= spots.Length || spots[i] == null) return null;
+        if (turn == null || turn.Length != pools.Length) turn = new int[pools.Length];
+        int k = turn[i]++;
+        Vector3 pos = spots[i].position;
+        if (spread != null && i < spread.Length) pos += spots[i].rotation * (spread[i] * (k % 4 - 1.5f));
+        LabFood f = kitchen._Give(foodKinds[foodFirst[i] + k % foodMany[i]], pos, spots[i].rotation, null, false);
+        _Refresh();
+        return f != null ? f.gameObject : null;
+    }
+
+    // a dish, bottle, packet or tool of the kitchen comes out clean, full and shut
+    void FreshKitchen(GameObject g)
+    {
+        var d = g.GetComponent<LabDish>(); if (d != null) { d._Fresh(); return; }
+        var b = g.GetComponent<LabBottle>(); if (b != null) { b._Fresh(); return; }
+        var p = g.GetComponent<LabPack>(); if (p != null) { p._Fresh(); return; }
+        var u = g.GetComponent<LabUtensil>(); if (u != null) u._Fresh();
     }
 
     void DeferReturn(VRCObjectPool pool, GameObject g)
@@ -206,11 +236,14 @@ public class ShackSpawner : UdonSharpBehaviour
                 if (lantern != null && lantern.lit) { lantern.lit = false; lantern._Apply(); lantern._Snap(); needSyncDelay = true; }
                 var torch = g.GetComponent<ShackFlashlight>();
                 if (torch != null && torch.on) { torch.on = false; torch._Apply(); needSyncDelay = true; }
+                var dish = g.GetComponent<LabDish>();
+                if (dish != null && dish.wood == null && dish._Empty()) needSyncDelay = true;   // its food goes first
                 if (needSyncDelay) DeferReturn(pool, g);
                 else pool.Return(g);
                 n++;
             }
         }
+        if (kitchen != null) kitchen._ClearAll();
         if (deferCount > prevDefer) SendCustomEventDelayedSeconds(nameof(_FlushReturns), FlushDelay);
         Debug.Log("[Shack] put back " + n);
         _Refresh();
@@ -221,7 +254,9 @@ public class ShackSpawner : UdonSharpBehaviour
         if (pools == null || counts == null) return;
         for (int i = 0; i < pools.Length && i < counts.Length; i++)
         {
-            if (pools[i] == null || counts[i] == null || pools[i].Pool == null) continue;
+            if (counts[i] == null) continue;
+            if (IsFood(i)) { string fs = Mathf.Min(20, kitchen._FreeCount()) + " left"; if (counts[i].text != fs) counts[i].text = fs; continue; }
+            if (pools[i] == null || pools[i].Pool == null) continue;
             var all = pools[i].Pool;
             int free = 0;
             for (int j = 0; j < all.Length; j++) if (all[j] != null && !all[j].activeSelf) free++;

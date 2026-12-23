@@ -21,8 +21,8 @@ public class LabTin : UdonSharpBehaviour
     void Send() { isync.f0 = open; isync.Send(); sentAt = Time.time; }
     public void _Tick()
     {
-        if (ringHeld) { float t = Vector3.Dot(transform.InverseTransformPoint(ring.transform.position) - pullFrom, pullDir) / pullLength; if (t > open) { open = Mathf.Min(1, Mathf.MoveTowards(open, t, Time.deltaTime * 2.2f)); ring._Buzz(); if (Time.time > sentAt + .2f) Send(); } }
-        if (auto_) { open = Mathf.Min(1, open + Time.deltaTime * .9f); if (open >= 1) { auto_ = false; Send(); } }
+        if (ringHeld) { float t = Vector3.Dot(transform.InverseTransformPoint(ring.transform.position) - pullFrom, pullDir) / pullLength; if (t > open) { open = Mathf.Min(1, Mathf.MoveTowards(open, t, Time.deltaTime * 2.2f)); if (open > .04f) dish._Open(); ring._Buzz(); if (Time.time > sentAt + .2f) Send(); } }
+        if (auto_) { open = Mathf.Min(1, open + Time.deltaTime * .9f); if (open > .04f) dish._Open(); if (open >= 1) { auto_ = false; Send(); } }
         shown = Mathf.MoveTowards(shown, open, Time.deltaTime * 3); Pose(shown); if (shown == open && !ringHeld && !auto_) tick.enabled = false;
         bool lk = open < .7f; if (lk != dish.locked) { dish.locked = lk; dish._Members(); for (int i = 0; i < dish.nMem; i++) dish.mem[i]._Seat(); }
     }

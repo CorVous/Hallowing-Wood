@@ -151,7 +151,7 @@ public static class R9Shrooms
         var fs = g.GetComponent<ForageShroom>();
         if (fs == null) fs = g.AddUdonSharpComponent<ForageShroom>(); else UdonSharpEditorUtility.CopyUdonToProxy(fs);
         fs.forage = forage && kitchen != null && pool != null && pool.Length > 0;
-        fs.kitchen = kitchen; fs.pool = pool ?? new CookFood[0]; fs.kind = "mushroom"; fs.seed = seed; fs.park = Park; fs.reach = 0.07f;
+        fs.park = Park;   // which food it becomes, and the kitchen, were set when the cooking was replaced (12-23)
         UdonSharpEditorUtility.CopyProxyToUdon(fs); EditorUtility.SetDirty(fs);
         var hg = g.GetComponent<HeldGhost>();
         if (hg == null) hg = g.AddUdonSharpComponent<HeldGhost>(); else UdonSharpEditorUtility.CopyUdonToProxy(hg);
