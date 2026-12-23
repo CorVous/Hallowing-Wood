@@ -207,15 +207,22 @@ public class ItemSync : UdonSharpBehaviour
         Follow();
     }
 
-    // the holder notes the item's pose in the holding hand once (the others then follow that hand)
+    // The holder notes the item's pose in the holding hand (the others then follow that hand). VRChat carries a grabbed item to the
+    // hand over a fraction of a second, so the first note, two frames in, is of an item still on its way: on 12-22 a marshmallow
+    // grabbed from 0.45 m sat 0.36 m from the hand for everyone else. So it is noted again until it stops moving in the hand.
+    int rideTries, rideStill;
     public void _CaptureRide()
     {
         if (pickup == null || !pickup.IsHeld || !held) return;
         int h = pickup.currentHand == VRC_Pickup.PickupHand.Left ? 0 : 1;
         if (!HandPose(Networking.LocalPlayer, h)) return;
         Quaternion inv = Quaternion.Inverse(hr);
-        rOff = inv * (transform.position - hp); rRot = inv * transform.rotation; ride = h;
-        Capture(); Send();
+        Vector3 o = inv * (transform.position - hp); Quaternion q = inv * transform.rotation;
+        bool first = ride < 0;
+        if (first) { rideTries = 0; rideStill = 0; }
+        if (first || (o - rOff).sqrMagnitude > .0001f || Quaternion.Angle(q, rRot) > 3f) { rOff = o; rRot = q; ride = h; rideStill = 0; Capture(); Send(); }
+        else rideStill++;
+        if (rideStill < 2 && ++rideTries < 12) SendCustomEventDelayedSeconds(nameof(_CaptureRide), .15f);
     }
 
     public override void OnDrop()
