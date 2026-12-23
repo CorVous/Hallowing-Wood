@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 235a4309efbc2fe428d0611052fa3f2a, type: 3}
+  m_Name: cob
+  m_EditorClassIdentifier: 
+  shape: 12
+  model: {fileID: 0}
+  meshName: 
+  island: -1
+  turn: {x: 0, y: 0, z: 0}
+  size: 0.16
+  stretch: {x: 1, y: 1, z: 1}
+  slices: 6
+  strips: 1
+  layers: 1
+  split: 0
+  falls: 0
+  skin: {fileID: 0}
+  skinNormal: {fileID: 0}
+  skinTint: {r: 1, g: 1, b: 1, a: 1}
+  inside: 4
+  insidePhoto: {fileID: 0}
+  insideTint: {r: 1, g: 1, b: 1, a: 1}
+  soft: 0.8
+  slump: 0
+  smoothDone: -1
+  sear: {r: 0.72, g: 0.47, b: 0.25, a: 0}
+  smooth: 0.25
+  smoothCut: 0.3
+  bump: 1
+  glow: 0.06
+  cookedSkin: {r: 0.92, g: 0.8, b: 0.6, a: 1}
+  cookedInside: {r: 0.95, g: 0.85, b: 0.65, a: 1}
+  cookedDark: {r: 0, g: 0, b: 0, a: 0}
+  cookedLight: {r: 0, g: 0, b: 0, a: 0}
+  rampRange: {x: 0.12, y: 0.55}
+  cookSeconds: 24
+  brown: 1
+  juice: {r: 0.8, g: 0.7, b: 0.4, a: 1}
+  juiciness: 0.3
+  sound: 1
+  cracks: 0
+  peels: 0
+  tears: 0
+  pours: 0
+  starch: 0
+  topping: 0
+  core: 1
+  whole: {fileID: 4300000, guid: a534549c8ee36b547a7adf821e480522, type: 2}
+  cells: {fileID: 4300000, guid: 81f7a92a6f02e6443a837fef4ed1fc6f, type: 2}
+  material: {fileID: 2100000, guid: 75e9ce3a69d6f254fb51193055b7a210, type: 2}
+  centre:
+  - {x: -0.06870092, y: 9.313226e-10, z: 9.313226e-10}
+  - {x: -0.042882442, y: 0, z: 0}
+  - {x: -0.013997766, y: 9.313226e-10, z: 0}
+  - {x: 0.014374952, y: 9.313226e-10, z: 0}
+  - {x: 0.04291911, y: 0, z: 0}
+  - {x: 0.06872791, y: 9.313226e-10, z: 0}
+  half:
+  - {x: 0.011299079, y: 0.013414267, z: 0.013414267}
+  - {x: 0.014519398, y: 0.013421528, z: 0.013421528}
+  - {x: 0.014365277, y: 0.013202515, z: 0.013202516}
+  - {x: 0.01400744, y: 0.012765524, z: 0.012765524}
+  - {x: 0.01453672, y: 0.012154579, z: 0.01215458}
+  - {x: 0.011272084, y: 0.011298101, z: 0.011298101}
+  ix: 000000000100000002000000030000000400000005000000
+  iz: 000000000000000000000000000000000000000000000000
+  iy: 000000000000000000000000000000000000000000000000
+  kind: 000000000000000000000000000000000000000000000000
+  planeX:
+  - -0.05740184
+  - -0.028363043
+  - 0.0003675116
+  - 0.02838239
+  - 0.05745583
+  planeZ: []
+  bodyHalf: {x: 0.08, y: 0.013421528, z: 0.013421528}

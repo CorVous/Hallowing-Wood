@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 235a4309efbc2fe428d0611052fa3f2a, type: 3}
+  m_Name: marshmallow
+  m_EditorClassIdentifier: 
+  shape: 10
+  model: {fileID: 0}
+  meshName: 
+  island: -1
+  turn: {x: 0, y: 0, z: 0}
+  size: 0.032
+  stretch: {x: 1, y: 1, z: 1}
+  slices: 2
+  strips: 1
+  layers: 1
+  split: 0
+  falls: 0
+  skin: {fileID: 0}
+  skinNormal: {fileID: 0}
+  skinTint: {r: 1, g: 1, b: 1, a: 1}
+  inside: 13
+  insidePhoto: {fileID: 0}
+  insideTint: {r: 1, g: 1, b: 1, a: 1}
+  soft: 0.8
+  slump: 0
+  smoothDone: -1
+  sear: {r: 0.72, g: 0.47, b: 0.25, a: 0}
+  smooth: 0.12
+  smoothCut: 0.3
+  bump: 0.4
+  glow: 0.16
+  cookedSkin: {r: 1, g: 0.95, b: 0.82, a: 1}
+  cookedInside: {r: 1, g: 0.97, b: 0.9, a: 1}
+  cookedDark: {r: 0, g: 0, b: 0, a: 0}
+  cookedLight: {r: 0, g: 0, b: 0, a: 0}
+  rampRange: {x: 0.12, y: 0.55}
+  cookSeconds: 9
+  brown: 1.6
+  juice: {r: 0.8, g: 0.7, b: 0.4, a: 1}
+  juiciness: 0.3
+  sound: 2
+  cracks: 0
+  peels: 0
+  tears: 0
+  pours: 0
+  starch: 0
+  topping: 0
+  core: 0
+  whole: {fileID: 4300000, guid: fdcd6357e7a23d749872a1d6472ebe2e, type: 2}
+  cells: {fileID: 4300000, guid: 84008deaed6a4494abce653837d30b81, type: 2}
+  material: {fileID: 2100000, guid: d6268ec8403c067439ab6e20e5ff7983, type: 2}
+  centre:
+  - {x: -0.007272266, y: -0.00000004656613, z: -0.00000006146729}
+  - {x: 0.007265404, y: 0.0000000018626451, z: 0.0000000018626451}
+  half:
+  - {x: 0.007265404, y: 0.015999762, z: 0.015999757}
+  - {x: 0.0072722663, y: 0.016000003, z: 0.016000003}
+  ix: 0000000001000000
+  iz: 0000000000000000
+  iy: 0000000000000000
+  kind: 0000000000000000
+  planeX:
+  - -0.0000068623567
+  planeZ: []
+  bodyHalf: {x: 0.01453767, y: 0.016000003, z: 0.016000003}

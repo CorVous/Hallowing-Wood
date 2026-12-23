@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 235a4309efbc2fe428d0611052fa3f2a, type: 3}
+  m_Name: bun_c
+  m_EditorClassIdentifier: 
+  shape: 0
+  model: {fileID: 919132149155446097, guid: c159a4c05c346024bb769f2fe39d6e19, type: 3}
+  meshName: 
+  island: 2
+  turn: {x: 0, y: 0, z: 0}
+  size: 0.112
+  stretch: {x: 1, y: 1, z: 1}
+  slices: 1
+  strips: 1
+  layers: 2
+  split: 0
+  falls: 0
+  skin: {fileID: 2800000, guid: e8f9e4af7496ad746a8c6a07a4db1cf3, type: 3}
+  skinNormal: {fileID: 2800000, guid: 420408e7e5946dc439c255813cd6e501, type: 3}
+  skinTint: {r: 1, g: 1, b: 1, a: 1}
+  inside: 8
+  insidePhoto: {fileID: 0}
+  insideTint: {r: 1, g: 1, b: 1, a: 1}
+  soft: 0.35
+  slump: 0
+  smoothDone: -1
+  sear: {r: 0.72, g: 0.47, b: 0.25, a: 0}
+  smooth: 0.16
+  smoothCut: 0.05
+  bump: 1
+  glow: 0.05
+  cookedSkin: {r: 0.9, g: 0.74, b: 0.5, a: 1}
+  cookedInside: {r: 0.98, g: 0.86, b: 0.62, a: 1}
+  cookedDark: {r: 0, g: 0, b: 0, a: 0}
+  cookedLight: {r: 0, g: 0, b: 0, a: 0}
+  rampRange: {x: 0.12, y: 0.55}
+  cookSeconds: 12
+  brown: 1.5
+  juice: {r: 0.8, g: 0.6, b: 0.3, a: 1}
+  juiciness: 0
+  sound: 2
+  cracks: 0
+  peels: 0
+  tears: 0
+  pours: 0
+  starch: 0
+  topping: 0
+  core: 0
+  whole: {fileID: 4300000, guid: ec62d96c1b809eb419fc5e571e9afce6, type: 2}
+  cells: {fileID: 4300000, guid: 9fdaa868bcc75e5409d40b2dcbbef4e7, type: 2}
+  material: {fileID: 2100000, guid: 7b0231c20d557084da5d6e7574cfd210, type: 2}
+  centre:
+  - {x: 0.0000000037252903, y: -0.015594581, z: 0}
+  - {x: -0.00025367737, y: 0.015518485, z: 0.0003441535}
+  half:
+  - {x: 0.05130543, y: 0.015518485, z: 0.056}
+  - {x: 0.050104894, y: 0.015594581, z: 0.05424862}
+  ix: 0000000000000000
+  iz: 0000000000000000
+  iy: 0000000001000000
+  kind: 0000000000000000
+  planeX: []
+  planeZ: []
+  bodyHalf: {x: 0.05130543, y: 0.031113066, z: 0.056}
